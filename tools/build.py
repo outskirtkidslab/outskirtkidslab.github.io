@@ -89,13 +89,13 @@ def sitemap(L):
     z=L=="zh"
     cols=[
       ("實驗室" if z else "The lab",[("home.html","主頁" if z else "Home"),("projects.html","項目" if z else "Projects"),("about.html","關於" if z else "About"),("contact.html","聯絡" if z else "Contact")]),
-      ("項目" if z else "Projects",[("daily-reset-tarot.html","Daily Reset Tarot"),("podcast.html","GenZ城市論壇" if z else "GenZ City Forum")]),
+      ("項目" if z else "Projects",[("daily-reset-tarot.html","Daily Reset Tarot"),("podcast.html","GenZ城市論壇" if z else "GenZ City Forum"),("https://www.instagram.com/sofar_here/","sofar. ↗")]),
       ("法律資訊" if z else "Legal",[("terms.html","使用條款" if z else "Terms of use"),("privacy.html","私隱政策" if z else "Privacy policy")]),
       ("語言" if z else "Language",[("../home.html" if z else "home.html","English"),("home.html" if z else "zh/home.html","中文")]),
     ]
     out=""
     for h,links in cols:
-        out+=f'<div class="sitemap__col"><p class="code muted">{h}</p><ul>'+"".join(f'<li><a href="{u}">{t}</a></li>' for u,t in links)+'</ul></div>'
+        out+=f'<div class="sitemap__col"><p class="code muted">{h}</p><ul>'+"".join(f'<li><a href="{u}"'+(' target="_blank" rel="noopener"' if u.startswith("http") else '')+f'>{t}</a></li>' for u,t in links)+'</ul></div>'
     return f'<nav class="sitemap" aria-label="{"網站地圖" if z else "Site map"}">{out}</nav>'
 
 def foot(L):
@@ -173,7 +173,7 @@ def pod(L):
     z=L=='zh'
     return f'''
 <div class="wrap project-hero">
-  <p class="code">OKL/EXP-001 · Podcast · <span class="sticker" style="margin-left:6px">Soon</span></p>
+  <p class="code">OKL/EXP-002 · Podcast · <span class="sticker" style="margin-left:6px">Soon</span></p>
   <h1 style="margin-top:18px">{"GenZ城市論壇" if z else "GenZ City Forum"}</h1>
   <p class="code muted" style="margin-top:10px">{"GenZ City Forum" if z else "GenZ城市論壇"}</p>
   <p class="lead">{"專為香港及澳門聽眾而設的粵語清談節目。0 prep, 0 chur, 0嬲。" if z else "A Cantonese talk show for listeners in Hong Kong and Macau. 0 prep, 0 pressure, 0 anger."}</p>
@@ -228,7 +228,7 @@ def tarot(L):
     z=L=='zh'
     return f'''
 <div class="wrap project-hero">
-  <p class="code">OKL/EXP-002 · YouTube · <span class="sticker sticker--live" style="margin-left:6px">Live</span></p>
+  <p class="code">OKL/EXP-001 · YouTube · <span class="sticker sticker--live" style="margin-left:6px">Live</span></p>
   <h1 style="margin-top:18px">Daily Reset<br>Tarot</h1>
   <p class="lead">{"YouTube 每日塔羅。每天抽一張牌，給你一個提示，讓一天重新開始。逢星期日更有一週生活預測。" if z else "A daily tarot reading on YouTube. One card a day, one prompt, a fresh start. Every Sunday: a life forecast for the week ahead."}</p>
   <div class="ticket" style="margin-top:32px">

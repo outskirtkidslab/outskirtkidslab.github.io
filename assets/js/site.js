@@ -217,3 +217,15 @@
     });
   });
 })();
+
+/* ---- lightbox (sofar. archive) ---- */
+(function () {
+  var box = document.getElementById("lightbox");
+  if (!box || !box.showModal) return;
+  var img = box.querySelector("img"), cap = box.querySelector("p");
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".sf-shot");
+    if (b) { img.src = b.getAttribute("data-full"); img.alt = b.getAttribute("data-cap") || ""; cap.textContent = b.getAttribute("data-cap") || ""; box.showModal(); return; }
+    if (e.target === box || (e.target.closest && e.target.closest(".lightbox__close"))) box.close();
+  });
+})();

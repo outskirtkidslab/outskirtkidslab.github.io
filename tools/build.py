@@ -257,37 +257,90 @@ C['en']['daily-reset-tarot.html']=("Daily Reset Tarot — Outskirt Kids Lab","A 
 C['zh']['daily-reset-tarot.html']=("Daily Reset Tarot — Outskirt Kids Lab","Outskirt Kids Lab 的 YouTube 每日塔羅，逢星期日更有一週生活預測。","塔羅",tarot)
 
 SOFAR_IG="https://www.instagram.com/sofar_here/"
+# sofar. chapters: (no, year, en title, zh title, img, en format, zh format, en note, zh note, status)
+SOFAR_CH=[
+ ("01","2020","Psychopath","Psychopath","ch01-psychopath","Photography, straight out of camera","相機直出攝影","Part of the Spring ’20 series.","屬 Spring ’20 系列。",""),
+ ("02","2020","Thumbnail with Breeze.","Thumbnail with Breeze.","ch02-thumbnail-with-breeze","Concept video & stills","概念影片及靜態攝影","“More swoon. More noon.”","「More swoon. More noon.」",""),
+ ("03","2020","The Empire on Which the Sun Never Sets","日不落帝國","ch03-recit","sofar. Récit · interactive","sofar. Récit · 互動媒體","A new Story every day, and the audience voted on where the plot went next.","每日於 Instagram 限時動態更新，由觀眾投票決定故事走向。",""),
+ ("04","2020","L’escarre","L’escarre","ch04-lescarre","Effects photography + Concept Readers Theatre","特效攝影 + 概念讀者劇場","Includes the micro-film reading “It Turns Out You and I Have Always Lived in a Space Capsule”.","包括微電影讀者劇場《原來你和我一直活在太空艙裏》。",""),
+ ("04","2020","It Turns Out You and I Have Always Lived in a Space Capsule","原來你和我一直活在太空艙裏","ch04-readers-theatre","Concept Readers Theatre · micro-film","概念讀者劇場 · 微電影","The readers-theatre piece from Chapter 4.","第四章節的讀者劇場作品。",""),
+ ("05","","Chaos When Dawn","混沌清晨","ch05-chaos-when-dawn","Conceptual photography, stream of consciousness","意識流概念攝影","","",""),
+ ("06","","SUNLIKE","SUNLIKE","ch06-sunlike","sofar. Event · immersive","sofar. Event · 沉浸式體驗","Planned as an online sensory event for life at home. The pandemic cut it short, and it became the “What is sunkiss” element photo series.","原為居家期間的網上感官活動，因疫情中斷，後轉為「What is sunkiss」元素攝影。","interrupted"),
+ ("07","","Freefall","割喉","ch07-freefall","Statement","宣言","Updates stopped in response to social issues, with a public statement. The pause lasted nine weeks.","因社會議題發表停更宣言，其後停止更新九週。","paused"),
+ ("08","","Sinking","沈沒","ch08-sinking","Novel · serial fiction","小說 · 連載","A serial of stories in fiction form, to be read slowly and digested for meaning.","以小說形式連載故事，讓讀者在細嚼的過程中領悟當中意義。",""),
+ ("09","","CENTRE","CENTRE","ch09-centre","Concept photography & edit","概念攝影及後期","","",""),
+ ("10","2023","White Night","白夜","ch10-white-night","sofar. Récit · interactive","sofar. Récit · 互動媒體","“White night, freaky moon dream.”","「White night, freaky moon dream.」","paused"),
+ ("11","2025","Moonstruck","Moonstruck","ch11-moonstruck","Mini project","迷你項目","The final update.","最後一次更新。","paused"),
+]
+SOFAR_EXTRA=[
+ ("2021","sofar. Festival: The Dimensions That We Should Find","sofar. Festival：維度","festival-2021-dimensions","An open discussion on the philosophy of micro- and macro-worlds. Readers could message the account to join in.","探討微觀與宏觀世界哲學的公開討論，讀者可私訊官方帳號參與。","paused"),
+ ("2021","First anniversary","一週年紀念","anniversary-1st-2021","","",""),
+ ("","Second anniversary","兩週年紀念","anniversary-2nd","","",""),
+]
+SOFAR_FORMATS=[
+ ("sofar. Récit","Interactive media art that lets anyone step into a sofar. Project and decide how a personal or shared story unfolds.","互動媒體藝術，讓每個人都能參與 sofar. 項目，決定屬於個人或群體的故事。"),
+ ("sofar. Event","An immersive experience. With everyone at home, it offered something for the senses and brought people together online to find some fun: staying in without shutting out.","沉浸式體驗。在全民居家的時期提供感官體驗，透過網絡聯繫大家一同尋找樂趣，做到「停外出卻不止外出」。"),
+ ("Concept Readers Theatre","A micro-film told as a staged reading.","以讀者劇場形式呈現的微電影。"),
+ ("Novel","Stories published in serial fiction form.","以小說形式連載出版的故事。"),
+]
 def sofar(L):
-    z=L=='zh'; r="" if L=="en" else "../"
+    z=L=='zh'; r="" if L=="en" else "../"; P=f"{r}assets/img/projects/sofar/"
+    ST={"paused":("暫停" if z else "Paused"),"interrupted":("中斷" if z else "Interrupted")}
+    def fig(img,cap,alt):
+        return f'<button class="sf-shot" type="button" data-full="{P}{img}.jpg" data-cap="{cap}"><img src="{P}{img}-sq.jpg" alt="{alt}" loading="lazy" width="800" height="800"></button>'
+    chs=""
+    for no,yr,en,zh,img,fen,fzh,nen,nzh,st in SOFAR_CH:
+        title=(zh if z else en); sub=(en if z and en!=zh else (zh if not z and zh!=en else ""))
+        cap=f"CH.{no} · {title}"
+        meta=f'CH.{no}'+(f' · {yr}' if yr else '')
+        stk=f'<span class="sticker sticker--plain sf-st">{ST[st]}</span>' if st else ''
+        chs+=f'<article class="sf-card">{fig(img,cap,title)}{stk}<div class="sf-card__body"><span class="code muted">{meta}</span><h3>{title}</h3>'+(f'<p class="sf-sub">{sub}</p>' if sub else '')+f'<p class="code sf-fmt">{fzh if z else fen}</p>'+(f'<p>{nzh if z else nen}</p>' if (nzh if z else nen) else '')+'</div></article>'
+    ext=""
+    for yr,en,zh,img,nen,nzh,st in SOFAR_EXTRA:
+        title=zh if z else en
+        stk=f'<span class="sticker sticker--plain sf-st">{ST[st]}</span>' if st else ''
+        ext+=f'<article class="sf-card">{fig(img,title,title)}{stk}<div class="sf-card__body"><span class="code muted">{yr or "sofar."}</span><h3>{title}</h3>'+(f'<p>{nzh if z else nen}</p>' if (nzh if z else nen) else '')+'</div></article>'
+    fm="".join(f'<div class="fact"><span class="code muted">{"形式" if z else "Format"}</span><h3>{n}</h3><p>{dz if z else de}</p></div>' for n,de,dz in SOFAR_FORMATS)
     tixs=f'<a class="tix" href="{SOFAR_IG}" target="_blank" rel="noopener"><span class="tix__stub">{icon("Instagram")}<span>Instagram</span></span><span class="tix__label">{"@sofar_here 作品存檔" if z else "The archive on @sofar_here"}</span><span class="tix__arrow" aria-hidden="true">↗</span></a>'
     return f"""
 <div class="wrap project-hero">
-  <p class="code">OKL/EXP-000 · {"攝影 · 影像" if z else "Photo · Film"} · <span class="sticker sticker--plain" style="margin-left:6px">Archived</span></p>
+  <p class="code">OKL/EXP-000 · {"攝影 · 影像 · 媒體藝術" if z else "Photo · Film · Media art"} · <span class="sticker sticker--plain" style="margin-left:6px">Archived</span></p>
   <h1 style="margin-top:18px">sofar.</h1>
-  <p class="lead">{"Outskirt Kids Lab 的零號實驗：我們第一次把攝影、微電影、短片和後期製作放在同一個項目裏，摸索不同媒介之間的界線。" if z else "Experiment zero for Outskirt Kids Lab: the first time we put photography, micro-films, short films and post-production into one project, and tested where one medium ends and the next begins."}</p>
+  <p class="lead">{"Outskirt Kids Lab 的零號實驗。sofar. 以章節制度推進，每個章節都是一個獨立項目，橫跨攝影、微電影、互動媒體、沉浸式活動與小說。" if z else "Experiment zero for Outskirt Kids Lab. sofar. ran in chapters: each one a project of its own, across photography, micro-film, interactive media, immersive events and fiction."}</p>
   <div class="ticket" style="margin-top:32px">
-    <div class="ticket__stub"><span class="code">{"始於 2020 年 2 月" if z else "Since Feb 2020"}</span><b>{"已存檔" if z else "Archived"}</b></div>
-    <div class="ticket__go"><a class="btn" style="background:#1a1a1a;color:#f3f0e8" href="{SOFAR_IG}" target="_blank" rel="noopener">{"在 Instagram 觀看" if z else "View on Instagram"} ↗</a><a class="btn" href="projects.html">{"其他項目" if z else "Other projects"}</a></div>
+    <div class="ticket__stub"><span class="code">{"2020 – 2025 · 11 個章節" if z else "2020 – 2025 · 11 chapters"}</span><b>{"已存檔" if z else "Archived"}</b></div>
+    <div class="ticket__go"><a class="btn" style="background:#1a1a1a;color:#f3f0e8" href="{SOFAR_IG}" target="_blank" rel="noopener">{"在 Instagram 觀看" if z else "View on Instagram"} ↗</a><a class="btn" href="#chapters">{"瀏覽章節" if z else "See the chapters"}</a></div>
   </div>
 </div>
-<div class="wrap"><figure class="project-photo"><img src="{r}assets/img/projects/sofar.jpg" alt="{"sofar. 標誌：深藍底金色 f.，since 2020" if z else "sofar. logo: a gold f. on deep blue, since 2020"}" width="2400" height="1350" loading="eager"></figure></div>
+<div class="wrap"><figure class="project-photo"><img src="{r}assets/img/projects/sofar.jpg" alt="{"sofar. 第二代標誌：深藍底金色 f.，since 2020" if z else "sofar. second-generation logo: a gold f. on deep blue, since 2020"}" width="2400" height="1350" loading="eager"></figure></div>
 {div(L)}
+<section id="chapters"><div class="wrap">
+  <div class="head"><h2>{"章節" if z else "The chapters"}</h2><p class="code muted">{"點擊圖片放大" if z else "Tap an image to enlarge"}</p></div>
+  <div class="sf-grid">{chs}</div>
+</div></section>
 <section><div class="wrap">
-  <div class="head"><h2>{"實驗內容" if z else "The experiment"}</h2><p class="code muted">{"攝影 · 影像 · 後期" if z else "Photo · film · post"}</p></div>
-  <div class="facts">
-    <div class="fact"><span class="code muted">01</span><h3>{"攝影" if z else "Photography"}</h3><p>{"以靜態影像作起點，建立 sofar. 的畫面語言。" if z else "Still images came first and set the visual language for sofar."}</p></div>
-    <div class="fact"><span class="code muted">02</span><h3>{"微電影及短片" if z else "Micro-films & short films"}</h3><p>{"把畫面延伸成故事，以短篇幅的影像作品呈現。" if z else "Stills grew into stories, told through short-form film."}</p></div>
-    <div class="fact"><span class="code muted">03</span><h3>{"後期製作" if z else "Post-production"}</h3><p>{"剪接、調色與後期處理同樣是創作的一部分，而不只是收尾工序。" if z else "Editing, grading and finishing were treated as part of the making, not just the last step."}</p></div>
+  <div class="head"><h2>{"特別篇" if z else "Specials"}</h2><p class="code muted">{"紀念及節慶" if z else "Anniversaries & festival"}</p></div>
+  <div class="sf-grid">{ext}</div>
+</div></section>
+<section><div class="wrap">
+  <div class="head"><h2>{"形式" if z else "Formats"}</h2><p class="code muted">{"sofar. 發展出的創作形式" if z else "Forms sofar. invented along the way"}</p></div>
+  <div class="facts sf-formats">{fm}</div>
+</div></section>
+<section><div class="wrap">
+  <div class="head"><h2>{"標誌演變" if z else "Identity"}</h2><p class="code muted">{"兩代標誌" if z else "Two generations"}</p></div>
+  <div class="sf-logos">
+    <figure>{fig("logo-gen1","sofar. 第一代標誌" if z else "sofar. logo, first generation","sofar. 第一代標誌" if z else "sofar. first-generation logo")}<figcaption><span class="code muted">{"第一代 · 章節 1–2" if z else "Gen 1 · Chapters 1–2"}</span></figcaption></figure>
+    <figure>{fig("logo-gen2","sofar. 第二代標誌" if z else "sofar. logo, second generation","sofar. 第二代標誌" if z else "sofar. second-generation logo")}<figcaption><span class="code muted">{"第二代 · 章節 3–9" if z else "Gen 2 · Chapters 3–9"}</span></figcaption></figure>
   </div>
-  <div class="fact fact--wide"><span class="code muted">EXP-000</span><h3>{"一切從這裏開始" if z else "Where the lab began"}</h3><p>{"sofar. 是 Outskirt Kids Lab 最早的跨媒體實驗。項目現已存檔，作品仍可在 Instagram 瀏覽。" if z else "sofar. was the lab's first cross-media experiment. The project is now archived, and the work is still on Instagram."}</p></div>
 </div></section>
 <section id="archive"><div class="wrap">
   <div class="head"><h2>{"作品存檔" if z else "See the archive"}</h2><p class="code muted">{"一按即達" if z else "One tap away"}</p></div>
   <div class="tix-grid">{tixs}</div>
 </div></section>
+<dialog class="lightbox" id="lightbox"><button class="lightbox__close" type="button" aria-label="{"關閉" if z else "Close"}">✕</button><img alt=""><p class="code"></p></dialog>
 """
-C['en']['sofar.html']=("sofar. — Outskirt Kids Lab","sofar.: experiment zero from Outskirt Kids Lab, a cross-media project across photography, micro-films, short films and post-production. Since Feb 2020, archived.","",sofar)
-C['zh']['sofar.html']=("sofar. — Outskirt Kids Lab","sofar.：Outskirt Kids Lab 零號實驗，橫跨攝影、微電影、短片及後期製作的跨媒體項目。始於 2020 年 2 月，現已存檔。","",sofar)
+C['en']['sofar.html']=("sofar. — Outskirt Kids Lab","sofar.: experiment zero from Outskirt Kids Lab. Eleven chapters, 2020–2025, across photography, micro-film, interactive media, immersive events and fiction.","",sofar)
+C['zh']['sofar.html']=("sofar. — Outskirt Kids Lab","sofar.：Outskirt Kids Lab 零號實驗。2020 至 2025 年共十一個章節，橫跨攝影、微電影、互動媒體、沉浸式活動與小說。","",sofar)
 # ---------- CONTACT
 def contact(L):
     z=L=='zh'

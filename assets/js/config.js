@@ -52,14 +52,15 @@ window.OKL = {
       code: "OKL/EXP-000",
       kind: { en: "Photo · Film", zh: "攝影 · 影像" },
       status: "ARCHIVED",
-      date: "",
+      date: "2020",
       name: { en: "sofar.", zh: "sofar." },
       pitch: {
         en: "Our first cross-media experiment, spanning photography, micro-films, short films and post-production.",
         zh: "我們的第一個跨媒體實驗，橫跨攝影、微電影、短片及後期製作。"
       },
       /* no page of its own: "url" opens an outside link in a new tab */
-      url: "https://www.instagram.com/sofar_here/"
+      url: "https://www.instagram.com/sofar_here/",
+      cover: "assets/img/projects/sofar-card.jpg"
     }
   ],
 

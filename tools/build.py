@@ -264,11 +264,11 @@ SOFAR_CH=[
  ("03","2020","The Empire on Which the Sun Never Sets","日不落帝國","ch03-recit","sofar. Récit · interactive","sofar. Récit · 互動媒體","A new Story every day, and the audience voted on where the plot went next.","每日於 Instagram 限時動態更新，由觀眾投票決定故事走向。",""),
  ("04","2020","L’escarre","L’escarre","ch04-lescarre","Effects photography + Concept Readers Theatre","特效攝影 + 概念讀者劇場","Includes the micro-film reading “It Turns Out You and I Have Always Lived in a Space Capsule”.","包括微電影讀者劇場《原來你和我一直活在太空艙裏》。",""),
  ("04","2020","It Turns Out You and I Have Always Lived in a Space Capsule","原來你和我一直活在太空艙裏","ch04-readers-theatre","Concept Readers Theatre · micro-film","概念讀者劇場 · 微電影","The readers-theatre piece from Chapter 4.","第四章節的讀者劇場作品。",""),
- ("05","","Chaos When Dawn","混沌清晨","ch05-chaos-when-dawn","Conceptual photography, stream of consciousness","意識流概念攝影","","",""),
- ("06","","SUNLIKE","SUNLIKE","ch06-sunlike","sofar. Event · immersive","sofar. Event · 沉浸式體驗","Planned as an online sensory event for life at home. The pandemic cut it short, and it became the “What is sunkiss” element photo series.","原為居家期間的網上感官活動，因疫情中斷，後轉為「What is sunkiss」元素攝影。","interrupted"),
- ("07","","Freefall","割喉","ch07-freefall","Statement","宣言","Updates stopped in response to social issues, with a public statement. The pause lasted nine weeks.","因社會議題發表停更宣言，其後停止更新九週。","paused"),
- ("08","","Sinking","沈沒","ch08-sinking","Novel · serial fiction","小說 · 連載","A serial of stories in fiction form, to be read slowly and digested for meaning.","以小說形式連載故事，讓讀者在細嚼的過程中領悟當中意義。",""),
- ("09","","CENTRE","CENTRE","ch09-centre","Concept photography & edit","概念攝影及後期","","",""),
+ ("05","2020","Chaos When Dawn","混沌清晨","ch05-chaos-when-dawn","Conceptual photography, stream of consciousness","意識流概念攝影","","",""),
+ ("06","2020","SUNLIKE","SUNLIKE","ch06-sunlike","sofar. Event · immersive","sofar. Event · 沉浸式體驗","Planned as an online sensory event for life at home. The pandemic cut it short, and it became the “What is sunkiss” element photo series.","原為居家期間的網上感官活動，因疫情中斷，後轉為「What is sunkiss」元素攝影。","interrupted"),
+ ("07","2020","Freefall","割喉","ch07-freefall","Statement","宣言","Updates stopped in response to social issues, with a public statement. The pause lasted nine weeks.","因社會議題發表停更宣言，其後停止更新九週。","paused"),
+ ("08","2020","Sinking","沈沒","ch08-sinking","Novel · serial fiction","小說 · 連載","A serial of stories in fiction form, to be read slowly and digested for meaning.","以小說形式連載故事，讓讀者在細嚼的過程中領悟當中意義。",""),
+ ("09","2021","CENTRE","CENTRE","ch09-centre","Concept photography & edit","概念攝影及後期","","",""),
  ("10","2023","White Night","白夜","ch10-white-night","sofar. Récit · interactive","sofar. Récit · 互動媒體","“White night, freaky moon dream.”","「White night, freaky moon dream.」","paused"),
  ("11","2025","Moonstruck","Moonstruck","ch11-moonstruck","Mini project","迷你項目","The final update.","最後一次更新。","paused"),
 ]
@@ -284,6 +284,7 @@ SOFAR_FORMATS=[
  ("Novel","Stories published in serial fiction form.","以小說形式連載出版的故事。"),
 ]
 
+SOFAR_DATES={"01":("Feb 2020","2020年2月"),"05":("Jul 2020","2020年7月"),"06":("Jul 2020","2020年7月"),"07":("Aug 2020","2020年8月"),"08":("Oct 2020","2020年10月"),"09":("Jan 2021","2021年1月"),"10":("Mar 2023","2023年3月"),"11":("Mar 2025","2025年3月")}
 # sofar. timeline: (id, date_en, date_zh, era, kind, en, zh, img, full, fmt_en, fmt_zh, note_en, note_zh, status, approx)
 SOFAR_TL=[
  ("start","Feb 2020","2020年2月","2020","identity","sofar. begins","sofar. 誕生","logo-gen1",None,"First-generation logo","第一代標誌","The first post goes up on Instagram. The green logo carries chapters 1–2.","第一個帖子在 Instagram 發布。綠色第一代標誌沿用至第 1–2 章。","",False),
@@ -293,13 +294,14 @@ for no,yr,en,zh,img,fen,fzh,nen,nzh,st in SOFAR_CH:
         SOFAR_TL.append(("gen2","2020","2020年","2020","identity","Second-generation logo","第二代標誌","logo-gen2",None,"Gold f. on deep blue","深藍底金色 f.","From chapter 3 on, sofar. wears the gold f. It stays until chapter 9.","由第 3 章起換上金色 f. 標誌，一直沿用至第 9 章。","",False))
     if no=="10":
         SOFAR_TL+= [
-         ("anniv1","2021","2021年","2021","special","First anniversary","一週年紀念","anniversary-1st-2021",None,"Anniversary","週年紀念","One year of sofar.","sofar. 一週年。","",False),
-         ("fest","2021 S/S","2021 春夏","2021","special","sofar. Festival: The Dimensions That We Should Find","sofar. Festival：維度","festival-2021-dimensions","festival-2021-poster","Festival","節慶","An open discussion on the philosophy of micro- and macro-worlds. Readers could message the account to join in.","探討微觀與宏觀世界哲學的公開討論，讀者可私訊官方帳號參與。","paused",False),
-         ("festlogo","2021 S/S","2021 春夏","2021","identity","Festival logo","Festival 標誌","logo-fest2021",None,"Framed f. · SOFAR PRESENTED","方框 f. · SOFAR PRESENTED","Made for the 2021 Festival. Now the main sofar. logo on this site.","為 2021 Festival 而設計，現為本網站上的 sofar. 主標誌。","",False),
-         ("anniv2","2022","2022年","2022","special","Second anniversary","兩週年紀念","anniversary-2nd",None,"Anniversary","週年紀念","Two years of sofar.","sofar. 兩週年。","",False),
+         ("anniv1","Feb 2021","2021年2月","2021","special","First anniversary","一週年紀念","anniversary-1st-2021",None,"Anniversary","週年紀念","One year of sofar.","sofar. 一週年。","",False),
+         ("fest","Jun 2021","2021年6月","2021","special","sofar. Festival: The Dimensions That We Should Find","sofar. Festival：維度","festival-2021-dimensions","festival-2021-poster","Festival","節慶","An open discussion on the philosophy of micro- and macro-worlds. Readers could message the account to join in.","探討微觀與宏觀世界哲學的公開討論，讀者可私訊官方帳號參與。","paused",False),
+         ("festlogo","Jun 2021","2021年6月","2021","identity","Festival logo","Festival 標誌","logo-fest2021",None,"Framed f. · SOFAR PRESENTED","方框 f. · SOFAR PRESENTED","Made for the 2021 Festival. Now the main sofar. logo on this site.","為 2021 Festival 而設計，現為本網站上的 sofar. 主標誌。","",False),
+         ("anniv2","Feb 2022","2022年2月","2022","special","Second anniversary","兩週年紀念","anniversary-2nd",None,"Anniversary","週年紀念","Two years of sofar.","sofar. 兩週年。","",False),
         ]
     tid="ch"+no+("b" if img.endswith("readers-theatre") else "")
-    SOFAR_TL.append((tid,yr or "TBC",(yr+"年") if yr else "年份待補",yr or "","chapter",en,zh,img,None,fen,fzh,nen,nzh,st,not yr))
+    de,dz=SOFAR_DATES.get(no,(yr or "TBC",(yr+"年") if yr else "年份待補"))
+    SOFAR_TL.append((tid,de,dz,(de[-4:] if de[-4:].isdigit() else ""),"chapter",en,zh,img,None,fen,fzh,nen,nzh,st,de=="TBC"))
 def sofar_timeline(L):
     z=L=='zh'; r="" if L=="en" else "../"; P=f"{r}assets/img/projects/sofar/"
     ST={"paused":("暫停" if z else "Paused"),"interrupted":("中斷" if z else "Interrupted")}

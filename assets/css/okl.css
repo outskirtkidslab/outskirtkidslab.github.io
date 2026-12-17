@@ -252,3 +252,8 @@ main:has(> .split:last-child) + footer{margin-top:0;border-top:0}
   .split__half{min-height:140px}
   .split__half + .split__half{border-left:0;border-top:var(--bw) solid var(--asphalt)}
 }
+
+/* home: the hero already shows the logo, so the header doesn't */
+.page-home .bar__home{display:none}
+.page-home .bar .wrap{justify-content:flex-end}
+@media (max-width:720px){.page-home .bar .wrap > *:nth-child(2),.page-home .bar nav + *{margin-left:auto}}

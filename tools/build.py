@@ -52,6 +52,7 @@ def head(L,page,title,desc,cur):
     zhfont='&family=Chiron+GoRound+TC:wght@400;500;700' if L=='zh' else ''
     url=SITE+"/"+("" if L=="en" else "zh/")+page
     alt_en=SITE+"/"+page; alt_zh=SITE+"/zh/"+page
+    bodycls=' class="page-home"' if page=="home.html" else ''
     return f'''<!doctype html>
 <html lang="{s["lang"]}">
 <head>
@@ -73,7 +74,7 @@ def head(L,page,title,desc,cur):
 <link rel="stylesheet" href="{r}assets/fonts/fonts.css?v={V}">
 <link rel="stylesheet" href="{r}assets/css/okl.css?v={V}">
 </head>
-<body data-root="{r}">
+<body data-root="{r}"{bodycls}>
 <header class="bar"><div class="wrap">
   <a class="bar__home" href="home.html" aria-label="Outskirt Kids Lab"><img class="sig" src="{r}assets/img/okl-signature.svg" alt="Outskirt Kids Lab"><img class="mini" src="{r}assets/img/okl-mini.svg" alt="OKL"></a>
   <nav aria-label="Main">{nav}</nav>

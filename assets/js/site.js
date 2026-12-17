@@ -60,7 +60,7 @@
     return out;
   };
   var soc = document.getElementById("socials");
-  if (soc) soc.innerHTML = socialLinks().concat(['<a href="contact.html">' + T.contact + '</a>']).join(" · ");
+  if (soc) soc.innerHTML = socialLinks().join(" · ");
   var soc2 = document.getElementById("contact-socials");
   if (soc2) { var l = socialLinks(); soc2.innerHTML = l.join(""); if (!l.length) soc2.style.display = "none"; }
 

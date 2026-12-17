@@ -84,12 +84,27 @@ def head(L,page,title,desc,cur):
 </div></header>
 <main>
 '''
+
+def sitemap(L):
+    z=L=="zh"
+    cols=[
+      ("實驗室" if z else "The lab",[("home.html","主頁" if z else "Home"),("projects.html","項目" if z else "Projects"),("about.html","關於" if z else "About"),("contact.html","聯絡" if z else "Contact")]),
+      ("項目" if z else "Projects",[("daily-reset-tarot.html","Daily Reset Tarot"),("podcast.html","GenZ城市論壇" if z else "GenZ City Forum")]),
+      ("法律資訊" if z else "Legal",[("terms.html","使用條款" if z else "Terms of use"),("privacy.html","私隱政策" if z else "Privacy policy")]),
+      ("語言" if z else "Language",[("../home.html" if z else "home.html","English"),("home.html" if z else "zh/home.html","中文")]),
+    ]
+    out=""
+    for h,links in cols:
+        out+=f'<div class="sitemap__col"><p class="code muted">{h}</p><ul>'+"".join(f'<li><a href="{u}">{t}</a></li>' for u,t in links)+'</ul></div>'
+    return f'<nav class="sitemap" aria-label="{"網站地圖" if z else "Site map"}">{out}</nav>'
+
 def foot(L):
     s=S[L]; r="" if L=="en" else "../"
     return f'''</main>
 <footer><div class="wrap">
   <p class="signoff">{s["signoff"]} <img src="{r}assets/img/okl-star.svg" alt=""></p>
-  <div class="foot"><span class="code muted">© <span id="year">2026</span> Outskirt Kids Lab · {s["loc"]}</span><span class="code" id="socials"></span><span class="code"><a href="terms.html">{s["terms"]}</a> · <a href="privacy.html">{s["privacy"]}</a></span></div>
+  {sitemap(L)}
+  <div class="foot"><span class="code muted">© <span id="year">2026</span> Outskirt Kids Lab · {s["loc"]}</span><span class="code" id="socials"></span></div>
 </div></footer>
 <script src="{r}assets/js/config.js?v={V}"></script>
 <script src="{r}assets/js/site.js?v={V}"></script>
@@ -343,6 +358,6 @@ for L in ('en','zh'):
 # 404 (root, English, absolute asset paths)
 nf=head('en','home.html',"Lost on the outskirts — Outskirt Kids Lab","Page not found.","").replace('href="assets/','href="/assets/').replace('src="assets/','src="/assets/').replace('data-root=""','data-root="/"')
 nf=nf.replace('href="home.html','href="/home.html').replace('href="podcast.html','href="/podcast.html').replace('href="daily-reset-tarot.html','href="/daily-reset-tarot.html').replace('href="contact.html','href="/contact.html').replace('href="zh/home.html','href="/zh/home.html')
-ff=foot('en').replace('src="assets/','src="/assets/').replace('href="contact.html','href="/contact.html')
+ff=_re.sub(r'(href|src)="(?!/|https?:|mailto:|#)',r'\1="/',foot('en'))
 open(os.path.join(ROOT,'404.html'),'w').write(nf+'<div class="wrap hero"><p class="code">Error 404</p><h1>Lost on<br>the outskirts.</h1><p class="lead">This page doesn\'t exist (yet).</p><div class="hero__cta"><a class="btn btn--yellow" href="/home.html">Back to the hub</a></div></div>\n'+ff)
 print("built")

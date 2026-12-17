@@ -283,6 +283,67 @@ SOFAR_FORMATS=[
  ("Concept Readers Theatre","A micro-film told as a staged reading.","以讀者劇場形式呈現的微電影。"),
  ("Novel","Stories published in serial fiction form.","以小說形式連載出版的故事。"),
 ]
+
+# sofar. timeline: (id, date_en, date_zh, era, kind, en, zh, img, full, fmt_en, fmt_zh, note_en, note_zh, status, approx)
+SOFAR_TL=[
+ ("start","Feb 2020","2020年2月","2020","identity","sofar. begins","sofar. 誕生","logo-gen1",None,"First-generation logo","第一代標誌","The first post goes up on Instagram. The green logo carries chapters 1–2.","第一個帖子在 Instagram 發布。綠色第一代標誌沿用至第 1–2 章。","",False),
+]
+for no,yr,en,zh,img,fen,fzh,nen,nzh,st in SOFAR_CH:
+    if no=="03":
+        SOFAR_TL.append(("gen2","2020","2020年","2020","identity","Second-generation logo","第二代標誌","logo-gen2",None,"Gold f. on deep blue","深藍底金色 f.","From chapter 3 on, sofar. wears the gold f. It stays until chapter 9.","由第 3 章起換上金色 f. 標誌，一直沿用至第 9 章。","",False))
+    if no=="10":
+        SOFAR_TL+= [
+         ("anniv1","2021","2021年","2021","special","First anniversary","一週年紀念","anniversary-1st-2021",None,"Anniversary","週年紀念","One year of sofar.","sofar. 一週年。","",False),
+         ("fest","2021 S/S","2021 春夏","2021","special","sofar. Festival: The Dimensions That We Should Find","sofar. Festival：維度","festival-2021-dimensions","festival-2021-poster","Festival","節慶","An open discussion on the philosophy of micro- and macro-worlds. Readers could message the account to join in.","探討微觀與宏觀世界哲學的公開討論，讀者可私訊官方帳號參與。","paused",False),
+         ("festlogo","2021 S/S","2021 春夏","2021","identity","Festival logo","Festival 標誌","logo-fest2021",None,"Framed f. · SOFAR PRESENTED","方框 f. · SOFAR PRESENTED","Made for the 2021 Festival. Now the main sofar. logo on this site.","為 2021 Festival 而設計，現為本網站上的 sofar. 主標誌。","",False),
+         ("anniv2","2022","2022年","2022","special","Second anniversary","兩週年紀念","anniversary-2nd",None,"Anniversary","週年紀念","Two years of sofar.","sofar. 兩週年。","",False),
+        ]
+    tid="ch"+no+("b" if img.endswith("readers-theatre") else "")
+    SOFAR_TL.append((tid,yr or "TBC",(yr+"年") if yr else "年份待補",yr or "","chapter",en,zh,img,None,fen,fzh,nen,nzh,st,not yr))
+def sofar_timeline(L):
+    z=L=='zh'; r="" if L=="en" else "../"; P=f"{r}assets/img/projects/sofar/"
+    ST={"paused":("暫停" if z else "Paused"),"interrupted":("中斷" if z else "Interrupted")}
+    KIND={"chapter":("章節" if z else "Chapter"),"special":("特別篇" if z else "Special"),"identity":("標誌" if z else "Identity")}
+    import json as _j
+    data=[];nodes=""
+    for i,(tid,de,dz,era,kind,en,zh,img,full,fen,fzh,nen,nzh,st,approx) in enumerate(SOFAR_TL):
+        title=zh if z else en; alt=en if z else zh
+        label=("CH."+tid[2:4]) if kind=="chapter" else KIND[kind]
+        date=dz if z else de
+        data.append(dict(id=tid,label=label,kind=kind,kindName=KIND[kind],date=date,approx=approx,title=title,alt=alt if alt!=title else "",
+            img=P+img+"-sq.jpg",full=P+(full or img)+".jpg",fmt=fzh if z else fen,note=nzh if z else nen,status=ST.get(st,"")))
+        nodes+=f'<li class="tl-node tl-node--{kind}" data-i="{i}" data-kind="{kind}"{" data-era="+chr(34)+era+chr(34) if era else ""}><button type="button" aria-label="{label} · {title}"><span class="tl-node__date code">{date}</span><span class="tl-node__dot" aria-hidden="true"></span><span class="tl-node__img"><img src="{P}{img}-sq.jpg" alt="" loading="lazy" width="800" height="800"></span><span class="tl-node__label code">{label}</span><span class="tl-node__title">{title}</span></button></li>'
+    js=_j.dumps(data,ensure_ascii=False).replace("</","<\\/")
+    chips="".join(f'<button type="button" class="chip{" is-on" if k=="all" else ""}" data-filter="{k}">{n}</button>' for k,n in [("all","全部" if z else "All"),("chapter","章節" if z else "Chapters"),("special","特別篇" if z else "Specials"),("identity","標誌" if z else "Identity")])
+    eras="".join(f'<button type="button" class="chip chip--era" data-era="{e}">{e}</button>' for e in ["2020","2021","2022","2023","2025"])
+    return f"""
+<section id="library"><div class="wrap">
+  <div class="head"><h2>{"時間線資料庫" if z else "The timeline library"}</h2><p class="code muted" id="tl-count"></p></div>
+  <div class="tl-controls">
+    <div class="tl-chips" role="group" aria-label="{"篩選" if z else "Filter"}">{chips}</div>
+    <div class="tl-chips" role="group" aria-label="{"跳至年份" if z else "Jump to year"}">{eras}</div>
+  </div>
+  <div class="tl">
+    <button class="tl-arrow tl-arrow--prev" type="button" aria-label="{"上一項" if z else "Previous"}">←</button>
+    <ol class="tl-track" id="tl-track" tabindex="0" aria-label="{"sofar. 時間線，可用左右方向鍵瀏覽" if z else "sofar. timeline: use the arrow keys to browse"}">{nodes}</ol>
+    <button class="tl-arrow tl-arrow--next" type="button" aria-label="{"下一項" if z else "Next"}">→</button>
+  </div>
+  <article class="tl-detail" id="tl-detail" aria-live="polite">
+    <button class="tl-detail__media sf-shot" type="button" data-full="" data-cap=""><img src="" alt=""></button>
+    <div class="tl-detail__body">
+      <p class="code muted tl-detail__meta"></p>
+      <h3 class="tl-detail__title"></h3>
+      <p class="tl-detail__alt"></p>
+      <p class="code tl-detail__fmt"></p>
+      <p class="tl-detail__note"></p>
+      <p class="tl-detail__status"></p>
+      <p class="code muted tl-detail__approx">{"此項目日期待補，按章節次序排列。" if z else "Date to be confirmed; placed in chapter order."}</p>
+    </div>
+  </article>
+  <script type="application/json" id="tl-data">{js}</script>
+</div></section>
+"""
+
 def sofar(L):
     z=L=='zh'; r="" if L=="en" else "../"; P=f"{r}assets/img/projects/sofar/"
     ST={"paused":("暫停" if z else "Paused"),"interrupted":("中斷" if z else "Interrupted")}
@@ -309,19 +370,12 @@ def sofar(L):
   <p class="lead">{"Outskirt Kids Lab 的零號實驗。sofar. 以章節制度推進，每個章節都是一個獨立項目，橫跨攝影、微電影、互動媒體、沉浸式活動與小說。" if z else "Experiment zero for Outskirt Kids Lab. sofar. ran in chapters: each one a project of its own, across photography, micro-film, interactive media, immersive events and fiction."}</p>
   <div class="ticket" style="margin-top:32px">
     <div class="ticket__stub"><span class="code">{"2020 – 2025 · 11 個章節" if z else "2020 – 2025 · 11 chapters"}</span><b>{"已存檔" if z else "Archived"}</b></div>
-    <div class="ticket__go"><a class="btn" style="background:#1a1a1a;color:#f3f0e8" href="{SOFAR_IG}" target="_blank" rel="noopener">{"在 Instagram 觀看" if z else "View on Instagram"} ↗</a><a class="btn" href="#chapters">{"瀏覽章節" if z else "See the chapters"}</a></div>
+    <div class="ticket__go"><a class="btn" style="background:#1a1a1a;color:#f3f0e8" href="{SOFAR_IG}" target="_blank" rel="noopener">{"在 Instagram 觀看" if z else "View on Instagram"} ↗</a><a class="btn" href="#library">{"瀏覽時間線" if z else "Browse the timeline"}</a></div>
   </div>
 </div>
 <div class="wrap"><figure class="project-photo"><img src="{r}assets/img/projects/sofar.jpg" alt="{"sofar. 標誌：方框 f. 與 SOFAR PRESENTED 字樣" if z else "sofar. logo: a framed f. beside the words SOFAR PRESENTED"}" width="2400" height="1350" loading="eager"></figure></div>
 {div(L)}
-<section id="chapters"><div class="wrap">
-  <div class="head"><h2>{"章節" if z else "The chapters"}</h2><p class="code muted">{"點擊圖片放大" if z else "Tap an image to enlarge"}</p></div>
-  <div class="sf-grid">{chs}</div>
-</div></section>
-<section><div class="wrap">
-  <div class="head"><h2>{"特別篇" if z else "Specials"}</h2><p class="code muted">{"紀念及節慶" if z else "Anniversaries & festival"}</p></div>
-  <div class="sf-grid">{ext}</div>
-</div></section>
+{sofar_timeline(L)}
 <section><div class="wrap">
   <div class="head"><h2>{"形式" if z else "Formats"}</h2><p class="code muted">{"sofar. 發展出的創作形式" if z else "Forms sofar. invented along the way"}</p></div>
   <div class="facts sf-formats">{fm}</div>

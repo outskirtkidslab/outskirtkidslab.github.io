@@ -229,3 +229,72 @@
     if (e.target === box || (e.target.closest && e.target.closest(".lightbox__close"))) box.close();
   });
 })();
+
+/* ---- sofar. timeline library ---- */
+(function () {
+  var track = document.getElementById("tl-track"), det = document.getElementById("tl-detail"), raw = document.getElementById("tl-data");
+  if (!track || !det || !raw) return;
+  var D = JSON.parse(raw.textContent), nodes = [].slice.call(track.querySelectorAll(".tl-node")), cur = -1;
+  var zh = document.documentElement.lang.indexOf("zh") === 0;
+  var $ = function (s) { return det.querySelector(s); };
+  var count = document.getElementById("tl-count");
+  var visible = function () { return nodes.filter(function (n) { return !n.hidden; }); };
+  function show(i, scroll) {
+    if (i === cur) return;
+    var d = D[i]; cur = i;
+    nodes.forEach(function (n) { n.classList.toggle("is-active", +n.dataset.i === i); });
+    det.classList.add("is-swap");
+    setTimeout(function () {
+      var m = $(".tl-detail__media"); m.dataset.full = d.full; m.dataset.cap = d.label + " · " + d.title;
+      var im = m.querySelector("img"); im.src = d.img; im.alt = d.title;
+      $(".tl-detail__meta").textContent = [d.kindName, d.label !== d.kindName ? d.label : "", d.approx ? "" : d.date].filter(Boolean).join(" · ");
+      $(".tl-detail__title").textContent = d.title;
+      $(".tl-detail__alt").textContent = d.alt || "";
+      $(".tl-detail__fmt").textContent = d.fmt || "";
+      $(".tl-detail__note").textContent = d.note || "";
+      $(".tl-detail__status").innerHTML = d.status ? '<span class="sticker sticker--plain">' + d.status + "</span>" : "";
+      $(".tl-detail__approx").hidden = !d.approx;
+      det.classList.remove("is-swap");
+    }, 160);
+    var v = visible(), pos = v.indexOf(nodes[i]) + 1;
+    if (count) count.textContent = String(pos).padStart(2, "0") + " / " + String(v.length).padStart(2, "0");
+    if (scroll !== false) { var n = nodes[i]; track.scrollTo({ left: n.offsetLeft - track.clientWidth / 2 + n.offsetWidth / 2, behavior: "smooth" }); }
+  }
+  function step(dir) {
+    var v = visible(), k = v.indexOf(nodes[cur]);
+    var nx = v[Math.max(0, Math.min(v.length - 1, k + dir))]; if (nx) show(+nx.dataset.i);
+  }
+  nodes.forEach(function (n) { n.querySelector("button").addEventListener("click", function () { if (!moved) show(+n.dataset.i); }); });
+  det.parentNode.querySelector(".tl-arrow--prev").addEventListener("click", function () { step(-1); });
+  det.parentNode.querySelector(".tl-arrow--next").addEventListener("click", function () { step(1); });
+  track.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+  });
+  /* filters */
+  [].forEach.call(document.querySelectorAll(".chip[data-filter]"), function (c) {
+    c.addEventListener("click", function () {
+      [].forEach.call(document.querySelectorAll(".chip[data-filter]"), function (x) { x.classList.toggle("is-on", x === c); });
+      var f = c.dataset.filter;
+      nodes.forEach(function (n) { n.hidden = !(f === "all" || n.dataset.kind === f); });
+      var v = visible(); if (!v.length) return;
+      if (nodes[cur].hidden) { cur = -1; show(+v[0].dataset.i); } else { var c0 = cur; cur = -1; show(c0); }
+    });
+  });
+  /* jump to year */
+  [].forEach.call(document.querySelectorAll(".chip[data-era]"), function (c) {
+    c.addEventListener("click", function () {
+      var t = visible().filter(function (n) { return n.dataset.era === c.dataset.era; })[0];
+      if (!t) { [].forEach.call(document.querySelectorAll(".chip[data-filter]"), function (x) { if (x.dataset.filter === "all") x.click(); }); t = nodes.filter(function (n) { return n.dataset.era === c.dataset.era; })[0]; }
+      if (t) show(+t.dataset.i);
+    });
+  });
+  /* drag to scroll */
+  var down = false, moved = false, sx = 0, sl = 0;
+  track.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") return; down = true; moved = false; sx = e.clientX; sl = track.scrollLeft; });
+  window.addEventListener("pointermove", function (e) { if (!down) return; var dx = e.clientX - sx; if (Math.abs(dx) > 5) { moved = true; track.classList.add("is-drag"); } track.scrollLeft = sl - dx; });
+  window.addEventListener("pointerup", function () { if (!down) return; down = false; track.classList.remove("is-drag"); setTimeout(function () { moved = false; }, 0); });
+  var setW = function () { track.style.setProperty("--tl-w", track.scrollWidth + "px"); };
+  window.addEventListener("resize", setW); setW();
+  show(0, false);
+})();

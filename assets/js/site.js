@@ -245,8 +245,15 @@
     nodes.forEach(function (n) { n.classList.toggle("is-active", +n.dataset.i === i); });
     det.classList.add("is-swap");
     setTimeout(function () {
-      var m = $(".tl-detail__media"); m.dataset.full = d.full; m.dataset.cap = d.label + " · " + d.title;
-      var im = m.querySelector("img"); im.src = d.img; im.alt = d.title;
+      var m = $(".tl-detail__media"), im = m.querySelector("img"), th = $(".tl-detail__thumbs"), cp = $(".tl-detail__cap");
+      var pick = function (k) {
+        var g = d.gallery[k]; m.dataset.full = g.full; m.dataset.cap = d.label + " · " + g.cap; im.src = g.full; im.alt = g.cap;
+        cp.textContent = d.gallery.length > 1 ? g.cap : "";
+        [].forEach.call(th.children, function (b, x) { b.classList.toggle("is-on", x === k); });
+      };
+      th.innerHTML = d.gallery.length > 1 ? d.gallery.map(function (g, k) { return '<button type="button" aria-label="' + g.cap.replace(/"/g, "&quot;") + '"><img src="' + g.img + '" alt=""></button>'; }).join("") : "";
+      [].forEach.call(th.children, function (b, k) { b.addEventListener("click", function () { pick(k); }); });
+      pick(0);
       $(".tl-detail__meta").textContent = [d.kindName, d.label !== d.kindName ? d.label : "", d.approx ? "" : d.date].filter(Boolean).join(" · ");
       $(".tl-detail__title").textContent = d.title;
       $(".tl-detail__alt").textContent = d.alt || "";

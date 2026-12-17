@@ -263,7 +263,6 @@ SOFAR_CH=[
  ("02","2020","Thumbnail with Breeze.","Thumbnail with Breeze.","ch02-thumbnail-with-breeze","Concept video & stills","概念影片及靜態攝影","“More swoon. More noon.”","「More swoon. More noon.」",""),
  ("03","2020","The Empire on Which the Sun Never Sets","日不落帝國","ch03-recit","sofar. Récit · interactive","sofar. Récit · 互動媒體","A new Story every day, and the audience voted on where the plot went next.","每日於 Instagram 限時動態更新，由觀眾投票決定故事走向。",""),
  ("04","2020","L’escarre","L’escarre","ch04-lescarre","Effects photography + Concept Readers Theatre","特效攝影 + 概念讀者劇場","Includes the micro-film reading “It Turns Out You and I Have Always Lived in a Space Capsule”.","包括微電影讀者劇場《原來你和我一直活在太空艙裏》。",""),
- ("04","2020","It Turns Out You and I Have Always Lived in a Space Capsule","原來你和我一直活在太空艙裏","ch04-readers-theatre","Concept Readers Theatre · micro-film","概念讀者劇場 · 微電影","The readers-theatre piece from Chapter 4.","第四章節的讀者劇場作品。",""),
  ("05","2020","Chaos When Dawn","混沌清晨","ch05-chaos-when-dawn","Conceptual photography, stream of consciousness","意識流概念攝影","","",""),
  ("06","2020","SUNLIKE","SUNLIKE","ch06-sunlike","sofar. Event · immersive","sofar. Event · 沉浸式體驗","Planned as an online sensory event for life at home. The pandemic cut it short, and it became the “What is sunkiss” element photo series.","原為居家期間的網上感官活動，因疫情中斷，後轉為「What is sunkiss」元素攝影。","interrupted"),
  ("07","2020","Freefall","割喉","ch07-freefall","Statement","宣言","Updates stopped in response to social issues, with a public statement. The pause lasted nine weeks.","因社會議題發表停更宣言，其後停止更新九週。","paused"),
@@ -284,6 +283,7 @@ SOFAR_FORMATS=[
  ("Novel","Stories published in serial fiction form.","以小說形式連載出版的故事。"),
 ]
 
+SOFAR_GALLERY={"ch04":[("ch04-readers-theatre","Concept Readers Theatre: It Turns Out You and I Have Always Lived in a Space Capsule","概念讀者劇場：《原來你和我一直活在太空艙裏》")]}
 SOFAR_DATES={"01":("Feb 2020","2020年2月"),"05":("Jul 2020","2020年7月"),"06":("Jul 2020","2020年7月"),"07":("Aug 2020","2020年8月"),"08":("Oct 2020","2020年10月"),"09":("Jan 2021","2021年1月"),"10":("Mar 2023","2023年3月"),"11":("Mar 2025","2025年3月")}
 # sofar. timeline: (id, date_en, date_zh, era, kind, en, zh, img, full, fmt_en, fmt_zh, note_en, note_zh, status, approx)
 SOFAR_TL=[
@@ -312,8 +312,9 @@ def sofar_timeline(L):
         title=zh if z else en; alt=en if z else zh
         label=("CH."+tid[2:4]) if kind=="chapter" else KIND[kind]
         date=dz if z else de
+        gal=[dict(img=P+img+"-sq.jpg",full=P+(full or img)+".jpg",cap=title)]+[dict(img=P+g+"-sq.jpg",full=P+g+".jpg",cap=(gz if z else ge)) for g,ge,gz in SOFAR_GALLERY.get(tid,[])]
         data.append(dict(id=tid,label=label,kind=kind,kindName=KIND[kind],date=date,approx=approx,title=title,alt=alt if alt!=title else "",
-            img=P+img+"-sq.jpg",full=P+(full or img)+".jpg",fmt=fzh if z else fen,note=nzh if z else nen,status=ST.get(st,"")))
+            img=P+img+"-sq.jpg",full=P+(full or img)+".jpg",fmt=fzh if z else fen,note=nzh if z else nen,status=ST.get(st,""),gallery=gal))
         nodes+=f'<li class="tl-node tl-node--{kind}" data-i="{i}" data-kind="{kind}"{" data-era="+chr(34)+era+chr(34) if era else ""}><button type="button" aria-label="{label} · {title}"><span class="tl-node__date code">{date}</span><span class="tl-node__dot" aria-hidden="true"></span><span class="tl-node__img"><img src="{P}{img}-sq.jpg" alt="" loading="lazy" width="800" height="800"></span><span class="tl-node__label code">{label}</span><span class="tl-node__title">{title}</span></button></li>'
     js=_j.dumps(data,ensure_ascii=False).replace("</","<\\/")
     chips="".join(f'<button type="button" class="chip{" is-on" if k=="all" else ""}" data-filter="{k}">{n}</button>' for k,n in [("all","全部" if z else "All"),("chapter","章節" if z else "Chapters"),("special","特別篇" if z else "Specials"),("identity","標誌" if z else "Identity")])
@@ -331,7 +332,7 @@ def sofar_timeline(L):
     <button class="tl-arrow tl-arrow--next" type="button" aria-label="{"下一項" if z else "Next"}">→</button>
   </div>
   <article class="tl-detail" id="tl-detail" aria-live="polite">
-    <button class="tl-detail__media sf-shot" type="button" data-full="" data-cap=""><img src="" alt=""></button>
+    <div class="tl-detail__mediawrap"><button class="tl-detail__media sf-shot" type="button" data-full="" data-cap=""><img src="" alt=""></button><div class="tl-detail__thumbs"></div><p class="code muted tl-detail__cap"></p></div>
     <div class="tl-detail__body">
       <p class="code muted tl-detail__meta"></p>
       <h3 class="tl-detail__title"></h3>

@@ -192,7 +192,9 @@
     f.src = box.getAttribute("data-embed");
     f.title = box.getAttribute("data-title") || "Spotify";
     f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
-    box.className = "player"; box.innerHTML = ""; box.appendChild(f);
+    var vid = box.classList.contains("player--video");
+    if (vid) f.setAttribute("allowfullscreen", "");
+    box.className = "player" + (vid ? " player--video" : ""); box.innerHTML = ""; box.appendChild(f);
   });
 })();
 
@@ -261,6 +263,12 @@
       $(".tl-detail__note").textContent = d.note || "";
       $(".tl-detail__status").innerHTML = d.status ? '<span class="sticker sticker--plain">' + d.status + "</span>" : "";
       $(".tl-detail__approx").hidden = !d.approx;
+      var esc2 = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+      $(".tl-detail__videos").innerHTML = (d.videos || []).map(function (v) {
+        return '<div class="tl-video"><p class="code">' + esc2(v.title) + '</p><div class="player player--consent player--video" data-embed="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.id) + '?rel=0" data-title="' + esc2(v.title) + '">' +
+          '<button class="btn btn--yellow" type="button">' + (zh ? "載入影片" : "Load the video") + '</button>' +
+          '<p class="code muted">' + (zh ? "載入後 YouTube 或會設置 Cookie，詳見" : "YouTube may set cookies once loaded — see our") + ' <a href="privacy.html">' + (zh ? "私隱政策" : "Privacy policy") + '</a> · <a href="https://www.youtube.com/watch?v=' + encodeURIComponent(v.id) + '" target="_blank" rel="noopener">' + (zh ? "在 YouTube 觀看 ↗" : "Watch on YouTube ↗") + '</a></p></div></div>';
+      }).join("") + (d.links || []).map(function (l) { return '<a class="btn" href="' + esc2(l.url) + '" target="_blank" rel="noopener">' + esc2(l.title) + ' ↗</a>'; }).join("");
       det.classList.remove("is-swap");
     }, 160);
     var v = visible(), pos = v.indexOf(nodes[i]) + 1;

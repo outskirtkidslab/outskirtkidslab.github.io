@@ -388,3 +388,13 @@ footer > .wrap{padding-top:64px}
 .tl-detail__thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 .tl-detail__cap{margin:10px 0 0}
 .tl-detail__cap:empty{display:none}
+
+.tl-node--presented .tl-node__dot{background:var(--asphalt)}
+.tl-detail__videos{display:flex;flex-direction:column;gap:16px;margin-top:18px}
+.tl-detail__videos:empty{display:none}
+.tl-video .code{margin:0 0 8px}
+.player--video{padding:24px}
+.player--video:not(.player--consent){padding:0;aspect-ratio:16/9}
+.player--video iframe{width:100%;height:100%;border:0;display:block}
+.tl-video .player{margin-top:0}
+.player--video iframe{height:100%!important}

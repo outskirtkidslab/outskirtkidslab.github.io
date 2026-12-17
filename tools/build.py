@@ -283,7 +283,16 @@ SOFAR_FORMATS=[
  ("Novel","Stories published in serial fiction form.","以小說形式連載出版的故事。"),
 ]
 
-SOFAR_GALLERY={"ch04":[("ch04-readers-theatre","Concept Readers Theatre: It Turns Out You and I Have Always Lived in a Space Capsule","概念讀者劇場：《原來你和我一直活在太空艙裏》")]}
+SOFAR_GALLERY={
+ "ch03":[("ch03-logo","Chapter 3 logo","第三章節標誌")],
+ "recall":[("recall-pt2-crew","Part 2 crew list","第二部份 Crew List")],
+ "hiatus":[("hiatus-2025-avatar","Profile image","頭像"),("hiatus-2025-banner","Banner: we’ve gone SOfAR","橫額：we’ve gone SOfAR")],
+ "ch04":[("ch04-readers-theatre","Concept Readers Theatre: It Turns Out You and I Have Always Lived in a Space Capsule","概念讀者劇場：《原來你和我一直活在太空艙裏》")]}
+SOFAR_VIDEOS={
+ "recall":[("-J9Kn_vjTBE","Part 1: Recall","第一部份：迴想")],
+ "guerilla":[("WxnWOTYv2PY","Guerilla (Cantonese version)","遊擊隊 Guerilla（粵語版）")],
+}
+SOFAR_LINKS={"recall":[("https://www.youtube.com/channel/UCmNgkxzplsuVH5N-SostthA","sofar. studio on YouTube","sofar. studio YouTube 頻道")]}
 SOFAR_DATES={"01":("Feb 2020","2020年2月"),"05":("Jul 2020","2020年7月"),"06":("Jul 2020","2020年7月"),"07":("Aug 2020","2020年8月"),"08":("Oct 2020","2020年10月"),"09":("Jan 2021","2021年1月"),"10":("Mar 2023","2023年3月"),"11":("Mar 2025","2025年3月")}
 # sofar. timeline: (id, date_en, date_zh, era, kind, en, zh, img, full, fmt_en, fmt_zh, note_en, note_zh, status, approx)
 SOFAR_TL=[
@@ -295,17 +304,22 @@ for no,yr,en,zh,img,fen,fzh,nen,nzh,st in SOFAR_CH:
     if no=="10":
         SOFAR_TL+= [
          ("anniv1","Feb 2021","2021年2月","2021","special","First anniversary","一週年紀念","anniversary-1st-2021",None,"Anniversary","週年紀念","One year of sofar.","sofar. 一週年。","",False),
+         ("recall","Apr 2021","2021年4月","2021","presented","The Recall trilogy","《迴想》三步曲","recall-pt2-poster",None,"sofar. Presented · music video","sofar. Presented · 音樂錄影帶","Music videos made with music production team Mumentum, creators and post-production team oh stop! and art team 90laboratory. Part 2, Abuse (the Cantonese version of “濕了分寸”), premiered on sofar. studio at noon on 6 April, and became the most-watched sofar. video. Kelwyn Chim produced and directed.","與音樂製作團隊 Mumentum、創作者及後製團隊 oh stop! 噢停，以及美術團隊久實實驗室 90laboratory 合作的音樂錄影帶。第二部份《虐》（《濕了分寸》粵語版）於四月六日正午十二時在 sofar. studio 首播，成為 sofar. 點擊次數最高的影片。監製及導演：Kelwyn Chim。","",False),
          ("fest","Jun 2021","2021年6月","2021","special","sofar. Festival: The Dimensions That We Should Find","sofar. Festival：維度","festival-2021-dimensions","festival-2021-poster","Festival","節慶","An open discussion on the philosophy of micro- and macro-worlds. Readers could message the account to join in.","探討微觀與宏觀世界哲學的公開討論，讀者可私訊官方帳號參與。","paused",False),
          ("festlogo","Jun 2021","2021年6月","2021","identity","Festival logo","Festival 標誌","logo-fest2021",None,"Framed f. · SOFAR PRESENTED","方框 f. · SOFAR PRESENTED","Made for the 2021 Festival. Now the main sofar. logo on this site.","為 2021 Festival 而設計，現為本網站上的 sofar. 主標誌。","",False),
          ("anniv2","Feb 2022","2022年2月","2022","special","Second anniversary","兩週年紀念","anniversary-2nd",None,"Anniversary","週年紀念","Two years of sofar.","sofar. 兩週年。","",False),
+         ("guerilla","May 2022","2022年5月","2022","presented","Guerilla (Cantonese version)","遊擊隊 Guerilla（粵語版）","guerilla-2022",None,"sofar. Presented · music","sofar. Presented · 音樂","A second collaboration with oh stop!: a Cantonese re-write of Oh My Girl’s “Guerilla”.","再度與 oh stop! 噢停合作，以粵語重新填詞演繹 Oh My Girl 的《Guerilla》。","",False),
         ]
     tid="ch"+no+("b" if img.endswith("readers-theatre") else "")
     de,dz=SOFAR_DATES.get(no,(yr or "TBC",(yr+"年") if yr else "年份待補"))
     SOFAR_TL.append((tid,de,dz,(de[-4:] if de[-4:].isdigit() else ""),"chapter",en,zh,img,None,fen,fzh,nen,nzh,st,de=="TBC"))
+    if no=="03":
+        SOFAR_TL.append(("presented","Apr 2020","2020年4月","2020","presented","sofar. Presented","sofar. Presented","presented-mark",None,"Grand Presentation mark","重大發表標記","The mark for sofar.’s most significant projects, and a seal of quality on work released together with partner platforms.","sofar. 重大發表項目的證明，亦會在與其他合作平台共同發表作品時使用，以確保作品質素。","",False))
+SOFAR_TL.append(("hiatus","2025","2025年","2025","identity","Hiatus: we’ve gone SOfAR","休館：we’ve gone SOfAR","hiatus-2025",None,"Hiatus logo","休館標誌","The logo sofar. wore when it closed its doors in 2025.","sofar. 於 2025 年休館時使用的標誌。","",False))
 def sofar_timeline(L):
     z=L=='zh'; r="" if L=="en" else "../"; P=f"{r}assets/img/projects/sofar/"
     ST={"paused":("暫停" if z else "Paused"),"interrupted":("中斷" if z else "Interrupted")}
-    KIND={"chapter":("章節" if z else "Chapter"),"special":("特別篇" if z else "Special"),"identity":("標誌" if z else "Identity")}
+    KIND={"chapter":("章節" if z else "Chapter"),"special":("特別篇" if z else "Special"),"identity":("標誌" if z else "Identity"),"presented":"sofar. Presented"}
     import json as _j
     data=[];nodes=""
     for i,(tid,de,dz,era,kind,en,zh,img,full,fen,fzh,nen,nzh,st,approx) in enumerate(SOFAR_TL):
@@ -314,10 +328,12 @@ def sofar_timeline(L):
         date=dz if z else de
         gal=[dict(img=P+img+"-sq.jpg",full=P+(full or img)+".jpg",cap=title)]+[dict(img=P+g+"-sq.jpg",full=P+g+".jpg",cap=(gz if z else ge)) for g,ge,gz in SOFAR_GALLERY.get(tid,[])]
         data.append(dict(id=tid,label=label,kind=kind,kindName=KIND[kind],date=date,approx=approx,title=title,alt=alt if alt!=title else "",
-            img=P+img+"-sq.jpg",full=P+(full or img)+".jpg",fmt=fzh if z else fen,note=nzh if z else nen,status=ST.get(st,""),gallery=gal))
+            img=P+img+"-sq.jpg",full=P+(full or img)+".jpg",fmt=fzh if z else fen,note=nzh if z else nen,status=ST.get(st,""),gallery=gal,
+            videos=[dict(id=v,title=(vz if z else ve)) for v,ve,vz in SOFAR_VIDEOS.get(tid,[])],
+            links=[dict(url=u,title=(lz if z else le)) for u,le,lz in SOFAR_LINKS.get(tid,[])]))
         nodes+=f'<li class="tl-node tl-node--{kind}" data-i="{i}" data-kind="{kind}"{" data-era="+chr(34)+era+chr(34) if era else ""}><button type="button" aria-label="{label} · {title}"><span class="tl-node__date code">{date}</span><span class="tl-node__dot" aria-hidden="true"></span><span class="tl-node__img"><img src="{P}{img}-sq.jpg" alt="" loading="lazy" width="800" height="800"></span><span class="tl-node__label code">{label}</span><span class="tl-node__title">{title}</span></button></li>'
     js=_j.dumps(data,ensure_ascii=False).replace("</","<\\/")
-    chips="".join(f'<button type="button" class="chip{" is-on" if k=="all" else ""}" data-filter="{k}">{n}</button>' for k,n in [("all","全部" if z else "All"),("chapter","章節" if z else "Chapters"),("special","特別篇" if z else "Specials"),("identity","標誌" if z else "Identity")])
+    chips="".join(f'<button type="button" class="chip{" is-on" if k=="all" else ""}" data-filter="{k}">{n}</button>' for k,n in [("all","全部" if z else "All"),("chapter","章節" if z else "Chapters"),("special","特別篇" if z else "Specials"),("presented","合作發表" if z else "Presented"),("identity","標誌" if z else "Identity")])
     eras="".join(f'<button type="button" class="chip chip--era" data-era="{e}">{e}</button>' for e in ["2020","2021","2022","2023","2025"])
     return f"""
 <section id="library"><div class="wrap">
@@ -340,6 +356,7 @@ def sofar_timeline(L):
       <p class="code tl-detail__fmt"></p>
       <p class="tl-detail__note"></p>
       <p class="tl-detail__status"></p>
+      <div class="tl-detail__videos"></div>
       <p class="code muted tl-detail__approx">{"此項目日期待補，按章節次序排列。" if z else "Date to be confirmed; placed in chapter order."}</p>
     </div>
   </article>
@@ -366,6 +383,8 @@ def sofar(L):
         ext+=f'<article class="sf-card">{fig(img,title,title)}{stk}<div class="sf-card__body"><span class="code muted">{yr or "sofar."}</span><h3>{title}</h3>'+(f'<p>{nzh if z else nen}</p>' if (nzh if z else nen) else '')+'</div></article>'
     fm="".join(f'<div class="fact"><span class="code muted">{"形式" if z else "Format"}</span><h3>{n}</h3><p>{dz if z else de}</p></div>' for n,de,dz in SOFAR_FORMATS)
     tixs=f'<a class="tix" href="{SOFAR_IG}" target="_blank" rel="noopener"><span class="tix__stub">{icon("Instagram")}<span>Instagram</span></span><span class="tix__label">{"@sofar_here 作品存檔" if z else "The archive on @sofar_here"}</span><span class="tix__arrow" aria-hidden="true">↗</span></a>'
+    tixs+=f'<a class="tix" href="https://www.youtube.com/@sofar_here/featured" target="_blank" rel="noopener"><span class="tix__stub">{icon("YouTube")}<span>YouTube</span></span><span class="tix__label">{"@sofar_here 影片" if z else "Videos on @sofar_here"}</span><span class="tix__arrow" aria-hidden="true">↗</span></a>'
+    tixs+=f'<a class="tix" href="https://www.youtube.com/channel/UCmNgkxzplsuVH5N-SostthA" target="_blank" rel="noopener"><span class="tix__stub">{icon("YouTube")}<span>YouTube</span></span><span class="tix__label">sofar. studio</span><span class="tix__arrow" aria-hidden="true">↗</span></a>'
     return f"""
 <div class="wrap project-hero">
   <p class="code">OKL/EXP-000 · {"攝影 · 影像 · 媒體藝術" if z else "Photo · Film · Media art"} · <span class="sticker sticker--plain" style="margin-left:6px">Archived</span></p>
@@ -436,13 +455,13 @@ M=f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
 PRIVACY=[
  ({"en":"1. Who we are","zh":"1. 我們是誰"},{"en":[f"Outskirt Kids Lab is an independent project hub run by Kelwyn Chim in London, United Kingdom (“we”, “us”, “our”). We are the controller of the personal data described in this policy. You can contact us at any time at {M}."],"zh":[f"Outskirt Kids Lab 是由 Kelwyn Chim 於英國倫敦營運的獨立項目平台（下稱「我們」）。我們是本政策所述個人資料的控制者。你可隨時透過 {M} 與我們聯絡。"]}),
  ({"en":"2. What this policy covers","zh":"2. 本政策的適用範圍"},{"en":["This policy explains how we handle personal data when you visit this website (including its Chinese pages) or contact us. It is written to meet the UK General Data Protection Regulation (UK GDPR), the Data Protection Act 2018 and the Privacy and Electronic Communications Regulations (PECR)."],"zh":["本政策說明你瀏覽本網站（包括中文頁面）或聯絡我們時，我們如何處理你的個人資料。本政策依照英國《一般資料保護條例》（UK GDPR）、《2018 年資料保護法》及《私隱及電子通訊規例》（PECR）撰寫。"]}),
- ({"en":"3. Information we collect","zh":"3. 我們收集的資料"},{"en":["<ul><li><b>When you email us:</b> your name, email address, the content of your message and anything else you choose to include.</li><li><b>When you visit the site:</b> our hosting provider, GitHub, automatically processes technical data such as your IP address and browser details in order to deliver the pages and keep them secure. We do not receive or store these logs.</li><li><b>Embedded content:</b> some pages offer a Spotify player, which only loads if you choose to load it. Once loaded, Spotify may collect data and set cookies under its own privacy policy. Links to YouTube, Instagram, TikTok, Pinterest and Linktree take you to those services, which have their own policies.</li></ul>","We do not use analytics, advertising cookies or tracking pixels, we do not take payments on this site, and we never sell your personal data. Our fonts are hosted on this website, so no font service receives your data."],"zh":["<ul><li><b>當你電郵給我們：</b>你的姓名、電郵地址、訊息內容，以及你選擇提供的其他資料。</li><li><b>當你瀏覽本網站：</b>我們的託管服務供應商 GitHub 會自動處理你的 IP 地址、瀏覽器資料等技術資訊，以傳送網頁及維護安全。我們不會接收或儲存這些紀錄。</li><li><b>嵌入內容：</b>部分頁面提供 Spotify 播放器，只會在你選擇載入後才會啟動。載入後，Spotify 或會按其私隱政策收集資料及設置 Cookie。前往 YouTube、Instagram、TikTok、Pinterest 及 Linktree 的連結會帶你到相關服務，該等服務各有其私隱政策。</li></ul>","我們不使用任何分析工具、廣告 Cookie 或追蹤像素，不在本網站收取任何款項，亦絕不出售你的個人資料。本網站的字型由本網站自行託管，不會向任何字型服務傳送你的資料。"]}),
+ ({"en":"3. Information we collect","zh":"3. 我們收集的資料"},{"en":["<ul><li><b>When you email us:</b> your name, email address, the content of your message and anything else you choose to include.</li><li><b>When you visit the site:</b> our hosting provider, GitHub, automatically processes technical data such as your IP address and browser details in order to deliver the pages and keep them secure. We do not receive or store these logs.</li><li><b>Embedded content:</b> some pages offer a Spotify player or YouTube videos, which only load if you choose to load them. YouTube videos use YouTube’s privacy-enhanced mode (youtube-nocookie.com). Once loaded, Spotify or YouTube (Google) may collect data and set cookies under their own privacy policies. Links to YouTube, Instagram, TikTok, Pinterest and Linktree take you to those services, which have their own policies.</li></ul>","We do not use analytics, advertising cookies or tracking pixels, we do not take payments on this site, and we never sell your personal data. Our fonts are hosted on this website, so no font service receives your data."],"zh":["<ul><li><b>當你電郵給我們：</b>你的姓名、電郵地址、訊息內容，以及你選擇提供的其他資料。</li><li><b>當你瀏覽本網站：</b>我們的託管服務供應商 GitHub 會自動處理你的 IP 地址、瀏覽器資料等技術資訊，以傳送網頁及維護安全。我們不會接收或儲存這些紀錄。</li><li><b>嵌入內容：</b>部分頁面提供 Spotify 播放器或 YouTube 影片，只會在你選擇載入後才會啟動；YouTube 影片採用其加強私隱模式（youtube-nocookie.com）。載入後，Spotify 或 YouTube（Google）或會按其私隱政策收集資料及設置 Cookie。前往 YouTube、Instagram、TikTok、Pinterest 及 Linktree 的連結會帶你到相關服務，該等服務各有其私隱政策。</li></ul>","我們不使用任何分析工具、廣告 Cookie 或追蹤像素，不在本網站收取任何款項，亦絕不出售你的個人資料。本網站的字型由本網站自行託管，不會向任何字型服務傳送你的資料。"]}),
  ({"en":"4. How we use your data and our lawful basis","zh":"4. 資料用途及法律依據"},{"en":["<ul><li>To reply to your enquiry and to discuss collaborations, projects or guest appearances — our legitimate interests in running Outskirt Kids Lab, or taking steps at your request before entering into an agreement.</li><li>To keep the website running and secure — our legitimate interests.</li><li>To meet our legal obligations, for example keeping records required by law — legal obligation.</li></ul>"],"zh":["<ul><li>回覆你的查詢，並商討合作、項目或嘉賓邀請——基於我們營運 Outskirt Kids Lab 的正當利益，或應你要求在訂立協議前採取的步驟。</li><li>維持網站運作及安全——基於我們的正當利益。</li><li>履行法律責任，例如保存法例要求的紀錄——基於法律責任。</li></ul>"]}),
- ({"en":"5. Who we share it with","zh":"5. 資料分享對象"},{"en":["We only share personal data with service providers that help us run the lab: Google (Gmail, which hosts our email) and GitHub (which hosts this website). If you choose to load the Spotify player, Spotify will receive data directly from your browser. We may also disclose data where the law requires it."],"zh":["我們只會與協助營運本平台的服務供應商分享個人資料：Google（Gmail，託管我們的電郵）及 GitHub（託管本網站）。如你選擇載入 Spotify 播放器，Spotify 將直接從你的瀏覽器接收資料。在法律要求下，我們亦可能披露資料。"]}),
+ ({"en":"5. Who we share it with","zh":"5. 資料分享對象"},{"en":["We only share personal data with service providers that help us run the lab: Google (Gmail, which hosts our email) and GitHub (which hosts this website). If you choose to load the Spotify player or a YouTube video, Spotify or YouTube will receive data directly from your browser. We may also disclose data where the law requires it."],"zh":["我們只會與協助營運本平台的服務供應商分享個人資料：Google（Gmail，託管我們的電郵）及 GitHub（託管本網站）。如你選擇載入 Spotify 播放器或 YouTube 影片，Spotify 或 YouTube 將直接從你的瀏覽器接收資料。在法律要求下，我們亦可能披露資料。"]}),
  ({"en":"6. International transfers","zh":"6. 跨境轉移"},{"en":["Google, GitHub and Spotify may process data outside the UK, including in the United States. Where they do, the transfer is protected by UK adequacy regulations (such as the UK Extension to the EU–US Data Privacy Framework) or by approved safeguards such as the UK International Data Transfer Addendum."],"zh":["Google、GitHub 及 Spotify 或會在英國境外（包括美國）處理資料。如有此情況，相關轉移受英國充分性規例（例如歐美資料私隱框架的英國延伸）或英國國際資料轉移附錄等認可保障措施保護。"]}),
  ({"en":"7. How long we keep it","zh":"7. 保存期限"},{"en":["We keep emails for as long as we need to deal with your enquiry and for up to two years afterwards, unless we have an ongoing working relationship with you or the law requires us to keep them longer. After that we delete them."],"zh":["我們會在處理你的查詢所需期間保存電郵，並於其後最多保存兩年；除非我們與你有持續的合作關係，或法律要求保存更長時間。期限屆滿後，我們會將其刪除。"]}),
  ({"en":"8. Your rights","zh":"8. 你的權利"},{"en":[f"Under UK data protection law you have the right to access your personal data, to have it corrected or erased, to restrict or object to how we use it, and to data portability. To use any of these rights, email {M}. We will reply within one month.","If you are unhappy with how we handle your data, please tell us first. You also have the right to complain to the Information Commissioner's Office (ICO) at <a href=\"https://ico.org.uk/make-a-complaint/\" target=\"_blank\" rel=\"noopener\">ico.org.uk</a> or on 0303 123 1113."],"zh":[f"根據英國資料保護法，你有權查閱你的個人資料、要求更正或刪除、限制或反對我們使用你的資料，以及要求資料可攜。如欲行使上述權利，請電郵至 {M}，我們會於一個月內回覆。","如你不滿意我們處理資料的方式，請先告知我們。你亦有權向英國資訊專員辦公室（ICO）投訴：<a href=\"https://ico.org.uk/make-a-complaint/\" target=\"_blank\" rel=\"noopener\">ico.org.uk</a>，電話 0303 123 1113。"]}),
- ({"en":"9. Cookies","zh":"9. Cookie"},{"en":["This website does not set any cookies of its own. The Spotify player only loads after you click to load it; Spotify may then set its own cookies. You can control or delete cookies at any time in your browser settings."],"zh":["本網站本身不會設置任何 Cookie。Spotify 播放器只會在你點擊載入後才會啟動，其後 Spotify 或會設置其 Cookie。你可隨時在瀏覽器設定中管理或刪除 Cookie。"]}),
+ ({"en":"9. Cookies","zh":"9. Cookie"},{"en":["This website does not set any cookies of its own. The Spotify player and YouTube videos only load after you click to load them; Spotify or YouTube may then set their own cookies. You can control or delete cookies at any time in your browser settings."],"zh":["本網站本身不會設置任何 Cookie。Spotify 播放器及 YouTube 影片只會在你點擊載入後才會啟動，其後 Spotify 或 YouTube 或會設置其 Cookie。你可隨時在瀏覽器設定中管理或刪除 Cookie。"]}),
  ({"en":"10. Children","zh":"10. 兒童"},{"en":[f"This website is not aimed at children under 13. If you believe a child has sent us personal data, please contact {M} and we will delete it."],"zh":[f"本網站並非以 13 歲以下兒童為對象。如你相信有兒童向我們提供了個人資料，請聯絡 {M}，我們會將其刪除。"]}),
  ({"en":"11. Changes to this policy","zh":"11. 政策更新"},{"en":["We may update this policy from time to time, for example when we add a new project or service. The date at the top shows when it was last changed."],"zh":["我們可能不時更新本政策，例如新增項目或服務時。頁首日期為最後更新日期。"]}),
 ]

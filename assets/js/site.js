@@ -194,3 +194,13 @@
     box.className = "player"; box.innerHTML = ""; box.appendChild(f);
   });
 })();
+
+/* ---- mobile menu ---- */
+(function () {
+  var bar = document.querySelector(".bar"), btn = bar && bar.querySelector(".menu-btn");
+  if (!btn) return;
+  var set = function (open) { bar.classList.toggle("is-open", open); btn.setAttribute("aria-expanded", open ? "true" : "false"); };
+  btn.addEventListener("click", function () { set(!bar.classList.contains("is-open")); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+  document.addEventListener("click", function (e) { if (!bar.contains(e.target)) set(false); });
+})();

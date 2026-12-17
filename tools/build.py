@@ -77,9 +77,10 @@ def head(L,page,title,desc,cur):
 <body data-root="{r}"{bodycls}>
 <header class="bar"><div class="wrap">
   <a class="bar__home" href="home.html" aria-label="Outskirt Kids Lab"><img class="sig" src="{r}assets/img/okl-signature.svg" alt="Outskirt Kids Lab"><img class="mini" src="{r}assets/img/okl-mini.svg" alt="OKL"></a>
-  <nav aria-label="Main">{nav}</nav>
+  <nav aria-label="Main" id="site-nav">{nav}</nav>
   <a class="lang" href="{other}" hreflang="{s["switch"][1]}">{s["switch"][0]}</a>
   <a class="btn btn--yellow" href="contact.html">{s["cta"]}</a>
+  <button class="menu-btn" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="{"選單" if L=="zh" else "Menu"}"><span></span><span></span></button>
 </div></header>
 <main>
 '''

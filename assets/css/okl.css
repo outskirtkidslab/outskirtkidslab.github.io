@@ -289,3 +289,5 @@ main:has(> .split:last-child) + footer{margin-top:0;border-top:0}
 .mail-actions{display:flex;flex-wrap:wrap;gap:14px}
 .mail-copy{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:28px}
 .mail-copy__addr{font:700 clamp(18px,2.4vw,26px)/1.2 var(--font-title);word-break:break-all;user-select:all}
+.btn__icon{flex:none;margin-right:10px;vertical-align:-4px}
+.mail-actions .btn{display:inline-flex;align-items:center}

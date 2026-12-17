@@ -1,0 +1,196 @@
+(function () {
+  var C = window.OKL || {};
+  var L = (document.documentElement.lang || "en").toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
+  var root = document.body.getAttribute("data-root") || "";
+  var zh = L === "zh";
+  var t = function (v) { return v && typeof v === "object" ? (v[L] || v.en || "") : (v || ""); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
+  var T = {
+    en: { next: "Next experiment", nextBody: 'Something new is on the bench. Got an idea? <a href="contact.html">Tell us.</a>',
+          listenOn: "Listen on", soonOn: "Soon on", contact: "Contact",
+          epTitle: "First episode lands soon.", epBody: "Follow on your podcast app and it will show up the day it drops.", ep: "Episode 01" },
+    zh: { next: "下一個實驗", nextBody: '新項目正在籌備中。有好構想？<a href="contact.html">告訴我們。</a>',
+          listenOn: "收聽：", soonOn: "即將登陸", contact: "聯絡",
+          epTitle: "第一集即將推出。", epBody: "在你的 Podcast 應用程式追蹤，推出後即可收聽。", ep: "第一集" }
+  }[L];
+  var stickerClass = function (st) {
+    st = (st || "").toUpperCase();
+    if (st === "LIVE") return "sticker sticker--live";
+    if (st === "SOLD OUT" || st === "ARCHIVED") return "sticker sticker--plain";
+    return "sticker";
+  };
+  var mailto = "mailto:" + (C.contactEmail || "") + "?subject=" + encodeURIComponent("Outskirt Kids Lab");
+
+  /* every "Get in touch" button with data-mail opens the email app */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-mail]"), function (a) { a.href = mailto; });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-email-text]"), function (el) { el.textContent = C.contactEmail || ""; });
+
+  /* project cards */
+  var cards = document.getElementById("project-cards");
+  if (cards && C.projects) {
+    var html = C.projects.map(function (p) {
+      return '<a class="card" href="' + esc(p.page || "#") + '">' +
+        (p.cover ? '<div class="card__media card__media--photo"><img src="' + root + esc(p.cover) + '" alt="" loading="lazy"></div>' : '<div class="card__media"><img src="' + root + 'assets/img/okl-star.svg" alt=""></div>') +
+        '<div class="card__body"><span class="code muted">' + esc(p.code) + ' · ' + esc(t(p.kind)) + '</span>' +
+        '<h3>' + esc(t(p.name)) + '</h3><p>' + esc(t(p.pitch)) + '</p></div>' +
+        '<span class="' + stickerClass(p.status) + '">' + esc(p.status) + '</span></a>';
+    }).join("");
+    html += '<div class="card card--placeholder"><span class="code muted">OKL/EXP-' +
+      String((C.projects.length || 0) + 1).padStart(3, "0") + '</span><h3>' + T.next + '</h3>' +
+      '<p class="muted">' + T.nextBody + '</p></div>';
+    cards.innerHTML = html;
+  }
+
+  /* lab log */
+  var log = document.getElementById("lab-log");
+  if (log && C.projects) {
+    log.innerHTML = C.projects.map(function (p) {
+      return '<tr><td class="code">' + esc(p.code) + '</td><td class="name"><a href="' + esc(p.page || "#") + '">' + esc(t(p.name)) + '</a></td>' +
+        '<td class="code">' + esc(t(p.kind)) + '</td><td><span class="' + stickerClass(p.status) + '">' + esc(p.status) + '</span></td>' +
+        '<td class="code muted">' + esc(p.date) + '</td></tr>';
+    }).join("");
+  }
+
+  /* socials (footer + contact page) */
+  var socialLinks = function () {
+    var s = C.social || {}, out = [];
+    if (s.instagram) out.push('<a href="' + esc(s.instagram) + '" target="_blank" rel="noopener">Instagram ↗</a>');
+    if (s.linkedin) out.push('<a href="' + esc(s.linkedin) + '" target="_blank" rel="noopener">LinkedIn ↗</a>');
+    if (s.youtube) out.push('<a href="' + esc(s.youtube) + '" target="_blank" rel="noopener">YouTube ↗</a>');
+    return out;
+  };
+  var soc = document.getElementById("socials");
+  if (soc) soc.innerHTML = socialLinks().concat(['<a href="contact.html">' + T.contact + '</a>']).join(" · ");
+  var soc2 = document.getElementById("contact-socials");
+  if (soc2) { var l = socialLinks(); soc2.innerHTML = l.join(""); if (!l.length) soc2.style.display = "none"; }
+
+  /* podcast: player + listen-on tags */
+  var player = document.getElementById("player");
+  if (player && C.podcast) {
+    var id = (C.podcast.spotifyShowId || "").trim();
+    if (id) {
+      player.className = "player player--consent";
+      player.setAttribute("data-embed", "https://open.spotify.com/embed/show/" + encodeURIComponent(id) + "?utm_source=generator");
+      player.innerHTML = '<button class="btn btn--yellow" type="button">' + (zh ? "載入 Spotify 播放器" : "Load the Spotify player") + '</button><p class="code muted">' + (zh ? "載入後 Spotify 或會設置 Cookie，詳見" : "Spotify may set cookies once loaded — see our") + ' <a href="privacy.html">' + (zh ? "私隱政策" : "Privacy policy") + '</a></p>';
+    } else if (false) {
+      player.innerHTML = '<iframe title="Spotify" src="https://open.spotify.com/embed/show/' + encodeURIComponent(id) +
+        '?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>';
+    } else {
+      player.className = "player player--soon";
+      player.innerHTML = '<img src="' + root + 'assets/img/okl-star.svg" alt=""><div><span class="code muted">' + T.ep + '</span>' +
+        '<h3>' + T.epTitle + '</h3><p class="muted" style="margin:6px 0 0">' + T.epBody + '</p></div>';
+    }
+  }
+  var listen = document.getElementById("listen");
+  if (listen && C.podcast && C.podcast.platforms) {
+    listen.innerHTML = C.podcast.platforms.map(function (pl) {
+      return pl.url
+        ? '<a href="' + esc(pl.url) + '" target="_blank" rel="noopener"><small>' + T.listenOn + '</small>' + esc(pl.name) + ' ↗</a>'
+        : '<span><small>' + T.soonOn + '</small>' + esc(pl.name) + '</span>';
+    }).join("");
+  }
+
+  /* tarot: main buttons in the ticket + full platform list */
+  if (C.tarot && C.tarot.links) {
+    var tl = document.getElementById("tarot-links");
+    if (tl) {
+      tl.innerHTML = C.tarot.links.filter(function (x) { return x.main; }).map(function (x, i) {
+        return '<a class="btn"' + (i === 0 ? ' style="background:#1a1a1a;color:#f3f0e8"' : '') + ' href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(t(x.label)) + ' ↗</a>';
+      }).join("");
+    }
+    var tp = document.getElementById("tarot-platforms");
+    if (tp) {
+      tp.innerHTML = C.tarot.links.map(function (x) {
+        return '<a class="linkbtn" href="' + esc(x.url) + '" target="_blank" rel="noopener"><small>' + esc(x.platform) + '</small><span>' + esc(t(x.label)) + '</span><b aria-hidden="true">↗</b></a>';
+      }).join("") + (C.tarot.linktree ? '<a class="linkbtn linkbtn--ghost" href="' + esc(C.tarot.linktree) + '" target="_blank" rel="noopener"><small>Linktree</small><span>' + (L === "zh" ? "所有連結" : "All links") + '</span><b aria-hidden="true">↗</b></a>' : "");
+    }
+  }
+
+  var y = document.getElementById("year"); if (y) y.textContent = new Date().getFullYear();
+})();
+
+/* ---- home hero: spinnable star + animated film grain ---- */
+(function () {
+  var box = document.getElementById("hero-star"), rot = document.getElementById("hero-star-rot");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (box && rot) {
+    var angle = 0, vel = reduce ? 0 : 0.25, dragging = false, last = null, lastT = 0, hover = null;
+    var center = function () { var r = box.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
+    var ang = function (e) { var c = center(); return Math.atan2(e.clientY - c.y, e.clientX - c.x) * 180 / Math.PI; };
+    var norm = function (d) { while (d > 180) d -= 360; while (d < -180) d += 360; return d; };
+    var downX = 0, downY = 0, moved = 0, zooming = false;
+    box.addEventListener("pointerdown", function (e) { if (zooming) return; dragging = true; last = ang(e); lastT = performance.now(); vel = 0; downX = e.clientX; downY = e.clientY; moved = 0; box.setPointerCapture(e.pointerId); });
+    box.addEventListener("pointermove", function (e) { if (dragging) moved = Math.max(moved, Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY)); });
+    /* splash: a tap (not a drag) on the star zooms into the main page */
+    var go = document.getElementById("splash-go");
+    var enter = function () {
+      if (zooming) return; zooming = true;
+      var next = document.body.getAttribute("data-next") || "home.html";
+      if (reduce) { location.href = next; return; }
+      document.body.classList.add("is-zooming");
+      setTimeout(function () { document.body.classList.add("is-leaving"); }, 820);
+      setTimeout(function () { location.href = next; }, 1050);
+    };
+    if (go) {
+      go.addEventListener("click", function (e) { e.preventDefault(); if (moved < 8) enter(); });
+      go.addEventListener("keydown", function (e) { if (e.key === " ") { e.preventDefault(); enter(); } });
+      window.addEventListener("pageshow", function (e) { if (e.persisted) { zooming = false; document.body.classList.remove("is-zooming", "is-leaving"); } });
+    }
+    box.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      var a = ang(e), d = norm(a - last), now = performance.now();
+      angle += d; vel = d / Math.max(1, now - lastT) * 16; last = a; lastT = now;
+    });
+    var up = function () { dragging = false; };
+    box.addEventListener("pointerup", up); box.addEventListener("pointercancel", up);
+    /* moving the cursor across the hero nudges the star (desktop) */
+    var hero = box.closest(".hero-home") || document;
+    hero.addEventListener("pointermove", function (e) {
+      if (dragging || e.pointerType !== "mouse") return;
+      if (hover !== null) vel += (e.clientX - hover) * 0.02;
+      hover = e.clientX;
+    });
+    hero.addEventListener("pointerleave", function () { hover = null; });
+    var idle = reduce ? 0 : 0.25;
+    (function tick() {
+      if (!dragging && !zooming) { vel += (idle - vel) * 0.03; angle += vel; }
+      vel = Math.max(-40, Math.min(40, vel));
+      rot.style.transform = "rotate(" + angle.toFixed(2) + "deg)";
+      requestAnimationFrame(tick);
+    })();
+  }
+  var cv = document.getElementById("grain");
+  if (cv) {
+    var S = 160, frames = [], ctx = cv.getContext("2d");
+    var make = function () {
+      var c = document.createElement("canvas"); c.width = c.height = S;
+      var x = c.getContext("2d"), img = x.createImageData(S, S), d = img.data;
+      for (var i = 0; i < d.length; i += 4) { var v = Math.random() * 255 | 0; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
+      x.putImageData(img, 0, 0); return c;
+    };
+    for (var k = 0; k < 6; k++) frames.push(make());
+    var fit = function () { var r = cv.getBoundingClientRect(); cv.width = Math.ceil(r.width / 2); cv.height = Math.ceil(r.height / 2); };
+    fit(); window.addEventListener("resize", fit);
+    var f = 0, lastDraw = 0;
+    var draw = function (t) {
+      if (t - lastDraw > 90) {
+        ctx.fillStyle = ctx.createPattern(frames[f++ % frames.length], "repeat");
+        ctx.fillRect(0, 0, cv.width, cv.height); lastDraw = t;
+      }
+      if (!reduce) requestAnimationFrame(draw);
+    };
+    reduce ? draw(1000) : requestAnimationFrame(draw);
+  }
+
+  /* click-to-load embeds (no third-party cookies until the visitor opts in) */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".player--consent button");
+    if (!b) return;
+    var box = b.closest(".player--consent");
+    var f = document.createElement("iframe");
+    f.src = box.getAttribute("data-embed");
+    f.title = box.getAttribute("data-title") || "Spotify";
+    f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+    box.className = "player"; box.innerHTML = ""; box.appendChild(f);
+  });
+})();

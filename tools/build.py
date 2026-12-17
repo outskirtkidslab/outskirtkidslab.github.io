@@ -1,0 +1,331 @@
+"""Builds the English pages (site root) and Chinese pages (/zh/). Run: python3 tools/build.py"""
+import os
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE="https://outskirtkidslab.github.io"
+import re as _re
+STAR_D=_re.search(r' d="([^"]+)"',open(os.path.join(ROOT,"assets/img/okl-star.svg")).read()).group(1)
+def star_block(label):
+    return f'''<div class="hero-star" id="hero-star" role="img" aria-label="{label}">
+    <svg viewBox="0 -40 160 160" aria-hidden="true"><defs><filter id="okl-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 14 -8.6" result="holes"/><feComposite in="SourceGraphic" in2="holes" operator="out"/></filter></defs>
+    <g id="hero-star-rot" style="transform-origin:80px 40px"><path d="{STAR_D}" fill="#1a1a1a" filter="url(#okl-grain)"/></g></svg>
+  </div>'''
+PAGES=["home.html","projects.html","about.html","podcast.html","daily-reset-tarot.html","contact.html","terms.html","privacy.html"]
+import time as _t
+V=str(int(_t.time()))
+
+S={
+'en':dict(lang="en",nav=[("projects.html","Projects"),("about.html","About"),("contact.html","Contact")],
+  cta="Get in touch",switch=("中","zh"),signoff="Made on the outskirts.",loc="London",terms="Terms",privacy="Privacy"),
+'zh':dict(lang="zh-Hant",nav=[("projects.html","項目"),("about.html","關於"),("contact.html","聯絡")],
+  cta="聯絡我們",switch=("EN","en"),signoff="Made on the outskirts.",loc="倫敦",terms="使用條款",privacy="私隱政策"),
+}
+def head(L,page,title,desc,cur):
+    s=S[L]; r="" if L=="en" else "../"
+    other = ("zh/" if L=="en" else "../")+page
+    nav="".join(f'<a href="{h}"{" aria-current=\"page\"" if l==cur else ""}>{l}</a>' for h,l in s["nav"])
+    zhfont='&family=Chiron+GoRound+TC:wght@400;500;700' if L=='zh' else ''
+    url=SITE+"/"+("" if L=="en" else "zh/")+page
+    alt_en=SITE+"/"+page; alt_zh=SITE+"/zh/"+page
+    return f'''<!doctype html>
+<html lang="{s["lang"]}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/assets/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="{alt_en}">
+<link rel="alternate" hreflang="zh-Hant" href="{alt_zh}">
+<link rel="icon" type="image/png" sizes="32x32" href="{r}assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="{r}assets/img/favicon.png">
+<link rel="apple-touch-icon" href="{r}assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="{r}assets/fonts/fonts.css?v={V}">
+<link rel="stylesheet" href="{r}assets/css/okl.css?v={V}">
+</head>
+<body data-root="{r}">
+<header class="bar"><div class="wrap">
+  <a class="bar__home" href="home.html" aria-label="Outskirt Kids Lab"><img class="sig" src="{r}assets/img/okl-signature.svg" alt="Outskirt Kids Lab"><img class="mini" src="{r}assets/img/okl-mini.svg" alt="OKL"></a>
+  <nav aria-label="Main">{nav}</nav>
+  <a class="lang" href="{other}" hreflang="{s["switch"][1]}">{s["switch"][0]}</a>
+  <a class="btn btn--yellow" href="contact.html">{s["cta"]}</a>
+</div></header>
+<main>
+'''
+def foot(L):
+    s=S[L]; r="" if L=="en" else "../"
+    return f'''</main>
+<footer><div class="wrap">
+  <p class="signoff">{s["signoff"]} <img src="{r}assets/img/okl-star.svg" alt=""></p>
+  <div class="foot"><span class="code muted">© <span id="year">2026</span> Outskirt Kids Lab · {s["loc"]}</span><span class="code" id="socials"></span><span class="code"><a href="terms.html">{s["terms"]}</a> · <a href="privacy.html">{s["privacy"]}</a></span></div>
+</div></footer>
+<script src="{r}assets/js/config.js?v={V}"></script>
+<script src="{r}assets/js/site.js?v={V}"></script>
+</body>
+</html>
+'''
+def div(L,kind="star"): return f'<div class="wrap"><img class="divider" src="{"" if L=="en" else "../"}assets/img/okl-divider-{kind}.svg" alt=""></div>'
+
+C={'en':{},'zh':{}}
+# ---------- INDEX
+C['en']['home.html']=("Outskirt Kids Lab — Made on the outskirts.","An independent London project hub for podcasts, YouTube, apps and events. Made on the outskirts.","",lambda L:f'''
+<div class="hero-home"><canvas class="grain" id="grain" aria-hidden="true"></canvas><div class="wrap hero hero--home">
+  <div class="hero__text">
+  <p class="code">Outskirt Kids Lab · London · Project hub</p>
+  <h1>Outskirt<br>Kids Lab</h1>
+  <p class="lead">An independent project hub for podcasts, YouTube, apps and events. Made on the outskirts.</p>
+  <div class="hero__cta"><a class="btn btn--yellow" href="projects.html">See the projects</a><a class="btn" href="about.html">About the lab</a></div>
+  </div>
+  {star_block("Outskirt Kids Lab star — drag to spin")}
+  <p class="code muted hero-hint">Drag the star ↻</p>
+</div></div>
+''')
+C['zh']['home.html']=("Outskirt Kids Lab — Made on the outskirts.","倫敦獨立項目平台：Podcast、YouTube、應用程式及活動。Made on the outskirts.","",lambda L:f'''
+<div class="hero-home"><canvas class="grain" id="grain" aria-hidden="true"></canvas><div class="wrap hero hero--home">
+  <div class="hero__text">
+  <p class="code">Outskirt Kids Lab · 倫敦 · 項目平台</p>
+  <h1>Outskirt<br>Kids Lab</h1>
+  <p class="lead">一個獨立項目平台，涵蓋 Podcast、YouTube、應用程式及活動。Made on the outskirts.</p>
+  <div class="hero__cta"><a class="btn btn--yellow" href="projects.html">瀏覽項目</a><a class="btn" href="about.html">關於我們</a></div>
+  </div>
+  {star_block("Outskirt Kids Lab 星星 — 拖動即可旋轉")}
+  <p class="code muted hero-hint">拖動星星即可旋轉 ↻</p>
+</div></div>
+''')
+
+def projects(L):
+    z=L=='zh'
+    return f'''
+<div class="wrap page-head">
+  <p class="code">{"項目" if z else "Projects"}</p>
+  <h1>{"進行中的實驗" if z else "What's on"}</h1>
+  <p class="lead">{"每個項目都是一次實驗：有編號、有狀態、有日期。" if z else "Every project is an experiment. It gets a number, a status and a date."}</p>
+</div>
+<section class="tight-top"><div class="wrap"><div class="grid" id="project-cards"></div></div></section>
+{div(L,"line")}
+<section><div class="wrap">
+  <div class="head"><h2>{"實驗紀錄" if z else "The lab log"}</h2></div>
+  <table class="log"><thead><tr><th class="code">{"編號" if z else "Code"}</th><th class="code">{"項目" if z else "Project"}</th><th class="code">{"類型" if z else "Kind"}</th><th class="code">{"狀態" if z else "Status"}</th><th class="code">{"日期" if z else "Date"}</th></tr></thead><tbody id="lab-log"></tbody></table>
+</div></section>
+'''
+C['en']['projects.html']=("Projects — Outskirt Kids Lab","Every Outskirt Kids Lab project: podcasts, YouTube, apps and events.","Projects",projects)
+C['zh']['projects.html']=("項目 — Outskirt Kids Lab","Outskirt Kids Lab 所有項目：Podcast、YouTube、應用程式及活動。","項目",projects)
+
+def about(L):
+    z=L=='zh'
+    return f'''
+<div class="wrap page-head">
+  <p class="code">{"關於" if z else "About"}</p>
+  <h1>{"關於我們" if z else "About the lab"}</h1>
+  <p class="lead">{"我們從邊緣出發：城市的邊緣，也是各個領域的邊緣。藝術、科學與商業，共處一室。" if z else "We start from the outskirts: of the city, and of every discipline. Art, science and business, in the same room."}</p>
+</div>
+{div(L)}
+<section><div class="wrap narrow">
+  <p class="body-lg">{"Outskirt Kids Lab 是一個以倫敦為基地的項目平台，專門孕育難以歸類的項目：Podcast、YouTube 頻道、應用程式、活動，以及下一個未知的構想。" if z else "Outskirt Kids Lab is a London-based project hub for ideas that are hard to label: podcasts, YouTube channels, apps, events and whatever comes next."}</p>
+  <p class="body-lg">{"以孩子的好奇心，做出成熟的成果。每次實驗都有編號，每個編號都會完成。" if z else "Kids' curiosity, grown-up results. Every experiment gets a number, and every number gets finished."}</p>
+  <p class="code muted" style="margin-top:40px">{"創辦人 Kelwyn Chim · 品牌設計師、創意總監" if z else "Founded by Kelwyn Chim · brand designer and creative director"}</p>
+  <div class="hero__cta" style="margin-top:48px"><a class="btn btn--yellow" href="projects.html">{"瀏覽項目" if z else "See the projects"}</a><a class="btn" href="contact.html">{"聯絡我們" if z else "Get in touch"}</a></div>
+</div></section>
+'''
+C['en']['about.html']=("About — Outskirt Kids Lab","About Outskirt Kids Lab, an independent London project hub.","About",about)
+C['zh']['about.html']=("關於 — Outskirt Kids Lab","關於 Outskirt Kids Lab：倫敦獨立項目平台。","關於",about)
+# ---------- PODCAST
+def pod(L):
+    z=L=='zh'
+    return f'''
+<div class="wrap project-hero">
+  <p class="code">OKL/EXP-001 · Podcast · <span class="sticker" style="margin-left:6px">Soon</span></p>
+  <h1 style="margin-top:18px">{"GenZ城市論壇" if z else "GenZ City Forum"}</h1>
+  <p class="code muted" style="margin-top:10px">{"GenZ City Forum" if z else "GenZ城市論壇"}</p>
+  <p class="lead">{"專為香港及澳門聽眾而設的粵語清談節目。0 prep, 0 chur, 0嬲。" if z else "A Cantonese talk show for listeners in Hong Kong and Macau. 0 prep, 0 pressure, 0 anger."}</p>
+  <div class="ticket" style="margin-top:32px">
+    <div class="ticket__stub"><span class="code">{"第一集" if z else "Episode 01"}</span><b>{"即將推出" if z else "Coming soon"}</b></div>
+    <div class="ticket__go"><a class="btn" href="#listen-on" style="background:#1a1a1a;color:#f3f0e8">{"收聽平台" if z else "Where to listen"}</a><a class="btn" href="contact.html">{"提議話題" if z else "Pitch a topic"}</a></div>
+  </div>
+</div>
+{div(L)}
+<section id="listen-on"><div class="wrap">
+  <div class="head"><h2>{"收聽" if z else "Listen"}</h2><p class="code muted">{"立即追蹤，新一集推出時會自動出現。" if z else "Follow now — new episodes show up automatically."}</p></div>
+  <div class="listen" id="listen"></div>
+  <div class="player" id="player"></div>
+</div></section>
+<section><div class="wrap">
+  <h2>{"玩法" if z else "How it works"}</h2>
+  <div class="facts">
+    <div class="fact"><span class="code muted">01</span><h3>{"開場宣誓" if z else "The oath"}</h3><p>{"每集開首一同承諾：無論談甚麼話題，都不准動氣。" if z else "Every episode opens with a shared promise: whatever the topic, nobody gets angry."}</p></div>
+    <div class="fact"><span class="code muted">02</span><h3>{"真心辯論" if z else "The argument"}</h3><p>{"三位主持，一個城市話題，說真心話。粵語進行，沒有劇本。" if z else "Three hosts, one city topic, honest opinions. In Cantonese, with no script."}</p></div>
+    <div class="fact"><span class="code muted">03</span><h3>{"AI 判決" if z else "The verdict"}</h3><p>{"節目最後由 AI 為主持評分。最高分者成為 MVP，最低分者負責選定下集話題。" if z else "At the end, AI scores the hosts. The top scorer is MVP; the lowest picks the next topic."}</p></div>
+  </div>
+</div></section>
+'''
+C['en']['podcast.html']=("GenZ City Forum — a podcast from Outskirt Kids Lab","A Cantonese talk show for listeners in Hong Kong and Macau. 0 prep, 0 pressure, 0 anger.","Podcast",pod)
+C['zh']['podcast.html']=("GenZ城市論壇 — Outskirt Kids Lab podcast","專為香港及澳門聽眾而設的粵語清談節目。0 prep, 0 chur, 0嬲。","Podcast",pod)
+# ---------- TAROT
+
+TAROT_LINKS=[
+ ("YouTube",{"en":"Today's reading","zh":"今日塔羅"},"https://www.youtube.com/@DailyResetTarot"),
+ ("YouTube",{"en":"Sunday Reset: your week ahead","zh":"星期日一週預測"},"https://www.youtube.com/playlist?list=PLPTGCUf97HzI"),
+ ("Spotify",{"en":"Weekly Stars podcast","zh":"Weekly Stars Podcast"},"https://open.spotify.com/show/4R14Eyit98D3VgG0cWjmU6"),
+ ("Instagram",{"en":"@dailyresettarot","zh":"@dailyresettarot"},"https://www.instagram.com/dailyresettarot"),
+ ("TikTok",{"en":"@dailyresettarot","zh":"@dailyresettarot"},"https://tiktok.com/@dailyresettarot"),
+ ("Pinterest",{"en":"Boards","zh":"靈感板"},"https://www.pinterest.com/dailyresettarot/"),
+ ("Linktree",{"en":"All links","zh":"所有連結"},"https://linktr.ee/dailyresettarot"),
+]
+TAROT_SPOTIFY="4R14Eyit98D3VgG0cWjmU6"
+
+# generic line icons (not brand logos) — 24px, stroke = currentColor
+ICON={
+ "YouTube":'<path d="M9 7.5v9l7.5-4.5z" fill="currentColor" stroke="none"/><rect x="2.5" y="4.5" width="19" height="15" rx="4"/>',
+ "Spotify":'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="6" rx="1.5"/>',
+ "Instagram":'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/>',
+ "TikTok":'<path d="M9 18.5a3 3 0 1 1-3-3"/><path d="M9 18.5V4.5h3.5"/><path d="M12.5 4.5c0 3 2 5 5 5"/>',
+ "Pinterest":'<path d="M12 21s6-6.2 6-11a6 6 0 0 0-12 0c0 4.8 6 11 6 11z"/><circle cx="12" cy="10" r="2.2"/>',
+ "Linktree":'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+}
+def icon(name): return f'<svg class="tix__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICON.get(name,"")}</svg>'
+def tix(L):
+    return "".join(f'<a class="tix" href="{u}" target="_blank" rel="noopener"><span class="tix__stub">{icon(p)}<span>{p}</span></span><span class="tix__label">{lab[L]}</span><span class="tix__arrow" aria-hidden="true">↗</span></a>' for p,lab,u in TAROT_LINKS)
+def tarot(L):
+    z=L=='zh'
+    return f'''
+<div class="wrap project-hero">
+  <p class="code">OKL/EXP-002 · YouTube · <span class="sticker sticker--live" style="margin-left:6px">Live</span></p>
+  <h1 style="margin-top:18px">Daily Reset<br>Tarot</h1>
+  <p class="lead">{"YouTube 每日塔羅。每天抽一張牌，給你一個提示，讓一天重新開始。逢星期日更有一週生活預測。" if z else "A daily tarot reading on YouTube. One card a day, one prompt, a fresh start. Every Sunday: a life forecast for the week ahead."}</p>
+  <div class="ticket" style="margin-top:32px">
+    <div class="ticket__stub"><span class="code">{"每日 + 逢星期日" if z else "Daily + Sundays"}</span><b>{"已推出" if z else "Out now"}</b></div>
+    <div class="ticket__go"><a class="btn" style="background:#1a1a1a;color:#f3f0e8" href="https://www.youtube.com/@DailyResetTarot" target="_blank" rel="noopener">{"YouTube 今日塔羅" if z else "Today's reading"} ↗</a><a class="btn" href="#watch">{"所有平台" if z else "All platforms"}</a></div>
+  </div>
+</div>
+<div class="wrap"><figure class="project-photo"><img src="{"" if L=="en" else "../"}assets/img/projects/daily-reset-tarot.jpg" alt="{"Daily Reset Tarot：每日塔羅頻道封面" if z else "Daily Reset Tarot channel artwork"}" width="2400" height="1350" loading="eager"></figure></div>
+{div(L)}
+<section id="watch"><div class="wrap">
+  <div class="head"><h2>{"收看及收聽" if z else "Watch & listen"}</h2><p class="code muted">{"一按即達各平台" if z else "One tap to every platform"}</p></div>
+  <div class="tix-grid">{tix(L)}</div>
+  <div class="player player--consent" style="margin-top:56px" data-embed="https://open.spotify.com/embed/show/{TAROT_SPOTIFY}?utm_source=generator" data-title="Weekly Stars on Spotify"><button class="btn btn--yellow" type="button">{"載入 Spotify 播放器" if z else "Load the Spotify player"}</button><p class="code muted">{"載入後 Spotify 或會設置 Cookie，詳見" if z else "Spotify may set cookies once loaded — see our"} <a href="privacy.html">{"私隱政策" if z else "Privacy policy"}</a></p></div>
+</div></section>
+<section><div class="wrap">
+  <h2>{"如何使用" if z else "How to use it"}</h2>
+  <div class="facts">
+    <div class="fact"><span class="code muted">01</span><h3>{"停一停" if z else "Pause"}</h3><p>{"每天選一個時間，泡一杯飲品，想想今天最想處理的事。" if z else "Pick a moment each day, make a drink, and think about what you most want to work through today."}</p></div>
+    <div class="fact"><span class="code muted">02</span><h3>{"抽一張" if z else "Pull"}</h3><p>{"觀看當日的影片，聽聽今天的牌想告訴你甚麼。" if z else "Watch the day's video and hear what today's card wants to tell you."}</p></div>
+    <div class="fact"><span class="code muted">03</span><h3>{"重新開始" if z else "Reset"}</h3><p>{"帶著一個提示展開這一天，明天再來。" if z else "Carry one prompt into your day. Come back tomorrow."}</p></div>
+  </div>
+  <div class="fact fact--wide"><span class="code muted">{"逢星期日" if z else "Every Sunday"}</span><h3>{"一週生活預測" if z else "The week ahead"}</h3><p>{"星期日的影片為你預測整個星期：工作、感情與日常生活，各有一個提示。" if z else "Sunday's video forecasts the whole week: work, relationships and everyday life, each with one prompt."}</p></div>
+</div></section>
+'''
+C['en']['daily-reset-tarot.html']=("Daily Reset Tarot — Outskirt Kids Lab","A daily tarot reading on YouTube from Outskirt Kids Lab, plus a weekly life forecast every Sunday.","Tarot",tarot)
+C['zh']['daily-reset-tarot.html']=("Daily Reset Tarot — Outskirt Kids Lab","Outskirt Kids Lab 的 YouTube 每日塔羅，逢星期日更有一週生活預測。","塔羅",tarot)
+# ---------- CONTACT
+def contact(L):
+    z=L=='zh'
+    return f'''
+<div class="wrap hero contact-page">
+  <p class="code">{"聯絡" if z else "Contact"}</p>
+  <h1>{"聯絡我們" if z else "Get in touch"}</h1>
+  <p class="lead">{"無論是合作、場地、Podcast 嘉賓，或是下一個實驗的構想，都歡迎來信。" if z else "Whether it's a collaboration, a venue, a podcast guest or an idea for the next experiment, we'd love to hear from you."}</p>
+  <div class="hero__cta"><a class="btn btn--yellow btn--big" data-mail href="#">{"聯絡我們" if z else "Get in touch"} ↗</a></div>
+  <p class="code muted" style="margin-top:18px" data-email-text></p>
+  <div class="listen" id="contact-socials" style="margin-top:28px"></div>
+</div>
+'''
+C['en']['contact.html']=("Contact — Outskirt Kids Lab","Get in touch with Outskirt Kids Lab.","Contact",contact)
+C['zh']['contact.html']=("聯絡 — Outskirt Kids Lab","聯絡 Outskirt Kids Lab。","聯絡",contact)
+
+UPDATED={"en":"17 December 2026","zh":"2026年12月17日"}
+EMAIL="kelwync.w@gmail.com"
+def legal_page(L,title_en,title_zh,sections):
+    z=L=='zh'
+    body="".join(f'<h2>{h[L]}</h2>'+"".join(f'<p>{x}</p>' if not x.startswith("<ul") else x for x in ps[L]) for h,ps in sections)
+    note='<p class="legal-note">本中文版本僅供參考。如中英文版本有任何歧義，概以英文版本為準。</p>' if z else ''
+    return f'''
+<div class="wrap page-head">
+  <p class="code">{"法律資訊" if z else "Legal"}</p>
+  <h1>{title_zh if z else title_en}</h1>
+  <p class="code muted" style="margin-top:20px">{"最後更新：" if z else "Last updated: "}{UPDATED[L]}</p>
+</div>
+<section class="tight-top"><div class="wrap narrow legal">{note}{body}</div></section>
+'''
+M=f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
+PRIVACY=[
+ ({"en":"1. Who we are","zh":"1. 我們是誰"},{"en":[f"Outskirt Kids Lab is an independent project hub run by Kelwyn Chim in London, United Kingdom (“we”, “us”, “our”). We are the controller of the personal data described in this policy. You can contact us at any time at {M}."],"zh":[f"Outskirt Kids Lab 是由 Kelwyn Chim 於英國倫敦營運的獨立項目平台（下稱「我們」）。我們是本政策所述個人資料的控制者。你可隨時透過 {M} 與我們聯絡。"]}),
+ ({"en":"2. What this policy covers","zh":"2. 本政策的適用範圍"},{"en":["This policy explains how we handle personal data when you visit this website (including its Chinese pages) or contact us. It is written to meet the UK General Data Protection Regulation (UK GDPR), the Data Protection Act 2018 and the Privacy and Electronic Communications Regulations (PECR)."],"zh":["本政策說明你瀏覽本網站（包括中文頁面）或聯絡我們時，我們如何處理你的個人資料。本政策依照英國《一般資料保護條例》（UK GDPR）、《2018 年資料保護法》及《私隱及電子通訊規例》（PECR）撰寫。"]}),
+ ({"en":"3. Information we collect","zh":"3. 我們收集的資料"},{"en":["<ul><li><b>When you email us:</b> your name, email address, the content of your message and anything else you choose to include.</li><li><b>When you visit the site:</b> our hosting provider, GitHub, automatically processes technical data such as your IP address and browser details in order to deliver the pages and keep them secure. We do not receive or store these logs.</li><li><b>Embedded content:</b> some pages offer a Spotify player, which only loads if you choose to load it. Once loaded, Spotify may collect data and set cookies under its own privacy policy. Links to YouTube, Instagram, TikTok, Pinterest and Linktree take you to those services, which have their own policies.</li></ul>","We do not use analytics, advertising cookies or tracking pixels, we do not take payments on this site, and we never sell your personal data. Our fonts are hosted on this website, so no font service receives your data."],"zh":["<ul><li><b>當你電郵給我們：</b>你的姓名、電郵地址、訊息內容，以及你選擇提供的其他資料。</li><li><b>當你瀏覽本網站：</b>我們的託管服務供應商 GitHub 會自動處理你的 IP 地址、瀏覽器資料等技術資訊，以傳送網頁及維護安全。我們不會接收或儲存這些紀錄。</li><li><b>嵌入內容：</b>部分頁面提供 Spotify 播放器，只會在你選擇載入後才會啟動。載入後，Spotify 或會按其私隱政策收集資料及設置 Cookie。前往 YouTube、Instagram、TikTok、Pinterest 及 Linktree 的連結會帶你到相關服務，該等服務各有其私隱政策。</li></ul>","我們不使用任何分析工具、廣告 Cookie 或追蹤像素，不在本網站收取任何款項，亦絕不出售你的個人資料。本網站的字型由本網站自行託管，不會向任何字型服務傳送你的資料。"]}),
+ ({"en":"4. How we use your data and our lawful basis","zh":"4. 資料用途及法律依據"},{"en":["<ul><li>To reply to your enquiry and to discuss collaborations, projects or guest appearances — our legitimate interests in running Outskirt Kids Lab, or taking steps at your request before entering into an agreement.</li><li>To keep the website running and secure — our legitimate interests.</li><li>To meet our legal obligations, for example keeping records required by law — legal obligation.</li></ul>"],"zh":["<ul><li>回覆你的查詢，並商討合作、項目或嘉賓邀請——基於我們營運 Outskirt Kids Lab 的正當利益，或應你要求在訂立協議前採取的步驟。</li><li>維持網站運作及安全——基於我們的正當利益。</li><li>履行法律責任，例如保存法例要求的紀錄——基於法律責任。</li></ul>"]}),
+ ({"en":"5. Who we share it with","zh":"5. 資料分享對象"},{"en":["We only share personal data with service providers that help us run the lab: Google (Gmail, which hosts our email) and GitHub (which hosts this website). If you choose to load the Spotify player, Spotify will receive data directly from your browser. We may also disclose data where the law requires it."],"zh":["我們只會與協助營運本平台的服務供應商分享個人資料：Google（Gmail，託管我們的電郵）及 GitHub（託管本網站）。如你選擇載入 Spotify 播放器，Spotify 將直接從你的瀏覽器接收資料。在法律要求下，我們亦可能披露資料。"]}),
+ ({"en":"6. International transfers","zh":"6. 跨境轉移"},{"en":["Google, GitHub and Spotify may process data outside the UK, including in the United States. Where they do, the transfer is protected by UK adequacy regulations (such as the UK Extension to the EU–US Data Privacy Framework) or by approved safeguards such as the UK International Data Transfer Addendum."],"zh":["Google、GitHub 及 Spotify 或會在英國境外（包括美國）處理資料。如有此情況，相關轉移受英國充分性規例（例如歐美資料私隱框架的英國延伸）或英國國際資料轉移附錄等認可保障措施保護。"]}),
+ ({"en":"7. How long we keep it","zh":"7. 保存期限"},{"en":["We keep emails for as long as we need to deal with your enquiry and for up to two years afterwards, unless we have an ongoing working relationship with you or the law requires us to keep them longer. After that we delete them."],"zh":["我們會在處理你的查詢所需期間保存電郵，並於其後最多保存兩年；除非我們與你有持續的合作關係，或法律要求保存更長時間。期限屆滿後，我們會將其刪除。"]}),
+ ({"en":"8. Your rights","zh":"8. 你的權利"},{"en":[f"Under UK data protection law you have the right to access your personal data, to have it corrected or erased, to restrict or object to how we use it, and to data portability. To use any of these rights, email {M}. We will reply within one month.","If you are unhappy with how we handle your data, please tell us first. You also have the right to complain to the Information Commissioner's Office (ICO) at <a href=\"https://ico.org.uk/make-a-complaint/\" target=\"_blank\" rel=\"noopener\">ico.org.uk</a> or on 0303 123 1113."],"zh":[f"根據英國資料保護法，你有權查閱你的個人資料、要求更正或刪除、限制或反對我們使用你的資料，以及要求資料可攜。如欲行使上述權利，請電郵至 {M}，我們會於一個月內回覆。","如你不滿意我們處理資料的方式，請先告知我們。你亦有權向英國資訊專員辦公室（ICO）投訴：<a href=\"https://ico.org.uk/make-a-complaint/\" target=\"_blank\" rel=\"noopener\">ico.org.uk</a>，電話 0303 123 1113。"]}),
+ ({"en":"9. Cookies","zh":"9. Cookie"},{"en":["This website does not set any cookies of its own. The Spotify player only loads after you click to load it; Spotify may then set its own cookies. You can control or delete cookies at any time in your browser settings."],"zh":["本網站本身不會設置任何 Cookie。Spotify 播放器只會在你點擊載入後才會啟動，其後 Spotify 或會設置其 Cookie。你可隨時在瀏覽器設定中管理或刪除 Cookie。"]}),
+ ({"en":"10. Children","zh":"10. 兒童"},{"en":[f"This website is not aimed at children under 13. If you believe a child has sent us personal data, please contact {M} and we will delete it."],"zh":[f"本網站並非以 13 歲以下兒童為對象。如你相信有兒童向我們提供了個人資料，請聯絡 {M}，我們會將其刪除。"]}),
+ ({"en":"11. Changes to this policy","zh":"11. 政策更新"},{"en":["We may update this policy from time to time, for example when we add a new project or service. The date at the top shows when it was last changed."],"zh":["我們可能不時更新本政策，例如新增項目或服務時。頁首日期為最後更新日期。"]}),
+]
+TERMS=[
+ ({"en":"1. About these terms","zh":"1. 關於本條款"},{"en":[f"These terms apply to your use of this website, which is run by Kelwyn Chim, trading as Outskirt Kids Lab, in London, United Kingdom (“we”, “us”, “our”). By using the website you agree to these terms. If you do not agree, please do not use the website. Contact: {M}."],"zh":[f"本條款適用於你使用本網站。本網站由 Kelwyn Chim 以 Outskirt Kids Lab 名義於英國倫敦營運（下稱「我們」）。使用本網站即表示你同意本條款；如不同意，請勿使用本網站。聯絡電郵：{M}。"]}),
+ ({"en":"2. Using the website","zh":"2. 使用本網站"},{"en":["The website is free to use. We may update, change, suspend or withdraw any part of it at any time, and we do not guarantee that it will always be available or free from errors.","You must not misuse the website: for example, by introducing viruses or other harmful code, trying to gain unauthorised access to it, or using it for any unlawful purpose."],"zh":["本網站可免費使用。我們可隨時更新、更改、暫停或撤回網站任何部分，亦不保證網站會一直可用或沒有錯誤。","你不得濫用本網站，例如植入病毒或其他有害程式、試圖未經授權存取網站，或將網站用於任何違法用途。"]}),
+ ({"en":"3. Our content and brand","zh":"3. 我們的內容及品牌"},{"en":["Unless stated otherwise, the content on this website — including text, images, the Outskirt Kids Lab name, the OKL star and wordmark — is owned by or licensed to us. You are welcome to view it and to share links to it, but you may not copy, adapt or use it for commercial purposes without our written permission.","Other names and marks shown on this website (such as YouTube, Spotify, Instagram, TikTok, Pinterest and Linktree) belong to their respective owners."],"zh":["除另有說明外，本網站內容——包括文字、圖像、Outskirt Kids Lab 名稱、OKL 星形標誌及字標——均由我們擁有或獲授權使用。歡迎你瀏覽及分享連結，但未經我們書面許可，不得複製、改編或作商業用途。","本網站所示的其他名稱及標記（例如 YouTube、Spotify、Instagram、TikTok、Pinterest 及 Linktree）屬其各自擁有人所有。"]}),
+ ({"en":"4. Information only — including tarot content","zh":"4. 內容僅供參考——包括塔羅內容"},{"en":["The content on this website and in our projects is for general information, entertainment and reflection only. In particular, Daily Reset Tarot readings and forecasts are offered for entertainment and personal reflection; they are not professional advice of any kind, including medical, psychological, legal or financial advice, and you should not rely on them to make important decisions."],"zh":["本網站及各項目的內容僅供一般參考、娛樂及自我反思之用。特別是 Daily Reset Tarot 的塔羅解讀及預測，僅作娛樂及個人反思用途，並不構成任何專業意見（包括醫療、心理、法律或財務意見），你不應依賴其作出重要決定。"]}),
+ ({"en":"5. Links and embedded content","zh":"5. 連結及嵌入內容"},{"en":["This website links to, and may embed content from, third-party services. We have no control over those services and are not responsible for their content, availability or privacy practices. Your use of them is governed by their own terms."],"zh":["本網站載有第三方服務的連結，亦可能嵌入其內容。我們無法控制該等服務，亦不對其內容、可用性或私隱做法負責。你使用該等服務時，須受其條款約束。"]}),
+ ({"en":"6. Messages and ideas you send us","zh":"6. 你寄給我們的訊息及構想"},{"en":["When you contact us, please do not send anything confidential unless we have agreed to keep it confidential in writing. We will handle your personal data as described in our <a href=\"privacy.html\">Privacy policy</a>."],"zh":["聯絡我們時，除非我們已以書面同意保密，否則請勿傳送任何機密資料。我們會按<a href=\"privacy.html\">私隱政策</a>處理你的個人資料。"]}),
+ ({"en":"7. Our responsibility to you","zh":"7. 我們的責任"},{"en":["Nothing in these terms excludes or limits our liability for death or personal injury caused by our negligence, for fraud or fraudulent misrepresentation, or for anything else that cannot be excluded or limited under the law of England and Wales. Nothing in these terms affects your statutory rights as a consumer.","Subject to that, because the website is provided free of charge for general information, we are not liable for any loss or damage arising from your use of, or reliance on, the website or its content. If you use the website for business purposes, we are not liable for any loss of profit, sales, business, revenue, goodwill or data, or for any indirect or consequential loss."],"zh":["本條款不排除或限制我們因疏忽導致死亡或人身傷害、欺詐或欺詐性失實陳述，或其他根據英格蘭及威爾斯法律不得排除或限制的責任。本條款不影響你作為消費者的法定權利。","在上述前提下，由於本網站為免費提供的一般資訊，對於你使用或依賴本網站或其內容而引致的任何損失或損害，我們概不負責。如你將本網站用於商業用途，我們不對任何利潤、銷售、業務、收入、商譽或資料的損失，或任何間接或相應損失負責。"]}),
+ ({"en":"8. Changes to these terms","zh":"8. 條款更新"},{"en":["We may update these terms from time to time. The date at the top shows when they were last changed. Please check this page when you use the website."],"zh":["我們可能不時更新本條款，頁首日期為最後更新日期。請在使用本網站時查閱本頁。"]}),
+ ({"en":"9. Governing law","zh":"9. 管轄法律"},{"en":["These terms are governed by the law of England and Wales. The courts of England and Wales have non-exclusive jurisdiction over any dispute. If you live in Scotland or Northern Ireland, you may also bring proceedings in your local courts."],"zh":["本條款受英格蘭及威爾斯法律管轄。英格蘭及威爾斯法院對任何爭議具非專屬管轄權。如你居於蘇格蘭或北愛爾蘭，亦可在當地法院提出訴訟。"]}),
+ ({"en":"10. Contact","zh":"10. 聯絡我們"},{"en":[f"Questions about these terms? Email {M}."],"zh":[f"如對本條款有任何疑問，請電郵至 {M}。"]}),
+]
+C['en']['terms.html']=("Terms of use — Outskirt Kids Lab","Terms of use for the Outskirt Kids Lab website.","",lambda L:legal_page(L,"Terms of use","使用條款",TERMS))
+C['zh']['terms.html']=("使用條款 — Outskirt Kids Lab","Outskirt Kids Lab 網站使用條款。","",lambda L:legal_page(L,"Terms of use","使用條款",TERMS))
+C['en']['privacy.html']=("Privacy policy — Outskirt Kids Lab","How Outskirt Kids Lab handles your personal data.","",lambda L:legal_page(L,"Privacy policy","私隱政策",PRIVACY))
+C['zh']['privacy.html']=("私隱政策 — Outskirt Kids Lab","Outskirt Kids Lab 如何處理你的個人資料。","",lambda L:legal_page(L,"Privacy policy","私隱政策",PRIVACY))
+
+for L in ('en','zh'):
+    d=ROOT if L=='en' else os.path.join(ROOT,'zh'); os.makedirs(d,exist_ok=True)
+    for p in PAGES:
+        title,desc,cur,body=C[L][p]
+        open(os.path.join(d,p),'w').write(head(L,p,title,desc,cur)+body(L)+foot(L))
+# splash (index.html): yellow, just the star; tap to zoom into home.html
+def splash(L):
+    r="" if L=="en" else "../"
+    lang=S[L]["lang"]
+    label="Outskirt Kids Lab — tap the star to enter" if L=="en" else "Outskirt Kids Lab — 點擊星星進入"
+    return f'''<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outskirt Kids Lab — Made on the outskirts.</title>
+<meta name="description" content="An independent London project hub. Made on the outskirts.">
+<meta property="og:title" content="Outskirt Kids Lab — Made on the outskirts.">
+<meta property="og:description" content="An independent London project hub. Made on the outskirts.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{SITE}/{"" if L=="en" else "zh/"}">
+<meta property="og:image" content="{SITE}/assets/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f9e800">
+<link rel="icon" type="image/png" sizes="32x32" href="{r}assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="{r}assets/img/favicon.png">
+<link rel="apple-touch-icon" href="{r}assets/img/apple-touch-icon.png">
+<link rel="prefetch" href="home.html">
+<link rel="stylesheet" href="{r}assets/css/okl.css?v={V}">
+</head>
+<body class="splash" data-root="{r}" data-next="home.html">
+<canvas class="grain" id="grain" aria-hidden="true"></canvas>
+<a class="splash__star" id="splash-go" href="home.html" aria-label="{label}">{star_block(label)}</a>
+<div class="splash__fade" id="splash-fade" aria-hidden="true"></div>
+<script src="{r}assets/js/config.js?v={V}"></script>
+<script src="{r}assets/js/site.js?v={V}"></script>
+</body>
+</html>
+'''
+for L in ('en','zh'):
+    d=ROOT if L=='en' else os.path.join(ROOT,'zh')
+    open(os.path.join(d,'index.html'),'w').write(splash(L))
+# 404 (root, English, absolute asset paths)
+nf=head('en','home.html',"Lost on the outskirts — Outskirt Kids Lab","Page not found.","").replace('href="assets/','href="/assets/').replace('src="assets/','src="/assets/').replace('data-root=""','data-root="/"')
+nf=nf.replace('href="home.html','href="/home.html').replace('href="podcast.html','href="/podcast.html').replace('href="daily-reset-tarot.html','href="/daily-reset-tarot.html').replace('href="contact.html','href="/contact.html').replace('href="zh/home.html','href="/zh/home.html')
+ff=foot('en').replace('src="assets/','src="/assets/').replace('href="contact.html','href="/contact.html')
+open(os.path.join(ROOT,'404.html'),'w').write(nf+'<div class="wrap hero"><p class="code">Error 404</p><h1>Lost on<br>the outskirts.</h1><p class="lead">This page doesn\'t exist (yet).</p><div class="hero__cta"><a class="btn btn--yellow" href="/home.html">Back to the hub</a></div></div>\n'+ff)
+print("built")

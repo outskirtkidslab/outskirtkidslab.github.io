@@ -308,6 +308,7 @@ SOFAR_GALLERY={
  "hiatus":[("hiatus-2025-avatar","Profile image","頭像"),("hiatus-2025-banner","Banner: we’ve gone SOfAR","橫額：we’ve gone SOfAR")],
  "ch04":[("ch04-readers-theatre","Concept Readers Theatre: It Turns Out You and I Have Always Lived in a Space Capsule","概念讀者劇場：《原來你和我一直活在太空艙裏》")]}
 SOFAR_VIDEOS={
+ "ch04":[("kVdk7lz55fc","It Turns Out You and I Have Always Lived in a Space Capsule · “Original” version","《原來你和我一直活在太空艙裏》原來版"),("qPMZiJ4kERU","It Turns Out You and I Have Always Lived in a Space Capsule · “You and Me” version","《原來你和我一直活在太空艙裏》你和我版")],
  "recall":[("-J9Kn_vjTBE","Part 1: Recall","第一部份：迴想"),("bRtPC6LLg10","Part 2: Abuse (Cantonese version of “濕了分寸”)","第二部份：虐（《濕了分寸》粵語版）")],
  "guerilla":[("WxnWOTYv2PY","Guerilla (Cantonese version)","遊擊隊 Guerilla（粵語版）")],
 }

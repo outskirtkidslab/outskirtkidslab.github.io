@@ -52,7 +52,7 @@ window.OKL = {
       code: "OKL/EXP-000",
       kind: { en: "Photo · Film", zh: "攝影 · 影像" },
       status: "ARCHIVED",
-      date: "2020",
+      date: "Feb 2020",
       name: { en: "sofar.", zh: "sofar." },
       pitch: {
         en: "Our first cross-media experiment, spanning photography, micro-films, short films and post-production.",

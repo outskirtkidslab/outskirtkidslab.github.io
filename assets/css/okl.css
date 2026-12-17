@@ -291,3 +291,16 @@ main:has(> .split:last-child) + footer{margin-top:0;border-top:0}
 .mail-copy__addr{font:700 clamp(18px,2.4vw,26px)/1.2 var(--font-title);word-break:break-all;user-select:all}
 .btn__icon{flex:none;margin-right:10px;vertical-align:-4px}
 .mail-actions .btn{display:inline-flex;align-items:center}
+
+/* footer motto banner (matches the LinkedIn banner) */
+footer{padding-top:0}
+.motto-band{background:var(--yellow);border-bottom:var(--bw) solid var(--asphalt)}
+.motto-band__inner{display:flex;flex-direction:column;align-items:flex-end;gap:clamp(10px,1.4vw,18px);padding-top:clamp(56px,8vw,112px);padding-bottom:clamp(56px,8vw,112px)}
+
+.motto-band__motto{width:min(100%,1000px);height:auto}
+.motto-band__stripe{display:grid;grid-template-columns:33fr 20fr 47fr;height:10px}
+.motto-band__stripe span:nth-child(1){background:var(--blue)}
+.motto-band__stripe span:nth-child(2){background:var(--pink)}
+.motto-band__stripe span:nth-child(3){background:var(--asphalt)}
+.motto-band + .wrap .sitemap{margin-top:0;border-top:0}
+footer > .wrap{padding-top:64px}

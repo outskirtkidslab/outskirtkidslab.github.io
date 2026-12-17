@@ -101,8 +101,11 @@ def sitemap(L):
 def foot(L):
     s=S[L]; r="" if L=="en" else "../"
     return f'''</main>
-<footer><div class="wrap">
-  <p class="signoff">{s["signoff"]} <img src="{r}assets/img/okl-star.svg" alt=""></p>
+<footer>
+<div class="motto-band"><div class="wrap motto-band__inner">
+  <img class="motto-band__motto" src="{r}assets/img/okl-motto-banner.svg" alt="OKL — Made on the outskirts." width="1013" height="99">
+</div><div class="motto-band__stripe" aria-hidden="true"><span></span><span></span><span></span></div></div>
+<div class="wrap">
   {sitemap(L)}
   <div class="foot"><span class="code muted">© <span id="year">2026</span> Outskirt Kids Lab · {s["loc"]}</span><span class="code" id="socials"></span></div>
 </div></footer>

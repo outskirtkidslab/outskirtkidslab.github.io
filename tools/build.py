@@ -312,7 +312,7 @@ def sofar(L):
     <div class="ticket__go"><a class="btn" style="background:#1a1a1a;color:#f3f0e8" href="{SOFAR_IG}" target="_blank" rel="noopener">{"在 Instagram 觀看" if z else "View on Instagram"} ↗</a><a class="btn" href="#chapters">{"瀏覽章節" if z else "See the chapters"}</a></div>
   </div>
 </div>
-<div class="wrap"><figure class="project-photo"><img src="{r}assets/img/projects/sofar.jpg" alt="{"sofar. 第二代標誌：深藍底金色 f.，since 2020" if z else "sofar. second-generation logo: a gold f. on deep blue, since 2020"}" width="2400" height="1350" loading="eager"></figure></div>
+<div class="wrap"><figure class="project-photo"><img src="{r}assets/img/projects/sofar.jpg" alt="{"sofar. 標誌：方框 f. 與 SOFAR PRESENTED 字樣" if z else "sofar. logo: a framed f. beside the words SOFAR PRESENTED"}" width="2400" height="1350" loading="eager"></figure></div>
 {div(L)}
 <section id="chapters"><div class="wrap">
   <div class="head"><h2>{"章節" if z else "The chapters"}</h2><p class="code muted">{"點擊圖片放大" if z else "Tap an image to enlarge"}</p></div>
@@ -327,9 +327,10 @@ def sofar(L):
   <div class="facts sf-formats">{fm}</div>
 </div></section>
 <section><div class="wrap">
-  <div class="head"><h2>{"標誌演變" if z else "Identity"}</h2><p class="code muted">{"兩代標誌" if z else "Two generations"}</p></div>
+  <div class="head"><h2>{"標誌演變" if z else "Identity"}</h2><p class="code muted">{"歷代標誌" if z else "Logos over the years"}</p></div>
   <div class="sf-logos">
     <figure>{fig("logo-gen1","sofar. 第一代標誌" if z else "sofar. logo, first generation","sofar. 第一代標誌" if z else "sofar. first-generation logo")}<figcaption><span class="code muted">{"第一代 · 章節 1–2" if z else "Gen 1 · Chapters 1–2"}</span></figcaption></figure>
+    <figure>{fig("logo-fest2021","sofar. 2021 Festival 標誌" if z else "sofar. 2021 Festival logo","sofar. 2021 Festival 標誌" if z else "sofar. 2021 Festival logo")}<figcaption><span class="code muted">{"2021 Festival · 現用主標誌" if z else "2021 Festival · main logo"}</span></figcaption></figure>
     <figure>{fig("logo-gen2","sofar. 第二代標誌" if z else "sofar. logo, second generation","sofar. 第二代標誌" if z else "sofar. second-generation logo")}<figcaption><span class="code muted">{"第二代 · 章節 3–9" if z else "Gen 2 · Chapters 3–9"}</span></figcaption></figure>
   </div>
 </div></section>

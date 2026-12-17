@@ -35,7 +35,7 @@ def lockup(label):
   </svg>
 </div>'''
 
-PAGES=["home.html","projects.html","about.html","podcast.html","daily-reset-tarot.html","contact.html","terms.html","privacy.html"]
+PAGES=["home.html","projects.html","about.html","podcast.html","daily-reset-tarot.html","sofar.html","contact.html","terms.html","privacy.html"]
 import time as _t
 V=str(int(_t.time()))
 
@@ -89,7 +89,7 @@ def sitemap(L):
     z=L=="zh"
     cols=[
       ("實驗室" if z else "The lab",[("home.html","主頁" if z else "Home"),("projects.html","項目" if z else "Projects"),("about.html","關於" if z else "About"),("contact.html","聯絡" if z else "Contact")]),
-      ("項目" if z else "Projects",[("daily-reset-tarot.html","Daily Reset Tarot"),("podcast.html","GenZ城市論壇" if z else "GenZ City Forum"),("https://www.instagram.com/sofar_here/","sofar. ↗")]),
+      ("項目" if z else "Projects",[("daily-reset-tarot.html","Daily Reset Tarot"),("podcast.html","GenZ城市論壇" if z else "GenZ City Forum"),("sofar.html","sofar.")]),
       ("法律資訊" if z else "Legal",[("terms.html","使用條款" if z else "Terms of use"),("privacy.html","私隱政策" if z else "Privacy policy")]),
       ("語言" if z else "Language",[("../home.html" if z else "home.html","English"),("home.html" if z else "zh/home.html","中文")]),
     ]
@@ -255,6 +255,39 @@ def tarot(L):
 '''
 C['en']['daily-reset-tarot.html']=("Daily Reset Tarot — Outskirt Kids Lab","A daily tarot reading on YouTube from Outskirt Kids Lab, plus a weekly life forecast every Sunday.","Tarot",tarot)
 C['zh']['daily-reset-tarot.html']=("Daily Reset Tarot — Outskirt Kids Lab","Outskirt Kids Lab 的 YouTube 每日塔羅，逢星期日更有一週生活預測。","塔羅",tarot)
+
+SOFAR_IG="https://www.instagram.com/sofar_here/"
+def sofar(L):
+    z=L=='zh'; r="" if L=="en" else "../"
+    tixs=f'<a class="tix" href="{SOFAR_IG}" target="_blank" rel="noopener"><span class="tix__stub">{icon("Instagram")}<span>Instagram</span></span><span class="tix__label">{"@sofar_here 作品存檔" if z else "The archive on @sofar_here"}</span><span class="tix__arrow" aria-hidden="true">↗</span></a>'
+    return f"""
+<div class="wrap project-hero">
+  <p class="code">OKL/EXP-000 · {"攝影 · 影像" if z else "Photo · Film"} · <span class="sticker sticker--plain" style="margin-left:6px">Archived</span></p>
+  <h1 style="margin-top:18px">sofar.</h1>
+  <p class="lead">{"Outskirt Kids Lab 的零號實驗：我們第一次把攝影、微電影、短片和後期製作放在同一個項目裏，摸索不同媒介之間的界線。" if z else "Experiment zero for Outskirt Kids Lab: the first time we put photography, micro-films, short films and post-production into one project, and tested where one medium ends and the next begins."}</p>
+  <div class="ticket" style="margin-top:32px">
+    <div class="ticket__stub"><span class="code">{"始於 2020 年 2 月" if z else "Since Feb 2020"}</span><b>{"已存檔" if z else "Archived"}</b></div>
+    <div class="ticket__go"><a class="btn" style="background:#1a1a1a;color:#f3f0e8" href="{SOFAR_IG}" target="_blank" rel="noopener">{"在 Instagram 觀看" if z else "View on Instagram"} ↗</a><a class="btn" href="projects.html">{"其他項目" if z else "Other projects"}</a></div>
+  </div>
+</div>
+<div class="wrap"><figure class="project-photo"><img src="{r}assets/img/projects/sofar.jpg" alt="{"sofar. 標誌：深藍底金色 f.，since 2020" if z else "sofar. logo: a gold f. on deep blue, since 2020"}" width="2400" height="1350" loading="eager"></figure></div>
+{div(L)}
+<section><div class="wrap">
+  <div class="head"><h2>{"實驗內容" if z else "The experiment"}</h2><p class="code muted">{"攝影 · 影像 · 後期" if z else "Photo · film · post"}</p></div>
+  <div class="facts">
+    <div class="fact"><span class="code muted">01</span><h3>{"攝影" if z else "Photography"}</h3><p>{"以靜態影像作起點，建立 sofar. 的畫面語言。" if z else "Still images came first and set the visual language for sofar."}</p></div>
+    <div class="fact"><span class="code muted">02</span><h3>{"微電影及短片" if z else "Micro-films & short films"}</h3><p>{"把畫面延伸成故事，以短篇幅的影像作品呈現。" if z else "Stills grew into stories, told through short-form film."}</p></div>
+    <div class="fact"><span class="code muted">03</span><h3>{"後期製作" if z else "Post-production"}</h3><p>{"剪接、調色與後期處理同樣是創作的一部分，而不只是收尾工序。" if z else "Editing, grading and finishing were treated as part of the making, not just the last step."}</p></div>
+  </div>
+  <div class="fact fact--wide"><span class="code muted">EXP-000</span><h3>{"一切從這裏開始" if z else "Where the lab began"}</h3><p>{"sofar. 是 Outskirt Kids Lab 最早的跨媒體實驗。項目現已存檔，作品仍可在 Instagram 瀏覽。" if z else "sofar. was the lab's first cross-media experiment. The project is now archived, and the work is still on Instagram."}</p></div>
+</div></section>
+<section id="archive"><div class="wrap">
+  <div class="head"><h2>{"作品存檔" if z else "See the archive"}</h2><p class="code muted">{"一按即達" if z else "One tap away"}</p></div>
+  <div class="tix-grid">{tixs}</div>
+</div></section>
+"""
+C['en']['sofar.html']=("sofar. — Outskirt Kids Lab","sofar.: experiment zero from Outskirt Kids Lab, a cross-media project across photography, micro-films, short films and post-production. Since Feb 2020, archived.","",sofar)
+C['zh']['sofar.html']=("sofar. — Outskirt Kids Lab","sofar.：Outskirt Kids Lab 零號實驗，橫跨攝影、微電影、短片及後期製作的跨媒體項目。始於 2020 年 2 月，現已存檔。","",sofar)
 # ---------- CONTACT
 def contact(L):
     z=L=='zh'

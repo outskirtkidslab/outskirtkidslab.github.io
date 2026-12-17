@@ -58,8 +58,7 @@ window.OKL = {
         en: "Our first cross-media experiment, spanning photography, micro-films, short films and post-production.",
         zh: "我們的第一個跨媒體實驗，橫跨攝影、微電影、短片及後期製作。"
       },
-      /* no page of its own: "url" opens an outside link in a new tab */
-      url: "https://www.instagram.com/sofar_here/",
+      page: "sofar.html",
       cover: "assets/img/projects/sofar-card.jpg"
     }
   ],

@@ -89,7 +89,7 @@ def sitemap(L):
     z=L=="zh"
     cols=[
       ("實驗室" if z else "The lab",[("home.html","主頁" if z else "Home"),("projects.html","項目" if z else "Projects"),("about.html","關於" if z else "About"),("contact.html","聯絡" if z else "Contact")]),
-      ("項目" if z else "Projects",[("daily-reset-tarot.html","Daily Reset Tarot"),("podcast.html","GenZ城市論壇" if z else "GenZ City Forum"),("sofar.html","sofar.")]),
+      ("項目" if z else "Projects",[("daily-reset-tarot.html","Daily Reset Tarot"),("podcast.html",pod_name(L)),("sofar.html","sofar.")]),
       ("法律資訊" if z else "Legal",[("terms.html","使用條款" if z else "Terms of use"),("privacy.html","私隱政策" if z else "Privacy policy")]),
       ("語言" if z else "Language",[("../home.html" if z else "home.html","English"),("home.html" if z else "zh/home.html","中文")]),
     ]
@@ -162,20 +162,39 @@ def about(L):
 <section><div class="wrap narrow">
   <p class="body-lg">{"Outskirt Kids Lab 是一個以倫敦為基地的項目平台，專門孕育難以歸類的項目：Podcast、YouTube 頻道、應用程式、活動，以及下一個未知的構想。" if z else "Outskirt Kids Lab is a London-based project hub for ideas that are hard to label: podcasts, YouTube channels, apps, events and whatever comes next."}</p>
   <p class="body-lg">{"以孩子的好奇心，做出成熟的成果。每次實驗都有編號，每個編號都會完成。" if z else "Kids' curiosity, grown-up results. Every experiment gets a number, and every number gets finished."}</p>
-  <p class="code muted" style="margin-top:40px">{"創辦人 Kelwyn Chim · 品牌設計師、創意總監" if z else "Founded by Kelwyn Chim · brand designer and creative director"}</p>
-  <div class="hero__cta" style="margin-top:48px"><a class="btn btn--yellow" href="projects.html">{"瀏覽項目" if z else "See the projects"}</a><a class="btn" href="contact.html">{"聯絡我們" if z else "Get in touch"}</a></div>
+</div></section>
+{div(L,"line")}
+<section><div class="wrap founder">
+  <figure class="founder__portrait"><img src="{"" if L=="en" else "../"}assets/img/kelwyn-portrait.svg" alt="{"Kelwyn Chim 的線條肖像" if z else "Line portrait of Kelwyn Chim"}" width="1200" height="1200"></figure>
+  <div class="founder__text">
+    <p class="code">{"創辦人的話" if z else "A note from the founder"}</p>
+    <h2>{"來自城市的郊外孩子" if z else "A city kid on the outskirts"}</h2>
+    <p class="body-lg">{"中學時，我在化學與生物的實驗室裏學會觀察與求證；大學時，我在商學院裏學會計算與取捨。然而一直讓我心跳加速的，卻是藝術。理性與感性、數據與直覺，在我身上從來不是二選一的題目，而是同一枚硬幣的正面與反面。生活亦然，好壞參半，明暗相依。" if z else "At school I studied chemistry and biology, and learned to observe and to test. At university I studied business, and learned to weigh things up and choose. But what always made my heart race was art. Reason and feeling, data and instinct, were never an either-or for me; they are two sides of the same coin. Life is the same: part good, part bad, light and shade together."}</p>
+    <p class="body-lg">{"我是在城市長大的孩子，習慣了高樓、時間表與各種無形的框架。把這裏命名為 Outskirt Kids Lab，是想給自己一個出口：暫時掙脫城市的束縛，像郊外的孩子一樣，赤著腳走進未知，看看會長出甚麼。" if z else "I grew up a city kid, used to tall buildings, timetables and frames you can’t see. I named this place Outskirt Kids Lab to give myself a way out: to slip the city’s ties for a while and, like a kid on the outskirts, walk barefoot into the unknown and see what grows."}</p>
+    <p class="body-lg">{"在這裏，每個構想都是一次實驗。成功固然可喜；即使失敗，至少我們試過。" if z else "Here, every idea is an experiment. If it works, wonderful. If it doesn’t, at least we tried."}</p>
+    <p class="code muted founder__sig">— Kelwyn Chim · {"創辦人、品牌設計師、創意總監" if z else "founder, brand designer and creative director"}</p>
+  <div class="hero__cta" style="margin-top:40px"><a class="btn btn--yellow" href="projects.html">{"瀏覽項目" if z else "See the projects"}</a><a class="btn" href="contact.html">{"聯絡我們" if z else "Get in touch"}</a></div>
 </div></section>
 '''
 C['en']['about.html']=("About — Outskirt Kids Lab","About Outskirt Kids Lab, an independent London project hub.","About",about)
 C['zh']['about.html']=("關於 — Outskirt Kids Lab","關於 Outskirt Kids Lab：倫敦獨立項目平台。","關於",about)
 # ---------- PODCAST
+# Spoiler mode: set PODCAST_REVEAL=True on launch day to show the real name and format.
+PODCAST_REVEAL=False
+POD_NAME={"en":"GenZ City Forum","zh":"GenZ城市論壇"}
+POD_FAKE={"en":"Xxxx Xxxx Xxxxx","zh":"某某某某某某"}
+def spo(real,fake,inline=True):
+    return real if PODCAST_REVEAL else f'<span class="spoiler" aria-hidden="true">{fake}</span>'
+def pod_name(L,other=False):
+    k=("zh" if L=="en" else "en") if other else L
+    return spo(POD_NAME[k],POD_FAKE[k])
 def pod(L):
     z=L=='zh'
     return f'''
 <div class="wrap project-hero">
   <p class="code">OKL/EXP-002 · Podcast · <span class="sticker" style="margin-left:6px">Soon</span></p>
-  <h1 style="margin-top:18px">{"GenZ城市論壇" if z else "GenZ City Forum"}</h1>
-  <p class="code muted" style="margin-top:10px">{"GenZ City Forum" if z else "GenZ城市論壇"}</p>
+  <h1 style="margin-top:18px">{pod_name(L)}{"" if PODCAST_REVEAL else '<span class="sr-only">'+("節目名稱即將公布" if z else "Name to be revealed")+'</span>'}</h1>
+  <p class="code muted" style="margin-top:10px">{pod_name(L,True)}{"" if PODCAST_REVEAL else ' <span class="sticker sticker--plain" style="margin-left:8px">'+("名稱即將公布" if z else "Name drops at launch")+'</span>'}</p>
   <p class="lead">{"專為香港及澳門聽眾而設的粵語清談節目。0 prep, 0 chur, 0嬲。" if z else "A Cantonese talk show for listeners in Hong Kong and Macau. 0 prep, 0 pressure, 0 anger."}</p>
   <div class="ticket" style="margin-top:32px">
     <div class="ticket__stub"><span class="code">{"第一集" if z else "Episode 01"}</span><b>{"即將推出" if z else "Coming soon"}</b></div>
@@ -189,16 +208,16 @@ def pod(L):
   <div class="player" id="player"></div>
 </div></section>
 <section><div class="wrap">
-  <h2>{"玩法" if z else "How it works"}</h2>
+  <h2>{"玩法" if z else "How it works"}{"" if PODCAST_REVEAL else ' <span class="sticker sticker--plain" style="margin-left:10px;vertical-align:middle">'+("首播時揭曉" if z else "Revealed at launch")+'</span>'}</h2>
   <div class="facts">
-    <div class="fact"><span class="code muted">01</span><h3>{"開場宣誓" if z else "The oath"}</h3><p>{"每集開首一同承諾：無論談甚麼話題，都不准動氣。" if z else "Every episode opens with a shared promise: whatever the topic, nobody gets angry."}</p></div>
-    <div class="fact"><span class="code muted">02</span><h3>{"真心辯論" if z else "The argument"}</h3><p>{"三位主持，一個城市話題，說真心話。粵語進行，沒有劇本。" if z else "Three hosts, one city topic, honest opinions. In Cantonese, with no script."}</p></div>
-    <div class="fact"><span class="code muted">03</span><h3>{"AI 判決" if z else "The verdict"}</h3><p>{"節目最後由 AI 為主持評分。最高分者成為 MVP，最低分者負責選定下集話題。" if z else "At the end, AI scores the hosts. The top scorer is MVP; the lowest picks the next topic."}</p></div>
+    <div class="fact"><span class="code muted">01</span><h3>{spo("開場宣誓" if z else "The oath","某某某某" if z else "Xxx xxxx")}</h3><p>{spo("每集開首一同承諾：無論談甚麼話題，都不准動氣。" if z else "Every episode opens with a shared promise: whatever the topic, nobody gets angry.","某某某某某某某某某某某，某某某某某某某某某某某某。" if z else "Xxxxx xxxxxxx xxxxx xxxx x xxxxxx xxxxxxx: xxxxxxxx xxx xxxxx, xxxxxx xxxx xxxxx.")}</p></div>
+    <div class="fact"><span class="code muted">02</span><h3>{spo("真心辯論" if z else "The argument","某某某某" if z else "Xxx xxxxxxxx")}</h3><p>{spo("三位主持，一個城市話題，說真心話。粵語進行，沒有劇本。" if z else "Three hosts, one city topic, honest opinions. In Cantonese, with no script.","某某某某，某某某某某某，某某某某。某某某某，某某某某。" if z else "Xxxxx xxxxx, xxx xxxx xxxxx, xxxxxx xxxxxxxx. Xx Xxxxxxxxx, xxxx xx xxxxxx.")}</p></div>
+    <div class="fact"><span class="code muted">03</span><h3>{spo("AI 判決" if z else "The verdict","某某某某" if z else "Xxx xxxxxxx")}</h3><p>{spo("節目最後由 AI 為主持評分。最高分者成為 MVP，最低分者負責選定下集話題。" if z else "At the end, AI scores the hosts. The top scorer is MVP; the lowest picks the next topic.","某某某某某某某某某某某。某某某某某某某某，某某某某某某某某某某某某。" if z else "Xx xxx xxx, XX xxxxxx xxx xxxxx. Xxx xxx xxxxxx xx XXX; xxx xxxxxx xxxxx xxx xxxx xxxxx.")}</p></div>
   </div>
 </div></section>
 '''
-C['en']['podcast.html']=("GenZ City Forum — a podcast from Outskirt Kids Lab","A Cantonese talk show for listeners in Hong Kong and Macau. 0 prep, 0 pressure, 0 anger.","Podcast",pod)
-C['zh']['podcast.html']=("GenZ城市論壇 — Outskirt Kids Lab podcast","專為香港及澳門聽眾而設的粵語清談節目。0 prep, 0 chur, 0嬲。","Podcast",pod)
+C['en']['podcast.html']=((POD_NAME["en"] if PODCAST_REVEAL else "EXP-002: a new podcast")+" — Outskirt Kids Lab","A Cantonese talk show for listeners in Hong Kong and Macau. 0 prep, 0 pressure, 0 anger.","Podcast",pod)
+C['zh']['podcast.html']=((POD_NAME["zh"] if PODCAST_REVEAL else "EXP-002：全新 Podcast")+" — Outskirt Kids Lab","專為香港及澳門聽眾而設的粵語清談節目。0 prep, 0 chur, 0嬲。","Podcast",pod)
 # ---------- TAROT
 
 TAROT_LINKS=[

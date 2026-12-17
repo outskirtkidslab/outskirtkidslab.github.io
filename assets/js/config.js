@@ -41,7 +41,10 @@ window.OKL = {
       kind: { en: "Podcast", zh: "Podcast" },
       status: "SOON",
       date: "2027",
-      name: { en: "GenZ City Forum", zh: "GenZ城市論壇" },
+      /* spoiler: the real name is hidden until launch. On launch day set
+         spoiler: false and put the real name here (and PODCAST_REVEAL=True in tools/build.py). */
+      spoiler: true,
+      name: { en: "Xxxx Xxxx Xxxxx", zh: "某某某某某某" },
       pitch: {
         en: "A Cantonese talk show for listeners in Hong Kong and Macau. 0 prep, 0 pressure, 0 anger.",
         zh: "專為香港及澳門聽眾而設的粵語清談節目。0 prep, 0 chur, 0嬲。"

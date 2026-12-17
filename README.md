@@ -23,3 +23,7 @@ Static site for GitHub Pages. No build step.
 - **Social share image:** `https://outskirtkidslab.github.io/assets/img/social.png` (set in each page's `og:image`).
 
 Fonts: Unbounded + Jost from Google Fonts (free, OFL). Logos and dividers are custom-drawn, font-free.
+
+## Podcast name reveal
+The podcast (EXP-002) name and format are hidden behind a blur until launch.
+To reveal: set `PODCAST_REVEAL=True` in `tools/build.py`, set `spoiler: false` and the real name in `assets/js/config.js`, then run `python3 tools/build.py`.

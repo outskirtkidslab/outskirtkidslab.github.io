@@ -32,7 +32,7 @@
       return '<a class="card" href="' + esc(p.page || p.url || "#") + '"' + (p.url && !p.page ? ' target="_blank" rel="noopener"' : '') + '>' +
         (p.cover ? '<div class="card__media card__media--photo"><img src="' + root + esc(p.cover) + '" alt="" loading="lazy"></div>' : '<div class="card__media"><img src="' + root + 'assets/img/okl-star.svg" alt=""></div>') +
         '<div class="card__body"><span class="code muted">' + esc(p.code) + ' · ' + esc(t(p.kind)) + '</span>' +
-        '<h3>' + esc(t(p.name)) + '</h3><p>' + esc(t(p.pitch)) + '</p></div>' +
+        '<h3>' + (p.spoiler ? '<span class="spoiler" aria-hidden="true">' + esc(t(p.name)) + '</span><span class="sr-only">' + (L === "zh" ? "名稱即將公布" : "Name to be revealed") + '</span>' : esc(t(p.name))) + '</h3><p>' + esc(t(p.pitch)) + '</p></div>' +
         '<span class="' + stickerClass(p.status) + '">' + esc(p.status) + '</span></a>';
     }).join("");
     var nextNo = C.projects.reduce(function (m, p) { var n = parseInt(String(p.code).replace(/\D/g, ""), 10); return isNaN(n) ? m : Math.max(m, n); }, -1) + 1;
@@ -46,7 +46,7 @@
   var log = document.getElementById("lab-log");
   if (log && C.projects) {
     log.innerHTML = C.projects.slice().sort(function (a, b) { return a.code < b.code ? -1 : 1; }).map(function (p) {
-      return '<tr><td class="code">' + esc(p.code) + '</td><td class="name"><a href="' + esc(p.page || p.url || "#") + '"' + (p.url && !p.page ? ' target="_blank" rel="noopener"' : '') + '>' + esc(t(p.name)) + '</a></td>' +
+      return '<tr><td class="code">' + esc(p.code) + '</td><td class="name"><a href="' + esc(p.page || p.url || "#") + '"' + (p.url && !p.page ? ' target="_blank" rel="noopener"' : '') + '>' + (p.spoiler ? '<span class="spoiler" aria-hidden="true">' + esc(t(p.name)) + '</span>' : esc(t(p.name))) + '</a></td>' +
         '<td class="code">' + esc(t(p.kind)) + '</td><td><span class="' + stickerClass(p.status) + '">' + esc(p.status) + '</span></td>' +
         '<td class="code muted">' + esc(p.date || "—") + '</td></tr>';
     }).join("");

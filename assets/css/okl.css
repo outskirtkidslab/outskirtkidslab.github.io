@@ -284,3 +284,8 @@ main:has(> .split:last-child) + footer{margin-top:0;border-top:0}
 .sitemap a{color:var(--asphalt);text-decoration:none;font-weight:500;border-bottom:2px solid transparent;transition:border-color .2s}
 .sitemap a:hover{border-bottom-color:var(--blue)}
 @media (max-width:820px){.sitemap{grid-template-columns:1fr 1fr;gap:32px 24px;margin:40px 0 48px}}
+
+/* contact actions */
+.mail-actions{display:flex;flex-wrap:wrap;gap:14px}
+.mail-copy{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:28px}
+.mail-copy__addr{font:700 clamp(18px,2.4vw,26px)/1.2 var(--font-title);word-break:break-all;user-select:all}

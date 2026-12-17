@@ -204,3 +204,15 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
   document.addEventListener("click", function (e) { if (!bar.contains(e.target)) set(false); });
 })();
+
+/* ---- copy email ---- */
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (b) {
+    var label = b.textContent;
+    b.addEventListener("click", function () {
+      var v = b.getAttribute("data-copy"), done = function () { b.textContent = b.getAttribute("data-done"); setTimeout(function () { b.textContent = label; }, 1800); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(v).then(done, fallback); else fallback();
+      function fallback() { var t = document.createElement("textarea"); t.value = v; t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); done(); } catch (e) {} t.remove(); }
+    });
+  });
+})();

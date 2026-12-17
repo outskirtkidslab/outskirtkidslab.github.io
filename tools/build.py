@@ -260,8 +260,11 @@ def contact(L):
   <p class="code">{"聯絡" if z else "Contact"}</p>
   <h1>{"聯絡我們" if z else "Get in touch"}</h1>
   <p class="lead">{"無論是合作、場地、Podcast 嘉賓，或是下一個實驗的構想，都歡迎來信。" if z else "Whether it's a collaboration, a venue, a podcast guest or an idea for the next experiment, we'd love to hear from you."}</p>
-  <div class="hero__cta"><a class="btn btn--yellow btn--big" data-mail href="#">{"聯絡我們" if z else "Get in touch"} ↗</a></div>
-  <p class="code muted" style="margin-top:18px" data-email-text></p>
+  <div class="hero__cta mail-actions">
+    <a class="btn btn--yellow btn--big" data-mail href="mailto:kelwync.w@gmail.com?subject=Outskirt%20Kids%20Lab">{"電郵聯絡" if z else "Email us"} ↗</a>
+    <a class="btn btn--big" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kelwync.w@gmail.com&amp;su=Outskirt%20Kids%20Lab" target="_blank" rel="noopener">{"用 Gmail 撰寫" if z else "Write in Gmail"} ↗</a>
+  </div>
+  <div class="mail-copy"><span class="mail-copy__addr">kelwync.w@gmail.com</span><button class="btn" type="button" data-copy="kelwync.w@gmail.com" data-done="{"已複製" if z else "Copied"}">{"複製電郵地址" if z else "Copy email"}</button></div>
   <div class="listen" id="contact-socials" style="margin-top:28px"></div>
 </div>
 '''

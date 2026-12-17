@@ -9,6 +9,32 @@ def star_block(label):
     <svg viewBox="0 -40 160 160" aria-hidden="true"><defs><filter id="okl-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 14 -8.6" result="holes"/><feComposite in="SourceGraphic" in2="holes" operator="out"/></filter></defs>
     <g id="hero-star-rot" style="transform-origin:80px 40px"><path d="{STAR_D}" fill="#1a1a1a" filter="url(#okl-grain)"/></g></svg>
   </div>'''
+
+_SIG=_re.search(r' d="([^"]+)"',open(os.path.join(ROOT,"assets/img/okl-signature.svg")).read()).group(1)
+def _glyphs():
+    subs=_re.findall(r'M[^M]+',_SIG)
+    def bb(sp):
+        n=list(map(float,_re.findall(r'-?\d+\.?\d*',sp))); return min(n[0::2]),max(n[0::2])
+    boxes=[(bb(x),x) for x in subs]
+    star=[x for (a,b),x in boxes if a<250]
+    rest=sorted([(a,b,x) for (a,b),x in boxes if a>=250],key=lambda t:-(t[1]-t[0]))
+    groups=[]
+    for a,b,x in rest:
+        for g in groups:
+            if a>=g[0]-1 and b<=g[1]+1: g[2].append(x); break
+        else: groups.append([a,b,[x]])
+    groups.sort(key=lambda g:g[0])
+    return "".join(star),[("".join(g[2]),(g[0]+g[1])/2) for g in groups]
+def lockup(label):
+    star,letters=_glyphs()
+    ls="".join(f'<path class="lk-l" style="--i:{i}" d="{d}"/>' for i,(d,cx) in enumerate(letters))
+    return f'''<div class="lockup hero-star" id="hero-star" role="img" aria-label="{label}">
+  <svg viewBox="-10 -40 1843 180" aria-hidden="true"><defs><filter id="lk-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.17" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 14 -10.2"/><feComposite in="SourceGraphic" in2="n" operator="out"/></filter><clipPath id="lk-clip"><rect x="280" y="-4" width="1560" height="108"/></clipPath></defs>
+    <g class="lk-star"><g id="hero-star-rot" style="transform-origin:122.5px 50px"><path d="{star}" fill="#1a1a1a" filter="url(#lk-grain)"/></g></g>
+    <g clip-path="url(#lk-clip)" fill="#1a1a1a" filter="url(#lk-grain)">{ls}</g>
+  </svg>
+</div>'''
+
 PAGES=["home.html","projects.html","about.html","podcast.html","daily-reset-tarot.html","contact.html","terms.html","privacy.html"]
 import time as _t
 V=str(int(_t.time()))
@@ -72,30 +98,19 @@ def div(L,kind="star"): return f'<div class="wrap"><img class="divider" src="{""
 
 C={'en':{},'zh':{}}
 # ---------- INDEX
-C['en']['home.html']=("Outskirt Kids Lab — Made on the outskirts.","An independent London project hub for podcasts, YouTube, apps and events. Made on the outskirts.","",lambda L:f'''
-<div class="hero-home"><canvas class="grain" id="grain" aria-hidden="true"></canvas><div class="wrap hero hero--home">
-  <div class="hero__text">
-  <p class="code">Outskirt Kids Lab · London · Project hub</p>
-  <h1>Outskirt<br>Kids Lab</h1>
-  <p class="lead">An independent project hub for podcasts, YouTube, apps and events. Made on the outskirts.</p>
-  <div class="hero__cta"><a class="btn btn--yellow" href="projects.html">See the projects</a><a class="btn" href="about.html">About the lab</a></div>
-  </div>
-  {star_block("Outskirt Kids Lab star — drag to spin")}
-  <p class="code muted hero-hint">Drag the star ↻</p>
-</div></div>
-''')
-C['zh']['home.html']=("Outskirt Kids Lab — Made on the outskirts.","倫敦獨立項目平台：Podcast、YouTube、應用程式及活動。Made on the outskirts.","",lambda L:f'''
-<div class="hero-home"><canvas class="grain" id="grain" aria-hidden="true"></canvas><div class="wrap hero hero--home">
-  <div class="hero__text">
-  <p class="code">Outskirt Kids Lab · 倫敦 · 項目平台</p>
-  <h1>Outskirt<br>Kids Lab</h1>
-  <p class="lead">一個獨立項目平台，涵蓋 Podcast、YouTube、應用程式及活動。Made on the outskirts.</p>
-  <div class="hero__cta"><a class="btn btn--yellow" href="projects.html">瀏覽項目</a><a class="btn" href="about.html">關於我們</a></div>
-  </div>
-  {star_block("Outskirt Kids Lab 星星 — 拖動即可旋轉")}
-  <p class="code muted hero-hint">拖動星星即可旋轉 ↻</p>
-</div></div>
-''')
+def home(L):
+    z=L=="zh"
+    return f'''
+<div class="hero-home"><canvas class="grain" id="grain" aria-hidden="true"></canvas>
+  <div class="wrap hero--lockup"><h1 class="sr-only">Outskirt Kids Lab</h1>{lockup("Outskirt Kids Lab")}</div>
+</div>
+<nav class="split" aria-label="{"主要連結" if z else "Main links"}">
+  <a class="split__half split__half--yellow" href="projects.html"><span class="code">{"01 · 項目" if z else "01 · Projects"}</span><span class="split__label">{"瀏覽項目" if z else "See the projects"}<span class="split__arrow" aria-hidden="true">→</span></span></a>
+  <a class="split__half split__half--dark" href="contact.html"><span class="code">{"02 · 聯絡" if z else "02 · Contact"}</span><span class="split__label">{"聯絡我們" if z else "Get in touch"}<span class="split__arrow" aria-hidden="true">↗</span></span></a>
+</nav>
+'''
+C['en']['home.html']=("Outskirt Kids Lab — Made on the outskirts.","An independent London project hub for podcasts, YouTube, apps and events. Made on the outskirts.","",home)
+C['zh']['home.html']=("Outskirt Kids Lab — Made on the outskirts.","倫敦獨立項目平台：Podcast、YouTube、應用程式及活動。Made on the outskirts.","",home)
 
 def projects(L):
     z=L=='zh'

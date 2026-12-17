@@ -115,7 +115,7 @@
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (box && rot) {
     var angle = 0, vel = reduce ? 0 : 0.25, dragging = false, last = null, lastT = 0, hover = null;
-    var center = function () { var r = box.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
+    var center = function () { var r = rot.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
     var ang = function (e) { var c = center(); return Math.atan2(e.clientY - c.y, e.clientX - c.x) * 180 / Math.PI; };
     var norm = function (d) { while (d > 180) d -= 360; while (d < -180) d += 360; return d; };
     var downX = 0, downY = 0, moved = 0, zooming = false;

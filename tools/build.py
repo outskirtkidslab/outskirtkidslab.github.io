@@ -85,6 +85,13 @@ def head(L,page,title,desc,cur):
 <main>
 '''
 
+OKL_SOCIAL=[("Instagram","https://www.instagram.com/outskirtkidslab/","@outskirtkidslab"),("LinkedIn","https://www.linkedin.com/company/outskirtkidslab/","Outskirt Kids Lab")]
+def okl_social_icons():
+    return '<span class="soc">'+"".join(f'<a class="soc__btn" href="{u}" target="_blank" rel="noopener" aria-label="Outskirt Kids Lab on {n}" title="{n}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICON[n]}</svg></a>' for n,u,_ in OKL_SOCIAL)+'</span>'
+def okl_social_tix(L):
+    z=L=="zh"
+    return "".join(f'<a class="tix" href="{u}" target="_blank" rel="noopener"><span class="tix__stub">{icon(n)}<span>{n}</span></span><span class="tix__label">{h}</span><span class="tix__arrow" aria-hidden="true">↗</span></a>' for n,u,h in OKL_SOCIAL)
+
 def sitemap(L):
     z=L=="zh"
     cols=[
@@ -107,7 +114,7 @@ def foot(L):
 </div><div class="motto-band__stripe" aria-hidden="true"><span></span><span></span><span></span></div></div>
 <div class="wrap">
   {sitemap(L)}
-  <div class="foot"><span class="code muted">© <span id="year">2026</span> Outskirt Kids Lab · {s["loc"]}</span><span class="code" id="socials"></span></div>
+  <div class="foot"><span class="code muted">© <span id="year">2026</span> Outskirt Kids Lab · {s["loc"]}</span>{okl_social_icons()}</div>
 </div></footer>
 <script src="{r}assets/js/config.js?v={V}"></script>
 <script src="{r}assets/js/site.js?v={V}"></script>
@@ -238,6 +245,7 @@ ICON={
  "Instagram":'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/>',
  "TikTok":'<path d="M9 18.5a3 3 0 1 1-3-3"/><path d="M9 18.5V4.5h3.5"/><path d="M12.5 4.5c0 3 2 5 5 5"/>',
  "Pinterest":'<path d="M12 21s6-6.2 6-11a6 6 0 0 0-12 0c0 4.8 6 11 6 11z"/><circle cx="12" cy="10" r="2.2"/>',
+ "LinkedIn":'<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7"/><path d="M3 12.5h18"/>',
  "Linktree":'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
 }
 def icon(name): return f'<svg class="tix__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICON.get(name,"")}</svg>'
@@ -513,7 +521,7 @@ def contact(L):
     <a class="btn btn--big" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kelwync.w@gmail.com&amp;su=Outskirt%20Kids%20Lab" target="_blank" rel="noopener"><svg class="btn__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>{"用 Gmail 撰寫" if z else "Write in Gmail"} ↗</a>
   </div>
   <div class="mail-copy"><span class="mail-copy__addr">kelwync.w@gmail.com</span><button class="btn" type="button" data-copy="kelwync.w@gmail.com" data-done="{"已複製" if z else "Copied"}">{"複製電郵地址" if z else "Copy email"}</button></div>
-  <div class="listen" id="contact-socials" style="margin-top:28px"></div>
+  <div class="tix-grid" style="margin-top:36px;max-width:760px">{okl_social_tix(L)}</div>
 </div>
 '''
 C['en']['contact.html']=("Contact — Outskirt Kids Lab","Get in touch with Outskirt Kids Lab.","Contact",contact)

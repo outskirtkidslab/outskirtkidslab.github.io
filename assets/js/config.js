@@ -11,8 +11,8 @@ window.OKL = {
 
   /* Social links on the contact page and footer. Leave "" to hide one. */
   social: {
-    instagram: "",
-    linkedin: "",
+    instagram: "https://www.instagram.com/outskirtkidslab/",
+    linkedin: "https://www.linkedin.com/company/outskirtkidslab/",
     youtube: ""
   },
 

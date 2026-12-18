@@ -458,3 +458,10 @@ h1 .spoiler{filter:blur(14px)}
 .sk-note::before,.reader__note::before{content:"!";display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--asphalt);color:var(--yellow);font:700 12px/1 var(--font-title);flex:none}
 .reader__note{margin:10px 0 0}
 .reader__note:empty{display:none}
+
+/* OKL social icons (footer) */
+.soc{display:inline-flex;gap:10px}
+.soc__btn{display:inline-grid;place-items:center;width:42px;height:42px;border:var(--bw) solid var(--asphalt);border-radius:999px;background:var(--yellow);color:var(--asphalt);box-shadow:2px 2px 0 0 var(--asphalt);transition:transform .15s,box-shadow .15s}
+.soc__btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 0 var(--asphalt)}
+.soc__btn:active{transform:translate(2px,2px);box-shadow:none}
+.foot{align-items:center}

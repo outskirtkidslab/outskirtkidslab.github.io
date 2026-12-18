@@ -476,3 +476,14 @@ body.theme-pink{--yellow:#ff9ec7}
 .theme-pink .btn--yellow:hover,.theme-pink .tix:hover{background:#ffb3d4}
 .theme-blue .motto-band__stripe span:nth-child(1){background:#f9e800}
 .theme-pink .motto-band__stripe span:nth-child(2){background:#f9e800}
+
+/* decorative half-transparent OKL star on highlight sections */
+.motto-band,.split__half--yellow,.fact--wide,.sk-hero__panel,.ticket{position:relative;overflow:hidden}
+.motto-band::before,.split__half--yellow::before,.fact--wide::before,.sk-hero__panel::before,.ticket::before{content:"";position:absolute;pointer-events:none;background:url(../img/okl-star.svg) center/contain no-repeat;opacity:.09;z-index:0}
+.motto-band::before{width:min(780px,70vw);aspect-ratio:2/1;left:-140px;top:50%;transform:translateY(-50%) rotate(-12deg)}
+.split__half--yellow::before{width:420px;aspect-ratio:2/1;right:-110px;top:-40px;transform:rotate(14deg)}
+.fact--wide::before{width:320px;aspect-ratio:2/1;right:-70px;bottom:-50px;transform:rotate(-10deg)}
+.ticket::before{width:260px;aspect-ratio:2/1;right:-80px;top:-30px;transform:rotate(12deg);opacity:.08}
+.sk-hero__panel::before{background-image:url(../img/okl-star-chalk.svg);width:520px;aspect-ratio:2/1;right:-170px;top:-60px;transform:rotate(16deg);opacity:.07}
+.motto-band>*,.split__half--yellow>*,.fact--wide>*,.ticket>*,.sk-hero__panel>*{position:relative;z-index:1}
+.motto-band__stripe{position:relative;z-index:1}

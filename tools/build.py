@@ -424,8 +424,16 @@ def sofar_sinking(L):
     data=_json.dumps(SINKING,ensure_ascii=False).replace("</","<\\/")
     return f'''
 <section id="sinking"><div class="wrap">
-  <div class="head"><h2>{"沈沒 · 小說連載" if z else "Sinking · the stories"}</h2><p class="code muted">{"第八章節 · 2020 年 10 至 11 月" if z else "Chapter 8 · Oct–Nov 2020"}</p></div>
-  <p class="body-lg narrow-left">{"第八章節以小說形式訴說故事，讓讀者在理解及細嚼的過程中悟出當中意義。五篇短篇原刊於 Instagram，現附英文翻譯。" if z else "Chapter 8 told its story as fiction, to be read slowly and digested for meaning. The five short pieces first appeared as Instagram captions; each now has an English translation."}</p>
+  <div class="sk-hero">
+    <figure class="sk-hero__img"><img src="{P}sinking-key.jpg" alt="{"沈沒：暗色氣球之間的 f. 標記" if z else "Sinking: the f. mark among dark balloons"}" width="651" height="652"></figure>
+    <div class="sk-hero__panel">
+      <p class="code sk-hero__code">OKL/EXP-000 · sofar. · CH.08 <span class="sticker sticker--plain">{"小說" if z else "Fiction"}</span></p>
+      <h2 class="sk-hero__title">{"沈沒" if z else "Sinking"}<span>{"Sinking" if z else "沈沒"}</span></h2>
+      <p class="code sk-hero__tag">Sound from sofar. château</p>
+      <p class="sk-hero__lead">{"第八章節以小說形式訴說故事，讓讀者在理解及細嚼的過程中悟出當中意義。五篇短篇原刊於 Instagram，現附英文翻譯。" if z else "Chapter 8 told its story as fiction, to be read slowly and digested for meaning. The five short pieces first appeared as Instagram captions; each now has an English translation."}</p>
+      <div class="sk-hero__stub"><span class="code">{"5 篇 · 2020 年 10 至 11 月" if z else "5 stories · Oct–Nov 2020"}</span><span class="code">{"中文 / English" if z else "English / 中文"}</span></div>
+    </div>
+  </div>
   <div class="sk-grid">{cards}</div>
 </div></section>
 <dialog class="reader" id="reader" aria-labelledby="reader-title">

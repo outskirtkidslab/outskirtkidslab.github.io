@@ -412,3 +412,29 @@ footer > .wrap{padding-top:64px}
 h1 .spoiler{filter:blur(14px)}
 .tl-detail__thumbs{flex-wrap:wrap;gap:8px}
 .tl-detail__thumbs button{width:60px;height:60px}
+
+/* sofar. Sinking stories */
+.narrow-left{max-width:720px;margin:0 0 40px}
+.sk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:24px}
+.sk-card{border:var(--bw) solid var(--asphalt);border-radius:var(--r-md);background:var(--raised);overflow:hidden;display:flex;flex-direction:column}
+.sk-card img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-bottom:var(--bw) solid var(--asphalt)}
+.sk-card__body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.sk-card h3{margin:4px 0 0;font-size:19px}
+.sk-sub{margin:0;color:var(--muted)}
+.sk-first{margin:6px 0 10px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sk-note{margin:0 0 8px}
+.sk-card .btn{margin-top:auto;align-self:flex-start}
+.reader{width:min(92vw,720px);max-height:90vh;border:var(--bw) solid var(--asphalt);border-radius:var(--r-md);background:var(--chalk);padding:0 clamp(22px,5vw,56px) 48px;box-shadow:var(--shadow);overflow:auto}
+.reader::backdrop{background:rgba(20,20,20,.7)}
+.reader__bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:18px 0;background:var(--chalk);border-bottom:1px solid var(--line);margin-bottom:28px;z-index:1}
+.reader__lang{display:flex;gap:8px}
+.reader__close{width:42px;height:42px;border-radius:999px;border:var(--bw) solid var(--asphalt);background:var(--raised);cursor:pointer;font-size:16px}
+.reader__title{font-size:clamp(26px,4vw,38px);margin:8px 0 6px}
+.reader__note:empty{display:none}
+.reader__text{margin-top:26px;font-size:18px;line-height:1.9}
+.reader__text p{margin:0 0 1.1em}
+.reader__tr{margin-top:32px}
+.sk-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.sk-card__body{padding:16px}
+@media (max-width:1100px){.sk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.sk-grid{grid-template-columns:1fr 1fr}}

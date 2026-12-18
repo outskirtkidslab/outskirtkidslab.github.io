@@ -279,7 +279,7 @@ SOFAR_IG="https://www.instagram.com/sofar_here/"
 # sofar. chapters: (no, year, en title, zh title, img, en format, zh format, en note, zh note, status)
 SOFAR_CH=[
  ("01","2020","Psychopath","Psychopath","ch01-psychopath","Photography, straight out of camera","相機直出攝影","Part of the Spring ’20 series.","屬 Spring ’20 系列。",""),
- ("02","2020","Thumbnail with Breeze.","Thumbnail with Breeze.","ch02-thumbnail-with-breeze","Concept video & stills","概念影片及靜態攝影","“More swoon. More noon.”","「More swoon. More noon.」",""),
+ ("02","2020","Thumbnail with Breeze.","Thumbnail with Breeze.","ch02-thumbnail-with-breeze","Concept video & stills","概念影片及靜態攝影","“More swoon. More noon.” The Spring ’20 series continues through February and March 2020 with single frames and one-line captions.","「More swoon. More noon.」Spring ’20 系列延續至 2020 年 2 至 3 月，以單張照片配一句短語發布。",""),
  ("03","2020","The Empire on Which the Sun Never Sets","日不落帝國","ch03-recit","sofar. Récit · interactive","sofar. Récit · 互動媒體","A new Story every day, and the audience voted on where the plot went next.","每日於 Instagram 限時動態更新，由觀眾投票決定故事走向。",""),
  ("04","2020","L’escarre","L’escarre","ch04-lescarre","Effects photography + Concept Readers Theatre","特效攝影 + 概念讀者劇場","Includes the micro-film reading “It Turns Out You and I Have Always Lived in a Space Capsule”.","包括微電影讀者劇場《原來你和我一直活在太空艙裏》。",""),
  ("05","2020","Chaos When Dawn","混沌清晨","ch05-chaos-when-dawn","Conceptual photography, stream of consciousness","意識流概念攝影","","",""),
@@ -330,6 +330,7 @@ SOFAR_IG_GALLERY={
  "ch11":[_ig(0,"“How far is the pink moon?” · 1 Mar 2025","「How far is the pink moon?」· 2025年3月1日")],
  "hiatus":[_ig(1,"“we’re back.” · 10 Dec 2024","「we’re back.」· 2024年12月10日"),_ig(2,"“we’re back.” · 10 Dec 2024","「we’re back.」· 2024年12月10日"),_ig(3,"“we’re back.” · 10 Dec 2024","「we’re back.」· 2024年12月10日")],
 }
+SOFAR_IG_GALLERY["ch02"]+=SOFAR_IG_GALLERY.pop("spring20")
 for k,v in SOFAR_IG_GALLERY.items(): SOFAR_GALLERY.setdefault(k,[]).extend(v)
 
 SOFAR_VIDEOS={
@@ -337,7 +338,7 @@ SOFAR_VIDEOS={
  "recall":[("-J9Kn_vjTBE","Part 1: Recall","第一部份：迴想"),("bRtPC6LLg10","Part 2: Abuse (Cantonese version of “濕了分寸”)","第二部份：虐（《濕了分寸》粵語版）")],
  "guerilla":[("WxnWOTYv2PY","Guerilla (Cantonese version)","遊擊隊 Guerilla（粵語版）")],
 }
-SOFAR_LINKS={"recall":[("https://www.youtube.com/channel/UCmNgkxzplsuVH5N-SostthA","sofar. studio on YouTube","sofar. studio YouTube 頻道")]}
+SOFAR_LINKS={"ch08":[("#sinking","Read the stories ↓","閱讀小說 ↓")],"recall":[("https://www.youtube.com/channel/UCmNgkxzplsuVH5N-SostthA","sofar. studio on YouTube","sofar. studio YouTube 頻道")]}
 SOFAR_DATES={"01":("Feb 2020","2020年2月"),"02":("Feb 2020","2020年2月"),"03":("Mar 2020","2020年3月"),"04":("Apr 2020","2020年4月"),"05":("Jun 2020","2020年6月"),"06":("Jul 2020","2020年7月"),"07":("Aug 2020","2020年8月"),"08":("Oct 2020","2020年10月"),"09":("Jan 2021","2021年1月"),"10":("Mar 2023","2023年3月"),"11":("Mar 2025","2025年3月")}
 # sofar. timeline: (id, date_en, date_zh, era, kind, en, zh, img, full, fmt_en, fmt_zh, note_en, note_zh, status, approx)
 SOFAR_TL=[
@@ -345,7 +346,6 @@ SOFAR_TL=[
 ]
 for no,yr,en,zh,img,fen,fzh,nen,nzh,st in SOFAR_CH:
     if no=="03":
-        SOFAR_TL.append(("spring20","Feb 2020","2020年2月","2020","special","Spring ’20 series","Spring ’20 系列","ig/53",None,"Photo diary","攝影日記","Single frames posted through February and March 2020, each with a one-line caption.","2020 年 2 至 3 月陸續發布的單張照片，每張配上一句短語。","",False))
         SOFAR_TL.append(("gen2","Mar 2020","2020年3月","2020","identity","Second-generation logo","第二代標誌","logo-gen2",None,"Gold f. on deep blue","深藍底金色 f.","Designed with sofar. château, the world every chapter comes from (“Kiss from sofar. château”, “Coin from sofar. château”…). From chapter 3 on, sofar. wears the gold f., until chapter 9.","與 sofar. château 世界觀一同推出：每個章節都是「來自 sofar. château」的禮物（如 Kiss、Coin from sofar. château）。由第 3 章起換上金色 f. 標誌，一直沿用至第 9 章。","",False))
     if no=="11":
         SOFAR_TL.append(("hiatus","Dec 2024","2024年12月","2024","identity","2025 logo: we’ve gone SOfAR","2025 標誌：we’ve gone SOfAR","hiatus-2025",None,"2025 stamp","2025 標誌","Unveiled on 10 December 2024 with the words “we’re back.” It is the logo sofar. carried through 2025, the year it closed its doors.","2024 年 12 月 10 日以「we’re back.」一同公布，是 sofar. 於 2025 年使用、直至休館的標誌。","",False))
@@ -411,6 +411,32 @@ def sofar_timeline(L):
 </div></section>
 """
 
+
+import json as _json
+SINKING=_json.load(open(os.path.join(ROOT,"tools","sofar_sinking.json"),encoding="utf-8"))
+def sofar_sinking(L):
+    z=L=='zh'; r="" if L=="en" else "../"; P=f"{r}assets/img/projects/sofar/"
+    cards=""
+    for k,st in enumerate(SINKING):
+        first=st["zh" if z else "en"].split("\n")[0]
+        note=f'<p class="code muted sk-note">{"內容提及自傷及死亡" if z else "Mentions self-harm and death"}</p>' if st.get("note") else ""
+        cards+=f'''<article class="sk-card"><img src="{P}{st["img"]}-sq.jpg" alt="" loading="lazy"><div class="sk-card__body"><span class="code muted">{"第" if z else "No. "}{k+1}{"篇" if z else ""} · {st["posted"][L]}</span><h3>{"《"+st["title"]["zh"]+"》" if z else st["title"]["en"]}</h3>{"" if z else '<p class="sk-sub">《'+st["title"]["zh"]+'》</p>'}<p class="sk-first">{first}</p>{note}<button class="btn btn--yellow" type="button" data-story="{k}">{"閱讀全文" if z else "Read in full"}</button></div></article>'''
+    data=_json.dumps(SINKING,ensure_ascii=False).replace("</","<\\/")
+    return f'''
+<section id="sinking"><div class="wrap">
+  <div class="head"><h2>{"沈沒 · 小說連載" if z else "Sinking · the stories"}</h2><p class="code muted">{"第八章節 · 2020 年 10 至 11 月" if z else "Chapter 8 · Oct–Nov 2020"}</p></div>
+  <p class="body-lg narrow-left">{"第八章節以小說形式訴說故事，讓讀者在理解及細嚼的過程中悟出當中意義。五篇短篇原刊於 Instagram，現附英文翻譯。" if z else "Chapter 8 told its story as fiction, to be read slowly and digested for meaning. The five short pieces first appeared as Instagram captions; each now has an English translation."}</p>
+  <div class="sk-grid">{cards}</div>
+</div></section>
+<dialog class="reader" id="reader" aria-labelledby="reader-title">
+  <div class="reader__bar"><div class="reader__lang" role="group" aria-label="{"語言" if z else "Language"}"><button type="button" class="chip" data-rl="zh">中文</button><button type="button" class="chip" data-rl="en">English</button></div><button class="reader__close" type="button" aria-label="{"關閉" if z else "Close"}">✕</button></div>
+  <p class="code muted reader__meta"></p><h2 class="reader__title" id="reader-title"></h2><p class="code muted reader__note"></p>
+  <div class="reader__text"></div>
+  <p class="code muted reader__tr">{"英文版本由 Outskirt Kids Lab 翻譯。" if z else "English translation by Outskirt Kids Lab."}</p>
+</dialog>
+<script type="application/json" id="sk-data">{data}</script>
+'''
+
 def sofar(L):
     z=L=='zh'; r="" if L=="en" else "../"; P=f"{r}assets/img/projects/sofar/"
     ST={"paused":("暫停" if z else "Paused"),"interrupted":("中斷" if z else "Interrupted")}
@@ -445,6 +471,7 @@ def sofar(L):
 <div class="wrap"><figure class="project-photo"><img src="{r}assets/img/projects/sofar.jpg" alt="{"sofar. 標誌：方框 f. 與 SOFAR PRESENTED 字樣" if z else "sofar. logo: a framed f. beside the words SOFAR PRESENTED"}" width="2400" height="1350" loading="eager"></figure></div>
 {div(L)}
 {sofar_timeline(L)}
+{sofar_sinking(L)}
 <section><div class="wrap">
   <div class="head"><h2>{"形式" if z else "Formats"}</h2><p class="code muted">{"sofar. 發展出的創作形式" if z else "Forms sofar. invented along the way"}</p></div>
   <div class="facts sf-formats">{fm}</div>

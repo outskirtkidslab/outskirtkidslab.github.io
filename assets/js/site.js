@@ -268,7 +268,7 @@
         return '<div class="tl-video"><p class="code">' + esc2(v.title) + '</p><div class="player player--consent player--video" data-embed="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.id) + '?rel=0" data-title="' + esc2(v.title) + '">' +
           '<button class="btn btn--yellow" type="button">' + (zh ? "載入影片" : "Load the video") + '</button>' +
           '<p class="code muted">' + (zh ? "載入後 YouTube 或會設置 Cookie，詳見" : "YouTube may set cookies once loaded — see our") + ' <a href="privacy.html">' + (zh ? "私隱政策" : "Privacy policy") + '</a> · <a href="https://www.youtube.com/watch?v=' + encodeURIComponent(v.id) + '" target="_blank" rel="noopener">' + (zh ? "在 YouTube 觀看 ↗" : "Watch on YouTube ↗") + '</a></p></div></div>';
-      }).join("") + (d.links || []).map(function (l) { return '<a class="btn" href="' + esc2(l.url) + '" target="_blank" rel="noopener">' + esc2(l.title) + ' ↗</a>'; }).join("");
+      }).join("") + (d.links || []).map(function (l) { var ext = l.url.charAt(0) !== "#"; return '<a class="btn' + (ext ? '' : ' btn--yellow') + '" href="' + esc2(l.url) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc2(l.title) + (ext ? ' ↗' : '') + '</a>'; }).join("");
       det.classList.remove("is-swap");
     }, 160);
     var v = visible(), pos = v.indexOf(nodes[i]) + 1;
@@ -312,4 +312,35 @@
   var setW = function () { track.style.setProperty("--tl-w", track.scrollWidth + "px"); };
   window.addEventListener("resize", setW); setW();
   show(0, false);
+})();
+
+/* ---- sofar. Sinking reader (zh / en) ---- */
+(function () {
+  var dlg = document.getElementById("reader"), raw = document.getElementById("sk-data");
+  if (!dlg || !raw || !dlg.showModal) return;
+  var S = JSON.parse(raw.textContent), cur = 0;
+  var lang = (document.documentElement.lang || "en").indexOf("zh") === 0 ? "zh" : "en";
+  var $ = function (q) { return dlg.querySelector(q); };
+  function render() {
+    var st = S[cur];
+    $(".reader__meta").textContent = (lang === "zh" ? "沈沒 · 第" + (cur + 1) + "篇 · " : "Sinking · No. " + (cur + 1) + " · ") + st.posted[lang];
+    $(".reader__title").textContent = lang === "zh" ? "《" + st.title.zh + "》" : st.title.en;
+    $(".reader__note").textContent = st.note ? (lang === "zh" ? "內容提及自傷及死亡。" : "This story mentions self-harm and death.") : "";
+    var box = $(".reader__text"); box.innerHTML = ""; box.lang = lang === "zh" ? "zh-Hant" : "en";
+    st[lang].split(/\n\n+/).forEach(function (para) {
+      var p = document.createElement("p");
+      para.split("\n").forEach(function (line, i) { if (i) p.appendChild(document.createElement("br")); p.appendChild(document.createTextNode(line)); });
+      box.appendChild(p);
+    });
+    $(".reader__tr").hidden = lang !== "en";
+    [].forEach.call(dlg.querySelectorAll("[data-rl]"), function (b) { b.classList.toggle("is-on", b.dataset.rl === lang); });
+    dlg.scrollTop = 0;
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-story]");
+    if (b) { cur = +b.dataset.story; render(); dlg.showModal(); return; }
+    var l = e.target.closest && e.target.closest("[data-rl]");
+    if (l && dlg.contains(l)) { lang = l.dataset.rl; render(); return; }
+    if (e.target === dlg || (e.target.closest && e.target.closest(".reader__close"))) dlg.close();
+  });
 })();

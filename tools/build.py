@@ -346,7 +346,7 @@ SOFAR_VIDEOS={
  "recall":[("-J9Kn_vjTBE","Part 1: Recall","第一部份：迴想"),("bRtPC6LLg10","Part 2: Abuse (Cantonese version of “濕了分寸”)","第二部份：虐（《濕了分寸》粵語版）")],
  "guerilla":[("WxnWOTYv2PY","Guerilla (Cantonese version)","遊擊隊 Guerilla（粵語版）")],
 }
-SOFAR_LINKS={"ch08":[("#sinking","Read the stories ↓","閱讀小說 ↓")],"recall":[("https://www.youtube.com/channel/UCmNgkxzplsuVH5N-SostthA","sofar. studio on YouTube","sofar. studio YouTube 頻道")]}
+SOFAR_LINKS={"ch08":[("#sinking","Read the stories ↓","閱讀小說 ↓")],"recall":[("https://www.youtube.com/channel/UCmNgkxzplsuVH5N-SostthA","sofar. studio, now Outskirt Kids Lab on YouTube","sofar. studio（現為 OKL YouTube 頻道）")]}
 SOFAR_DATES={"01":("Feb 2020","2020年2月"),"02":("Feb 2020","2020年2月"),"03":("Mar 2020","2020年3月"),"04":("Apr 2020","2020年4月"),"05":("Jun 2020","2020年6月"),"06":("Jul 2020","2020年7月"),"07":("Aug 2020","2020年8月"),"08":("Oct 2020","2020年10月"),"09":("Jan 2021","2021年1月"),"10":("Mar 2023","2023年3月"),"11":("Mar 2025","2025年3月")}
 # sofar. timeline: (id, date_en, date_zh, era, kind, en, zh, img, full, fmt_en, fmt_zh, note_en, note_zh, status, approx)
 SOFAR_TL=[

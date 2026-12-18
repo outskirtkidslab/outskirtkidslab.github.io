@@ -465,3 +465,14 @@ h1 .spoiler{filter:blur(14px)}
 .soc__btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 0 var(--asphalt)}
 .soc__btn:active{transform:translate(2px,2px);box-shadow:none}
 .foot{align-items:center}
+
+/* page themes: About = lab blue, Contact = sticker pink (the accent that is yellow elsewhere) */
+body.theme-blue{--yellow:#2b4dff}
+body.theme-pink{--yellow:#ff9ec7}
+.theme-blue .btn--yellow,.theme-blue .soc__btn,.theme-blue .tix,.theme-blue .ticket,.theme-blue .fact--wide{color:#fff}
+.theme-blue .btn--yellow:hover{color:#fff}
+.theme-blue .motto-band__motto{filter:invert(1) brightness(1.15)}
+.theme-blue .motto-band{color:#fff}
+.theme-pink .btn--yellow:hover,.theme-pink .tix:hover{background:#ffb3d4}
+.theme-blue .motto-band__stripe span:nth-child(1){background:#f9e800}
+.theme-pink .motto-band__stripe span:nth-child(2){background:#f9e800}

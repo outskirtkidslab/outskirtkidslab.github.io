@@ -52,7 +52,7 @@ def head(L,page,title,desc,cur):
     zhfont='&family=Chiron+GoRound+TC:wght@400;500;700' if L=='zh' else ''
     url=SITE+"/"+("" if L=="en" else "zh/")+page
     alt_en=SITE+"/"+page; alt_zh=SITE+"/zh/"+page
-    bodycls=' class="page-home"' if page=="home.html" else ''
+    bodycls={"home.html":' class="page-home"',"about.html":' class="page-about theme-blue"',"contact.html":' class="page-contact theme-pink"'}.get(page,'')
     return f'''<!doctype html>
 <html lang="{s["lang"]}">
 <head>

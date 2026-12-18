@@ -7,7 +7,7 @@
 window.OKL = {
 
   /* "Get in touch" opens the visitor's email app addressed to this */
-  contactEmail: "kelwync.w@gmail.com",
+  contactEmail: "outskirtkidslab@gmail.com",
 
   /* Social links on the contact page and footer. Leave "" to hide one. */
   social: {

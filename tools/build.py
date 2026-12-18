@@ -517,10 +517,10 @@ def contact(L):
   <h1>{"聯絡我們" if z else "Get in touch"}</h1>
   <p class="lead">{"無論是合作、場地、Podcast 嘉賓，或是下一個實驗的構想，都歡迎來信。" if z else "Whether it's a collaboration, a venue, a podcast guest or an idea for the next experiment, we'd love to hear from you."}</p>
   <div class="hero__cta mail-actions">
-    <a class="btn btn--yellow btn--big" data-mail href="mailto:kelwync.w@gmail.com?subject=Outskirt%20Kids%20Lab">{"電郵聯絡" if z else "Email us"} ↗</a>
-    <a class="btn btn--big" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kelwync.w@gmail.com&amp;su=Outskirt%20Kids%20Lab" target="_blank" rel="noopener"><svg class="btn__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>{"用 Gmail 撰寫" if z else "Write in Gmail"} ↗</a>
+    <a class="btn btn--yellow btn--big" data-mail href="mailto:outskirtkidslab@gmail.com?subject=Outskirt%20Kids%20Lab">{"電郵聯絡" if z else "Email us"} ↗</a>
+    <a class="btn btn--big" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=outskirtkidslab@gmail.com&amp;su=Outskirt%20Kids%20Lab" target="_blank" rel="noopener"><svg class="btn__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>{"用 Gmail 撰寫" if z else "Write in Gmail"} ↗</a>
   </div>
-  <div class="mail-copy"><span class="mail-copy__addr">kelwync.w@gmail.com</span><button class="btn" type="button" data-copy="kelwync.w@gmail.com" data-done="{"已複製" if z else "Copied"}">{"複製電郵地址" if z else "Copy email"}</button></div>
+  <div class="mail-copy"><span class="mail-copy__addr">outskirtkidslab@gmail.com</span><button class="btn" type="button" data-copy="outskirtkidslab@gmail.com" data-done="{"已複製" if z else "Copied"}">{"複製電郵地址" if z else "Copy email"}</button></div>
   <div class="tix-grid" style="margin-top:36px;max-width:760px">{okl_social_tix(L)}</div>
 </div>
 '''
@@ -528,7 +528,7 @@ C['en']['contact.html']=("Contact — Outskirt Kids Lab","Get in touch with Outs
 C['zh']['contact.html']=("聯絡 — Outskirt Kids Lab","聯絡 Outskirt Kids Lab。","聯絡",contact)
 
 UPDATED={"en":"17 December 2026","zh":"2026年12月17日"}
-EMAIL="kelwync.w@gmail.com"
+EMAIL="outskirtkidslab@gmail.com"
 def legal_page(L,title_en,title_zh,sections):
     z=L=='zh'
     body="".join(f'<h2>{h[L]}</h2>'+"".join(f'<p>{x}</p>' if not x.startswith("<ul") else x for x in ps[L]) for h,ps in sections)

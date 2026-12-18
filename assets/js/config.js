@@ -13,7 +13,7 @@ window.OKL = {
   social: {
     instagram: "https://www.instagram.com/outskirtkidslab/",
     linkedin: "https://www.linkedin.com/company/outskirtkidslab/",
-    youtube: ""
+    youtube: "https://www.youtube.com/channel/UCmNgkxzplsuVH5N-SostthA"
   },
 
   /* ---------------------------------------------------------------

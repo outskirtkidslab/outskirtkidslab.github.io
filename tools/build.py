@@ -85,7 +85,7 @@ def head(L,page,title,desc,cur):
 <main>
 '''
 
-OKL_SOCIAL=[("Instagram","https://www.instagram.com/outskirtkidslab/","@outskirtkidslab"),("LinkedIn","https://www.linkedin.com/company/outskirtkidslab/","Outskirt Kids Lab")]
+OKL_SOCIAL=[("Instagram","https://www.instagram.com/outskirtkidslab/","@outskirtkidslab"),("LinkedIn","https://www.linkedin.com/company/outskirtkidslab/","Outskirt Kids Lab"),("YouTube","https://www.youtube.com/channel/UCmNgkxzplsuVH5N-SostthA","Outskirt Kids Lab")]
 def okl_social_icons():
     return '<span class="soc">'+"".join(f'<a class="soc__btn" href="{u}" target="_blank" rel="noopener" aria-label="Outskirt Kids Lab on {n}" title="{n}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICON[n]}</svg></a>' for n,u,_ in OKL_SOCIAL)+'</span>'
 def okl_social_tix(L):
@@ -473,7 +473,7 @@ def sofar(L):
     fm="".join(f'<div class="fact"><span class="code muted">{"形式" if z else "Format"}</span><h3>{n}</h3><p>{dz if z else de}</p></div>' for n,de,dz in SOFAR_FORMATS)
     tixs=f'<a class="tix" href="{SOFAR_IG}" target="_blank" rel="noopener"><span class="tix__stub">{icon("Instagram")}<span>Instagram</span></span><span class="tix__label">{"@sofar_here 作品存檔" if z else "The archive on @sofar_here"}</span><span class="tix__arrow" aria-hidden="true">↗</span></a>'
     tixs+=f'<a class="tix" href="https://www.youtube.com/@sofar_here/featured" target="_blank" rel="noopener"><span class="tix__stub">{icon("YouTube")}<span>YouTube</span></span><span class="tix__label">{"@sofar_here 影片" if z else "Videos on @sofar_here"}</span><span class="tix__arrow" aria-hidden="true">↗</span></a>'
-    tixs+=f'<a class="tix" href="https://www.youtube.com/channel/UCmNgkxzplsuVH5N-SostthA" target="_blank" rel="noopener"><span class="tix__stub">{icon("YouTube")}<span>YouTube</span></span><span class="tix__label">sofar. studio</span><span class="tix__arrow" aria-hidden="true">↗</span></a>'
+    tixs+=f'<a class="tix" href="https://www.youtube.com/channel/UCmNgkxzplsuVH5N-SostthA" target="_blank" rel="noopener"><span class="tix__stub">{icon("YouTube")}<span>YouTube</span></span><span class="tix__label">{"sofar. studio（現為 Outskirt Kids Lab 頻道）" if z else "sofar. studio (now the Outskirt Kids Lab channel)"}</span><span class="tix__arrow" aria-hidden="true">↗</span></a>'
     return f"""
 <div class="wrap project-hero">
   <p class="code">OKL/EXP-000 · {"攝影 · 影像 · 媒體藝術" if z else "Photo · Film · Media art"} · <span class="sticker sticker--plain" style="margin-left:6px">Archived</span></p>

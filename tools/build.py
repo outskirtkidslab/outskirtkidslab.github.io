@@ -307,27 +307,55 @@ SOFAR_GALLERY={
  "recall":[("recall-pt2-crew","Part 2 crew list","第二部份 Crew List")],
  "hiatus":[("hiatus-2025-avatar","Profile image","頭像"),("hiatus-2025-banner","Banner: we’ve gone SOfAR","橫額：we’ve gone SOfAR")],
  "ch04":[("ch04-readers-theatre","Concept Readers Theatre: It Turns Out You and I Have Always Lived in a Space Capsule","概念讀者劇場：《原來你和我一直活在太空艙裏》")]}
+
+# Instagram archive images (assets/img/projects/sofar/ig/NN.jpg), grouped per timeline item
+def _ig(n,en,zh=None): return ("ig/%02d"%n,en,zh or en)
+SOFAR_IG_GALLERY={
+ "ch01":[_ig(64,"“Shows the light that stop me turn” · 4 Feb 2020","「Shows the light that stop me turn」· 2020年2月4日")],
+ "ch02":[_ig(61,"“More swoon. More noon.” · 18 Feb 2020","「More swoon. More noon.」· 2020年2月18日"),_ig(62,"Poster · 18 Feb 2020","海報 · 2020年2月18日"),_ig(63,"“It’s da maxi-fiesta!” · 18 Feb 2020","「It’s da maxi-fiesta!」· 2020年2月18日")],
+ "spring20":[_ig(n,c,z) for n,c,z in [(60,"“Your scent surrounded me” · 21 Feb 2020","「Your scent surrounded me」· 2020年2月21日"),(59,"“Never forget the aims” · 23 Feb 2020","「Never forget the aims」· 2020年2月23日"),(58,"“Touchdown on the paradise.” · 24 Feb 2020","「Touchdown on the paradise.」· 2020年2月24日"),(57,"“Smoke rises at Far Away Town.” · 28 Feb 2020","「Smoke rises at Far Away Town.」· 2020年2月28日"),(56,"“Never forget please… please…” · 29 Feb 2020","「Never forget please… please…」· 2020年2月29日"),(55,"“Appear once the full moon come.” · 29 Feb 2020","「Appear once the full moon come.」· 2020年2月29日"),(54,"“How many feet did the wreck sink?” · 5 Mar 2020","「How many feet did the wreck sink?」· 2020年3月5日")]],
+ "gen2":[_ig(52,"sofar. château logo · 11 Mar 2020","sofar. château 標誌 · 2020年3月11日"),_ig(51,"sofar. château · 17 Mar 2020","sofar. château · 2020年3月17日"),_ig(50,"sofar. château · 18 Mar 2020","sofar. château · 2020年3月18日")],
+ "ch03":[_ig(48,"Cover · 24 Mar 2020","封面 · 2020年3月24日"),_ig(49,"“Glory to our empire!” · 24 Mar 2020","「Glory to our empire!」· 2020年3月24日"),_ig(47,"Act your récit · 4 Apr 2020","Act your récit · 2020年4月4日")],
+ "presented":[_ig(45,"Grand Presentation · 22 Apr 2020","Grand Presentation · 2020年4月22日")],
+ "ch04":[_ig(44,"Cover · 23 Apr 2020","封面 · 2020年4月23日"),_ig(43,"Virtual Futurus · 25 Apr 2020","Virtual Futurus · 2020年4月25日"),_ig(42,"Virtual Futurus · 4 May 2020","Virtual Futurus · 2020年5月4日"),_ig(41,"Virtual Futurus · 7 May 2020","Virtual Futurus · 2020年5月7日"),_ig(40,"Virtual Futurus · 11 May 2020","Virtual Futurus · 2020年5月11日"),_ig(38,"Readers Theatre, “Original” version · 22 May 2020","讀者劇場原來版 · 2020年5月22日")],
+ "ch05":[_ig(n,c,z) for n,c,z in [(37,"Cover · 4 Jun 2020","封面 · 2020年6月4日"),(36,"Weather Forecast · 12 Jun 2020","Weather Forecast · 2020年6月12日"),(35,"Weather Forecast · 17 Jun 2020","Weather Forecast · 2020年6月17日"),(34,"Weather Forecast · 2 Jul 2020","Weather Forecast · 2020年7月2日"),(33,"Weather Forecast · 21 Jul 2020","Weather Forecast · 2020年7月21日"),(32,"Weather Forecast · 22 Jul 2020","Weather Forecast · 2020年7月22日")]],
+ "ch06":[_ig(n,c,z) for n,c,z in [(31,"Cover · 25 Jul 2020","封面 · 2020年7月25日"),(30,"sofar. Event · 25 Jul 2020","sofar. Event · 2020年7月25日"),(29,"『尊厳』dignity · 29 Jul 2020","『尊厳』· 2020年7月29日"),(28,"『抱える』hold · 29 Jul 2020","『抱える』· 2020年7月29日"),(27,"『開ける』open · 30 Jul 2020","『開ける』· 2020年7月30日"),(26,"『花実が咲く』bloom · 31 Jul 2020","『花実が咲く』· 2020年7月31日"),(25,"『導く』leading · 2 Aug 2020","『導く』· 2020年8月2日"),(24,"『当て込む』expecting · 2 Aug 2020","『当て込む』· 2020年8月2日"),(23,"『愛らしい』lovely · 3 Aug 2020","『愛らしい』· 2020年8月3日"),(22,"『誘惑』temptation · 4 Aug 2020","『誘惑』· 2020年8月4日")]],
+ "ch07":[_ig(21,"Statement · 11 Aug 2020","宣言 · 2020年8月11日")],
+ "ch08":[_ig(n,c,z) for n,c,z in [(20,"Cover · 9 Oct 2020","封面 · 2020年10月9日"),(19,"Introduction · 9 Oct 2020","序 · 2020年10月9日"),(18,"《黑白的太空人》· 13 Oct 2020","《黑白的太空人》· 2020年10月13日"),(17,"《在這寧亂的世界裏》· 20 Oct 2020","《在這寧亂的世界裏》· 2020年10月20日"),(16,"《Alien》· 23 Oct 2020","《Alien》· 2020年10月23日"),(15,"《除了你，我甚麼都聽不見》· 31 Oct 2020","《除了你，我甚麼都聽不見》· 2020年10月31日"),(14,"《我溶掉了我》· 11 Nov 2020","《我溶掉了我》· 2020年11月11日")]],
+ "ch09":[_ig(12,"Coin from sofar. château · 28 Jan 2021","Coin from sofar. château · 2021年1月28日")],
+ "anniv1":[_ig(13,"“Stay mysterious.” · 21 Jan 2021","「Stay mysterious.」· 2021年1月21日")],
+ "fest":[_ig(n,c,z) for n,c,z in [(7,"Festival launch · 29 Jun 2021","Festival 正式推出 · 2021年6月29日"),(11,"超越想像 · 12 May 2021","超越想像 · 2021年5月12日"),(10,"超越過去 · 23 May 2021","超越過去 · 2021年5月23日"),(9,"超越一切 · 16 Jun 2021","超越一切 · 2021年6月16日"),(8,"超越記憶 · 26 Jun 2021","超越記憶 · 2021年6月26日")]],
+ "anniv2":[_ig(6,"“Stay charming.” · 28 Sep 2022","「Stay charming.」· 2022年9月28日")],
+ "ch10":[_ig(5,"Cover · 29 Mar 2023","封面 · 2023年3月29日"),_ig(4,"Récit video · 1 Apr 2023","Récit 影片 · 2023年4月1日")],
+ "ch11":[_ig(0,"“How far is the pink moon?” · 1 Mar 2025","「How far is the pink moon?」· 2025年3月1日")],
+ "hiatus":[_ig(1,"“we’re back.” · 10 Dec 2024","「we’re back.」· 2024年12月10日"),_ig(2,"“we’re back.” · 10 Dec 2024","「we’re back.」· 2024年12月10日"),_ig(3,"“we’re back.” · 10 Dec 2024","「we’re back.」· 2024年12月10日")],
+}
+for k,v in SOFAR_IG_GALLERY.items(): SOFAR_GALLERY.setdefault(k,[]).extend(v)
+
 SOFAR_VIDEOS={
  "ch04":[("kVdk7lz55fc","It Turns Out You and I Have Always Lived in a Space Capsule · “Original” version","《原來你和我一直活在太空艙裏》原來版"),("qPMZiJ4kERU","It Turns Out You and I Have Always Lived in a Space Capsule · “You and Me” version","《原來你和我一直活在太空艙裏》你和我版")],
  "recall":[("-J9Kn_vjTBE","Part 1: Recall","第一部份：迴想"),("bRtPC6LLg10","Part 2: Abuse (Cantonese version of “濕了分寸”)","第二部份：虐（《濕了分寸》粵語版）")],
  "guerilla":[("WxnWOTYv2PY","Guerilla (Cantonese version)","遊擊隊 Guerilla（粵語版）")],
 }
 SOFAR_LINKS={"recall":[("https://www.youtube.com/channel/UCmNgkxzplsuVH5N-SostthA","sofar. studio on YouTube","sofar. studio YouTube 頻道")]}
-SOFAR_DATES={"01":("Feb 2020","2020年2月"),"05":("Jul 2020","2020年7月"),"06":("Jul 2020","2020年7月"),"07":("Aug 2020","2020年8月"),"08":("Oct 2020","2020年10月"),"09":("Jan 2021","2021年1月"),"10":("Mar 2023","2023年3月"),"11":("Mar 2025","2025年3月")}
+SOFAR_DATES={"01":("Feb 2020","2020年2月"),"02":("Feb 2020","2020年2月"),"03":("Mar 2020","2020年3月"),"04":("Apr 2020","2020年4月"),"05":("Jun 2020","2020年6月"),"06":("Jul 2020","2020年7月"),"07":("Aug 2020","2020年8月"),"08":("Oct 2020","2020年10月"),"09":("Jan 2021","2021年1月"),"10":("Mar 2023","2023年3月"),"11":("Mar 2025","2025年3月")}
 # sofar. timeline: (id, date_en, date_zh, era, kind, en, zh, img, full, fmt_en, fmt_zh, note_en, note_zh, status, approx)
 SOFAR_TL=[
  ("start","Feb 2020","2020年2月","2020","identity","sofar. begins","sofar. 誕生","logo-gen1",None,"First-generation logo","第一代標誌","The first post goes up on Instagram. The green logo carries chapters 1–2.","第一個帖子在 Instagram 發布。綠色第一代標誌沿用至第 1–2 章。","",False),
 ]
 for no,yr,en,zh,img,fen,fzh,nen,nzh,st in SOFAR_CH:
     if no=="03":
-        SOFAR_TL.append(("gen2","2020","2020年","2020","identity","Second-generation logo","第二代標誌","logo-gen2",None,"Gold f. on deep blue","深藍底金色 f.","From chapter 3 on, sofar. wears the gold f. It stays until chapter 9.","由第 3 章起換上金色 f. 標誌，一直沿用至第 9 章。","",False))
+        SOFAR_TL.append(("spring20","Feb 2020","2020年2月","2020","special","Spring ’20 series","Spring ’20 系列","ig/53",None,"Photo diary","攝影日記","Single frames posted through February and March 2020, each with a one-line caption.","2020 年 2 至 3 月陸續發布的單張照片，每張配上一句短語。","",False))
+        SOFAR_TL.append(("gen2","Mar 2020","2020年3月","2020","identity","Second-generation logo","第二代標誌","logo-gen2",None,"Gold f. on deep blue","深藍底金色 f.","Designed with sofar. château, the world every chapter comes from (“Kiss from sofar. château”, “Coin from sofar. château”…). From chapter 3 on, sofar. wears the gold f., until chapter 9.","與 sofar. château 世界觀一同推出：每個章節都是「來自 sofar. château」的禮物（如 Kiss、Coin from sofar. château）。由第 3 章起換上金色 f. 標誌，一直沿用至第 9 章。","",False))
+    if no=="11":
+        SOFAR_TL.append(("hiatus","Dec 2024","2024年12月","2024","identity","2025 logo: we’ve gone SOfAR","2025 標誌：we’ve gone SOfAR","hiatus-2025",None,"2025 stamp","2025 標誌","Unveiled on 10 December 2024 with the words “we’re back.” It is the logo sofar. carried through 2025, the year it closed its doors.","2024 年 12 月 10 日以「we’re back.」一同公布，是 sofar. 於 2025 年使用、直至休館的標誌。","",False))
     if no=="10":
         SOFAR_TL+= [
-         ("anniv1","Feb 2021","2021年2月","2021","special","First anniversary","一週年紀念","anniversary-1st-2021",None,"Anniversary","週年紀念","One year of sofar.","sofar. 一週年。","",False),
+         ("anniv1","Jan 2021","2021年1月","2021","special","First anniversary","一週年紀念","anniversary-1st-2021",None,"Anniversary","週年紀念","One year of sofar.","sofar. 一週年。","",False),
          ("fest","Jun 2021","2021年6月","2021","special","sofar. Festival: The Dimensions That We Should Find","sofar. Festival：維度","festival-2021-dimensions","festival-2021-poster","Festival","節慶","An open discussion on the philosophy of micro- and macro-worlds. Readers could message the account to join in.","探討微觀與宏觀世界哲學的公開討論，讀者可私訊官方帳號參與。","paused",False),
          ("festlogo","Jun 2021","2021年6月","2021","identity","Festival logo","Festival 標誌","logo-fest2021",None,"Framed f. · SOFAR PRESENTED","方框 f. · SOFAR PRESENTED","Made for the 2021 Festival. Now the main sofar. logo on this site.","為 2021 Festival 而設計，現為本網站上的 sofar. 主標誌。","",False),
-         ("anniv2","Feb 2022","2022年2月","2022","special","Second anniversary","兩週年紀念","anniversary-2nd",None,"Anniversary","週年紀念","Two years of sofar.","sofar. 兩週年。","",False),
          ("guerilla","May 2022","2022年5月","2022","presented","Guerilla (Cantonese version)","遊擊隊 Guerilla（粵語版）","guerilla-2022",None,"sofar. Presented · music","sofar. Presented · 音樂","A second collaboration with oh stop!: a Cantonese re-write of Oh My Girl’s “Guerilla”.","再度與 oh stop! 噢停合作，以粵語重新填詞演繹 Oh My Girl 的《Guerilla》。","",False),
+         ("anniv2","Sep 2022","2022年9月","2022","special","Second anniversary","兩週年紀念","anniversary-2nd",None,"Anniversary","週年紀念","Two years of sofar.","sofar. 兩週年。","",False),
         ]
     tid="ch"+no+("b" if img.endswith("readers-theatre") else "")
     de,dz=SOFAR_DATES.get(no,(yr or "TBC",(yr+"年") if yr else "年份待補"))
@@ -335,7 +363,6 @@ for no,yr,en,zh,img,fen,fzh,nen,nzh,st in SOFAR_CH:
     if no=="03":
         SOFAR_TL.append(("presented","Apr 2020","2020年4月","2020","presented","sofar. Presented","sofar. Presented","presented-mark",None,"Grand Presentation mark","重大發表標記","The mark for sofar.’s most significant projects, and a seal of quality on work released together with partner platforms. Announced alongside Part 2 of the Recall trilogy, Abuse.","sofar. 重大發表項目的證明，亦會在與其他合作平台共同發表作品時使用，以確保作品質素。隨《迴想》三步曲第二部份《虐》一同公布。","",False))
         SOFAR_TL.append(("recall","Apr 2020","2020年4月","2020","presented","The Recall trilogy","《迴想》三步曲","recall-pt2-poster",None,"sofar. Presented · music video","sofar. Presented · 音樂錄影帶","Music videos made with music production team Mumentum, creators and post-production team oh stop! and art team 90laboratory. Part 2, Abuse (the Cantonese version of “濕了分寸”), premiered on sofar. studio at noon on 6 April, and became the most-watched sofar. video. It was the first work to carry the sofar. Presented mark. Kelwyn Chim produced and directed.","與音樂製作團隊 Mumentum、創作者及後製團隊 oh stop! 噢停，以及美術團隊久實實驗室 90laboratory 合作的音樂錄影帶。第二部份《虐》（《濕了分寸》粵語版）於四月六日正午十二時在 sofar. studio 首播，成為 sofar. 點擊次數最高的影片，亦是首個以 sofar. Presented 標記發表的作品。監製及導演：Kelwyn Chim。","",False))
-SOFAR_TL.append(("hiatus","2025","2025年","2025","identity","Hiatus: we’ve gone SOfAR","休館：we’ve gone SOfAR","hiatus-2025",None,"Hiatus logo","休館標誌","The logo sofar. wore when it closed its doors in 2025.","sofar. 於 2025 年休館時使用的標誌。","",False))
 def sofar_timeline(L):
     z=L=='zh'; r="" if L=="en" else "../"; P=f"{r}assets/img/projects/sofar/"
     ST={"paused":("暫停" if z else "Paused"),"interrupted":("中斷" if z else "Interrupted")}
@@ -354,7 +381,7 @@ def sofar_timeline(L):
         nodes+=f'<li class="tl-node tl-node--{kind}" data-i="{i}" data-kind="{kind}"{" data-era="+chr(34)+era+chr(34) if era else ""}><button type="button" aria-label="{label} · {title}"><span class="tl-node__date code">{date}</span><span class="tl-node__dot" aria-hidden="true"></span><span class="tl-node__img"><img src="{P}{img}-sq.jpg" alt="" loading="lazy" width="800" height="800"></span><span class="tl-node__label code">{label}</span><span class="tl-node__title">{title}</span></button></li>'
     js=_j.dumps(data,ensure_ascii=False).replace("</","<\\/")
     chips="".join(f'<button type="button" class="chip{" is-on" if k=="all" else ""}" data-filter="{k}">{n}</button>' for k,n in [("all","全部" if z else "All"),("chapter","章節" if z else "Chapters"),("special","特別篇" if z else "Specials"),("presented","合作發表" if z else "Presented"),("identity","標誌" if z else "Identity")])
-    eras="".join(f'<button type="button" class="chip chip--era" data-era="{e}">{e}</button>' for e in ["2020","2021","2022","2023","2025"])
+    eras="".join(f'<button type="button" class="chip chip--era" data-era="{e}">{e}</button>' for e in ["2020","2021","2022","2023","2024","2025"])
     return f"""
 <section id="library"><div class="wrap">
   <div class="head"><h2>{"時間線資料庫" if z else "The timeline library"}</h2><p class="code muted" id="tl-count"></p></div>

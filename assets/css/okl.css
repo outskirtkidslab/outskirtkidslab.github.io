@@ -410,3 +410,5 @@ footer > .wrap{padding-top:64px}
 /* spoiler (unreleased names) */
 .spoiler{filter:blur(7px);user-select:none;-webkit-user-select:none;display:inline-block}
 h1 .spoiler{filter:blur(14px)}
+.tl-detail__thumbs{flex-wrap:wrap;gap:8px}
+.tl-detail__thumbs button{width:60px;height:60px}

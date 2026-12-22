@@ -488,3 +488,18 @@ body.theme-pink{--yellow:#ff9ec7}
 .motto-band>*,.split__half--yellow>*,.fact--wide>*,.ticket>*,.sk-hero__panel>*{position:relative;z-index:1}
 .motto-band__stripe{position:relative;z-index:1}
 .nav-shop span{display:inline-block;margin-left:3px;font-size:.85em;transform:translateY(-1px)}
+/* home hero: project marks orbiting the star (built by site.js from config.js) */
+.lockup{position:relative;z-index:2}
+.orbit{position:absolute;inset:0;pointer-events:none}
+.sat{position:absolute;left:0;top:0;width:56px;height:56px;display:grid;place-items:center;border:var(--bw) solid var(--asphalt);border-radius:50%;background:var(--raised);color:var(--asphalt);text-decoration:none;pointer-events:auto;will-change:transform,opacity;transform:translate(-200px,-200px)}
+.sat__mark{width:64%;height:64%;background:currentColor;-webkit-mask-position:center;-webkit-mask-size:contain;-webkit-mask-repeat:no-repeat;mask-position:center;mask-size:contain;mask-repeat:no-repeat;transition:transform .16s cubic-bezier(.2,.9,.25,1)}
+.sat__glyph{font:700 26px/1 var(--font-title);transition:transform .16s cubic-bezier(.2,.9,.25,1)}
+.sat:hover .sat__mark,.sat:focus-visible .sat__mark,.sat:hover .sat__glyph,.sat:focus-visible .sat__glyph{transform:scale(1.12)}
+.sat:hover,.sat:focus-visible{box-shadow:var(--shadow)}
+.sat:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.sat__tag{position:absolute;bottom:calc(100% + 12px);left:50%;display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--raised);border:var(--bw) solid var(--asphalt);border-radius:var(--r-sm,6px);white-space:nowrap;font-size:14px;line-height:1.2;opacity:0;transform:translate(-50%,6px) rotate(-3deg);transition:opacity .16s ease,transform .16s cubic-bezier(.2,.9,.25,1);pointer-events:none}
+.sat__tag .sticker{padding:3px 8px;font-size:10px;transform:none}
+.sat__name{font-weight:500}
+.sat:hover .sat__tag,.sat:focus-visible .sat__tag{opacity:1;transform:translate(-50%,0) rotate(-3deg)}
+@media (max-width:700px){.sat{width:42px;height:42px}.sat__glyph{font-size:20px}.sat__tag{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.sat__mark,.sat__glyph,.sat__tag{transition:none}}

@@ -21,6 +21,10 @@ window.OKL = {
      status: "LIVE" | "BETA" | "SOON" | "SOLD OUT" | "ARCHIVED"
      page:   the project's own page file name (same name in /zh/)
      url:    use instead of page to link somewhere else (opens a new tab)
+     mark:   the project's small logo that orbits the star on the home
+             page. A one-colour SVG in assets/img/marks/ (any colour: it
+             is redrawn in the star's ink), or one or two letters such
+             as "?". Leave it out and the project does not orbit.
      --------------------------------------------------------------- */
   projects: [
     {
@@ -34,6 +38,7 @@ window.OKL = {
         zh: "YouTube 每日塔羅，逢星期日更有一週生活預測。"
       },
       page: "daily-reset-tarot.html",
+      mark: "assets/img/marks/daily-reset-tarot.svg",
       cover: "assets/img/projects/daily-reset-tarot-card.jpg"
     },
     {
@@ -47,6 +52,7 @@ window.OKL = {
         zh: "紙牌遊戲品牌：以倫敦及歐美城市為主題的撲克牌，以及設計如家品的麻雀枱布。"
       },
       url: "https://iffyiffyuk.myshopify.com",
+      mark: "assets/img/marks/iffy-iffy.svg",
       cover: "assets/img/projects/iffy-iffy-card.jpg"
     },
     {
@@ -62,7 +68,8 @@ window.OKL = {
         en: "A Cantonese talk show for listeners in Hong Kong and Macau. 0 prep, 0 pressure, 0 anger.",
         zh: "專為香港及澳門聽眾而設的粵語清談節目。0 prep, 0 chur, 0嬲。"
       },
-      page: "podcast.html"
+      page: "podcast.html",
+      mark: "?"
     },
     {
       code: "OKL/EXP-000",
@@ -75,6 +82,7 @@ window.OKL = {
         zh: "我們的第一個跨媒體實驗：十一個章節，橫跨攝影、微電影、互動媒體、沉浸式活動與小說。"
       },
       page: "sofar.html",
+      mark: "assets/img/marks/sofar.svg",
       cover: "assets/img/projects/sofar-card.jpg"
     }
   ],

@@ -157,6 +157,7 @@
       if (!dragging && !zooming) { vel += (idle - vel) * 0.03; angle += vel; }
       vel = Math.max(-40, Math.min(40, vel));
       rot.style.transform = "rotate(" + angle.toFixed(2) + "deg)";
+      window.OKLstarAngle = angle;
       requestAnimationFrame(tick);
     })();
   }
@@ -343,4 +344,96 @@
     if (l && dlg.contains(l)) { lang = l.dataset.rl; render(); return; }
     if (e.target === dlg || (e.target.closest && e.target.closest(".reader__close"))) dlg.close();
   });
+})();
+
+/* ---- home hero: project marks orbiting the star ----
+   Built from window.OKL.projects: every project with a `mark` orbits.
+   The orbit rides the star's own spin (drag or fling the star and the
+   projects follow); hovering or focusing a project holds the orbit.  */
+(function () {
+  var C = window.OKL || {}, stage = document.querySelector(".hero--lockup");
+  var star = document.querySelector(".lk-star");
+  if (!stage || !star || !C.projects) return;
+  var L = (document.documentElement.lang || "en").toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
+  var root = document.body.getAttribute("data-root") || "";
+  var t = function (v) { return v && typeof v === "object" ? (v[L] || v.en || "") : (v || ""); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
+  var num = function (p) { var n = parseInt(String(p.code).replace(/\D/g, ""), 10); return isNaN(n) ? 999 : n; };
+  var list = C.projects.filter(function (p) { return p.mark; }).sort(function (a, b) { return num(a) - num(b); });
+  if (!list.length) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var stCls = function (st) { st = (st || "").toUpperCase(); return st === "LIVE" ? "sticker sticker--live" : (st === "SOLD OUT" || st === "ARCHIVED") ? "sticker sticker--plain" : "sticker"; };
+
+  var wrap = document.createElement("nav");
+  wrap.className = "orbit";
+  wrap.setAttribute("aria-label", L === "zh" ? "項目" : "Projects");
+  wrap.innerHTML = list.map(function (p) {
+    var isImg = /\.(svg|png)$/i.test(p.mark);
+    var name = p.spoiler ? (L === "zh" ? "即將公布" : "To be revealed") : t(p.name);
+    var ext = p.url && !p.page;
+    return '<a class="sat" href="' + esc(p.page || p.url) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' +
+      (isImg ? '<span class="sat__mark" aria-hidden="true" style="-webkit-mask-image:url(\'' + esc(root + p.mark) + '\');mask-image:url(\'' + esc(root + p.mark) + '\')"></span>'
+             : '<span class="sat__glyph" aria-hidden="true">' + esc(p.mark) + '</span>') +
+      '<span class="sat__tag"><span class="code">' + esc(String(p.code).replace(/^OKL\//, "")) + '</span>' +
+      '<span class="sat__name">' + esc(name) + (ext ? ' <span aria-hidden="true">↗</span>' : '') + '</span>' +
+      '<span class="' + stCls(p.status) + '">' + esc(p.status) + '</span></span></a>';
+  }).join("");
+  stage.appendChild(wrap);
+  var sats = Array.prototype.slice.call(wrap.children);
+
+  /* geometry: orbit the star on wide screens, the whole wordmark on small ones */
+  var g = {};
+  var measure = function () {
+    /* read the star's place from the lockup's viewBox (-10 -40 1843 180; star 0..245 wide,
+       centre 122.5,50), not from the star itself, which is mid-animation at load */
+    var s = stage.getBoundingClientRect(), lock = stage.querySelector(".lockup").getBoundingClientRect();
+    var k = lock.width / 1843, r = { width: 245 * k, left: lock.left + 10 * k, top: lock.top + 40 * k + 50 * k - 122.5 * k, height: 245 * k };
+    if (r.width >= 80) {
+      g.cx = r.left + r.width / 2 - s.left; g.cy = r.top + r.height / 2 - s.top;
+      g.rx = Math.min(r.width * 1.05, g.cx - 34); g.ry = Math.min(g.rx * 0.82, s.height * 0.36); g.tilt = -0.5;
+    } else {
+      g.cx = lock.left + lock.width / 2 - s.left; g.cy = lock.top + lock.height / 2 - s.top;
+      g.rx = lock.width * 0.44; g.ry = Math.min(110, s.height * 0.3); g.tilt = 0;
+    }
+    g.sx = r.left + r.width / 2 - s.left; g.sy = r.top + r.height / 2 - s.top;
+  };
+  measure(); window.addEventListener("resize", measure);
+
+  var phase = -Math.PI / 2, hold = 0, holding = false, lastA = null, t0 = performance.now();
+  var easeBack = function (x) { var c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  var setHold = function (v) { holding = v; };
+  sats.forEach(function (a) {
+    a.addEventListener("pointerenter", function () { setHold(true); });
+    a.addEventListener("pointerleave", function () { setHold(false); });
+    a.addEventListener("focus", function () { setHold(true); });
+    a.addEventListener("blur", function () { setHold(false); });
+  });
+
+  var place = function (now) {
+    var a = window.OKLstarAngle;
+    if (!reduce && typeof a === "number") {
+      if (lastA !== null) phase += (a - lastA) * 0.35 * Math.PI / 180 * (1 - hold);
+      lastA = a;
+    }
+    hold += ((holding ? 1 : 0) - hold) * 0.18;
+    var ct = Math.cos(g.tilt), stt = Math.sin(g.tilt);
+    sats.forEach(function (el, i) {
+      var th = phase + i * 2 * Math.PI / sats.length;
+      var ex = Math.cos(th) * g.rx, ey = Math.sin(th) * g.ry;
+      var x = g.cx + ex * ct - ey * stt, y = g.cy + ex * stt + ey * ct;
+      var depth = Math.sin(th);                       /* +1 front, -1 back */
+      var sc = 0.72 + 0.28 * (depth + 1) / 2, op = 0.55 + 0.45 * (depth + 1) / 2;
+      if (!reduce) {
+        var p = Math.max(0, Math.min(1, (now - t0 - 1100 - i * 90) / 600));
+        var e = p === 0 ? 0 : easeBack(p);
+        x = g.sx + (x - g.sx) * e; y = g.sy + (y - g.sy) * e; sc *= Math.max(0, e);
+      }
+      if (el.matches(":hover, :focus-visible")) { op = 1; }
+      el.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) translate(-50%,-50%) scale(" + sc.toFixed(3) + ")";
+      el.style.opacity = op.toFixed(2);
+      el.style.zIndex = depth > 0 || el.matches(":hover, :focus-visible") ? 3 : 1;
+    });
+    if (!reduce) requestAnimationFrame(place);
+  };
+  reduce ? (place(0), window.addEventListener("resize", function () { place(0); })) : requestAnimationFrame(place);
 })();

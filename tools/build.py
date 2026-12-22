@@ -96,7 +96,7 @@ def sitemap(L):
     z=L=="zh"
     cols=[
       ("實驗室" if z else "The lab",[("home.html","主頁" if z else "Home"),("projects.html","項目" if z else "Projects"),("about.html","關於" if z else "About"),("contact.html","聯絡" if z else "Contact"),("https://iffyiffyuk.myshopify.com","商店 · iffy iffy ↗" if z else "Shop · iffy iffy ↗")]),
-      ("項目" if z else "Projects",[("daily-reset-tarot.html","Daily Reset Tarot"),("podcast.html",pod_name(L)),("sofar.html","sofar.")]),
+      ("項目" if z else "Projects",[("daily-reset-tarot.html","Daily Reset Tarot"),("podcast.html",pod_name(L)),("sofar.html","sofar."),("https://iffyiffyuk.myshopify.com","iffy iffy by OKL ↗")]),
       ("法律資訊" if z else "Legal",[("terms.html","使用條款" if z else "Terms of use"),("privacy.html","私隱政策" if z else "Privacy policy")]),
       ("語言" if z else "Language",[("../home.html" if z else "home.html","English"),("home.html" if z else "zh/home.html","中文")]),
     ]

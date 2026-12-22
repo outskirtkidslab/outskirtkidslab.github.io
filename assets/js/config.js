@@ -52,6 +52,18 @@ window.OKL = {
       page: "podcast.html"
     },
     {
+      code: "OKL/EXP-003",
+      kind: { en: "Shop", zh: "商店" },
+      status: "LIVE",
+      date: "Dec 2026",
+      name: { en: "iffy iffy by OKL", zh: "iffy iffy by OKL" },
+      pitch: {
+        en: "A card game brand: city playing cards for London and cities across Europe and the US, plus mahjong mats made to look like homeware.",
+        zh: "紙牌遊戲品牌：以倫敦及歐美城市為主題的撲克牌，以及設計如家品的麻雀枱布。"
+      },
+      url: "https://iffyiffyuk.myshopify.com"
+    },
+    {
       code: "OKL/EXP-000",
       kind: { en: "Photo · Film · Media art", zh: "攝影 · 影像 · 媒體藝術" },
       status: "ARCHIVED",

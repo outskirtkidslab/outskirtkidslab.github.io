@@ -503,3 +503,6 @@ body.theme-pink{--yellow:#ff9ec7}
 .sat:hover .sat__tag,.sat:focus-visible .sat__tag{opacity:1;transform:translate(-50%,0) rotate(-3deg)}
 @media (max-width:700px){.sat{width:42px;height:42px}.sat__glyph{font-size:20px}.sat__tag{font-size:13px}}
 @media (prefers-reduced-motion:reduce){.sat__mark,.sat__glyph,.sat__tag{transition:none}}
+.sat--r .sat__tag{left:auto;right:-6px;transform:translate(0,6px) rotate(-3deg)}
+.sat--l .sat__tag{left:-6px;transform:translate(0,6px) rotate(-3deg)}
+.sat--r:hover .sat__tag,.sat--r:focus-visible .sat__tag,.sat--l:hover .sat__tag,.sat--l:focus-visible .sat__tag{transform:translate(0,0) rotate(-3deg)}

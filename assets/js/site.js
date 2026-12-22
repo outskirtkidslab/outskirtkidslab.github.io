@@ -381,20 +381,17 @@
   stage.appendChild(wrap);
   var sats = Array.prototype.slice.call(wrap.children);
 
-  /* geometry: orbit the star on wide screens, the whole wordmark on small ones */
+  /* geometry: an ellipse around the whole lockup */
   var g = {};
   var measure = function () {
     /* read the star's place from the lockup's viewBox (-10 -40 1843 180; star 0..245 wide,
        centre 122.5,50), not from the star itself, which is mid-animation at load */
     var s = stage.getBoundingClientRect(), lock = stage.querySelector(".lockup").getBoundingClientRect();
     var k = lock.width / 1843, r = { width: 245 * k, left: lock.left + 10 * k, top: lock.top + 40 * k + 50 * k - 122.5 * k, height: 245 * k };
-    if (r.width >= 80) {
-      g.cx = r.left + r.width / 2 - s.left; g.cy = r.top + r.height / 2 - s.top;
-      g.rx = Math.min(r.width * 1.05, g.cx - 34); g.ry = Math.min(g.rx * 0.82, s.height * 0.36); g.tilt = -0.5;
-    } else {
-      g.cx = lock.left + lock.width / 2 - s.left; g.cy = lock.top + lock.height / 2 - s.top;
-      g.rx = lock.width * 0.44; g.ry = Math.min(110, s.height * 0.3); g.tilt = 0;
-    }
+    /* orbit the whole lockup: star and lettering */
+    g.cx = lock.left + lock.width / 2 - s.left; g.cy = lock.top + lock.height / 2 - s.top;
+    g.rx = Math.min(lock.width * 0.5 + 50, s.width / 2 - 34); g.w = s.width; g.ry = Math.min(s.height * 0.36, 180);
+    g.tilt = s.width > 700 ? -0.06 : 0;
     g.sx = r.left + r.width / 2 - s.left; g.sy = r.top + r.height / 2 - s.top;
   };
   measure(); window.addEventListener("resize", measure);
@@ -431,6 +428,8 @@
       if (el.matches(":hover, :focus-visible")) { op = 1; }
       el.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) translate(-50%,-50%) scale(" + sc.toFixed(3) + ")";
       el.style.opacity = op.toFixed(2);
+      /* keep the label on screen near the edges */
+      el.classList.toggle("sat--r", x > g.w - 170); el.classList.toggle("sat--l", x < 170);
       el.style.zIndex = depth > 0 || el.matches(":hover, :focus-visible") ? 3 : 1;
     });
     if (!reduce) requestAnimationFrame(place);

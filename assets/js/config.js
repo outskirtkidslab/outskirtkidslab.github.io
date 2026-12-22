@@ -46,7 +46,8 @@ window.OKL = {
         en: "A card game brand: city playing cards for London and cities across Europe and the US, plus mahjong mats made to look like homeware.",
         zh: "紙牌遊戲品牌：以倫敦及歐美城市為主題的撲克牌，以及設計如家品的麻雀枱布。"
       },
-      url: "https://iffyiffyuk.myshopify.com"
+      url: "https://iffyiffyuk.myshopify.com",
+      cover: "assets/img/projects/iffy-iffy-card.jpg"
     },
     {
       code: "OKL/EXP-002",

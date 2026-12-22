@@ -40,15 +40,15 @@ import time as _t
 V=str(int(_t.time()))
 
 S={
-'en':dict(lang="en",nav=[("projects.html","Projects"),("about.html","About"),("contact.html","Contact")],
+'en':dict(lang="en",nav=[("projects.html","Projects"),("about.html","About"),("contact.html","Contact"),("https://iffyiffyuk.myshopify.com","Shop")],
   cta="Get in touch",switch=("中","zh"),signoff="Made on the outskirts.",loc="London",terms="Terms",privacy="Privacy"),
-'zh':dict(lang="zh-Hant",nav=[("projects.html","項目"),("about.html","關於"),("contact.html","聯絡")],
+'zh':dict(lang="zh-Hant",nav=[("projects.html","項目"),("about.html","關於"),("contact.html","聯絡"),("https://iffyiffyuk.myshopify.com","商店")],
   cta="聯絡我們",switch=("EN","en"),signoff="Made on the outskirts.",loc="倫敦",terms="使用條款",privacy="私隱政策"),
 }
 def head(L,page,title,desc,cur):
     s=S[L]; r="" if L=="en" else "../"
     other = ("zh/" if L=="en" else "../")+page
-    nav="".join(f'<a href="{h}"{" aria-current=\"page\"" if l==cur else ""}>{l}</a>' for h,l in s["nav"])
+    nav="".join((f'<a class="nav-shop" href="{h}" target="_blank" rel="noopener" title="iffy iffy by OKL">{l}<span aria-hidden="true">↗</span></a>' if h.startswith("http") else f'<a href="{h}"{" aria-current=\"page\"" if l==cur else ""}>{l}</a>') for h,l in s["nav"])
     zhfont='&family=Chiron+GoRound+TC:wght@400;500;700' if L=='zh' else ''
     url=SITE+"/"+("" if L=="en" else "zh/")+page
     alt_en=SITE+"/"+page; alt_zh=SITE+"/zh/"+page
@@ -95,7 +95,7 @@ def okl_social_tix(L):
 def sitemap(L):
     z=L=="zh"
     cols=[
-      ("實驗室" if z else "The lab",[("home.html","主頁" if z else "Home"),("projects.html","項目" if z else "Projects"),("about.html","關於" if z else "About"),("contact.html","聯絡" if z else "Contact")]),
+      ("實驗室" if z else "The lab",[("home.html","主頁" if z else "Home"),("projects.html","項目" if z else "Projects"),("about.html","關於" if z else "About"),("contact.html","聯絡" if z else "Contact"),("https://iffyiffyuk.myshopify.com","商店 · iffy iffy ↗" if z else "Shop · iffy iffy ↗")]),
       ("項目" if z else "Projects",[("daily-reset-tarot.html","Daily Reset Tarot"),("podcast.html",pod_name(L)),("sofar.html","sofar.")]),
       ("法律資訊" if z else "Legal",[("terms.html","使用條款" if z else "Terms of use"),("privacy.html","私隱政策" if z else "Privacy policy")]),
       ("語言" if z else "Language",[("../home.html" if z else "home.html","English"),("home.html" if z else "zh/home.html","中文")]),

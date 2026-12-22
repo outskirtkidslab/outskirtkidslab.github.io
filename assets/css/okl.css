@@ -487,3 +487,4 @@ body.theme-pink{--yellow:#ff9ec7}
 .sk-hero__panel::before{background-image:url(../img/okl-star-chalk.svg);width:520px;aspect-ratio:2/1;right:-170px;top:-60px;transform:rotate(16deg);opacity:.07}
 .motto-band>*,.split__half--yellow>*,.fact--wide>*,.ticket>*,.sk-hero__panel>*{position:relative;z-index:1}
 .motto-band__stripe{position:relative;z-index:1}
+.nav-shop span{display:inline-block;margin-left:3px;font-size:.85em;transform:translateY(-1px)}

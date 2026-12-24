@@ -32,6 +32,7 @@ p{margin:0;text-wrap:pretty}a{color:inherit}
 @media(hover:hover){.b.l:hover{background:var(--aqua);transform:none}}
 .b[disabled]{background:var(--lilac);color:var(--violet);box-shadow:none;cursor:default}
 .tx{font:400 19px/1.3 var(--b);background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px;padding:8px 6px}
+h2:focus{outline:none}
 :focus-visible{outline:3px solid var(--flame);outline-offset:4px}
 label{font-size:17px;display:block;margin:0 0 2px 4px}
 select,input{font:400 20px/1.2 var(--b);color:var(--violet);width:100%;min-height:52px;padding:8px 12px;border:2px solid var(--violet);border-radius:14px;background:var(--white)}
@@ -90,10 +91,29 @@ h1{font-size:clamp(38px,6vw,72px)}
 .mk small{font-size:17px;line-height:1.35;display:block}.mk small:empty{display:none}.dis{border-top:1px solid var(--hair);padding-top:12px}#demo small{display:inline}.mine p{margin:0}.mine .url{font-size:19px;overflow-wrap:anywhere;background:var(--white);border:2px solid var(--violet);border-radius:14px;padding:10px 14px}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 @media(min-width:860px){.mk{padding:100px 0 30px}.mk .w{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center}.mk form,.mine{padding:32px}}
-.sh{padding:56px 0 72px}.sh .w{display:grid;gap:30px;align-items:center}
-.sh img{width:min(62vw,270px);height:auto;aspect-ratio:9/16;border:2px solid var(--violet);border-radius:22px;justify-self:center;display:block;background:var(--ivory);box-shadow:7px 6px 0 var(--lilac)}
-.sh p{max-width:31em;margin:12px 0 18px}.apps{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:470px}.apps .b{padding-inline:12px}.sh .say{min-height:3em;margin:14px 0 0;font-style:italic}
+.sh{padding:56px 0 72px;background:repeating-linear-gradient(transparent 0 7px,color-mix(in srgb,var(--white) 26%,transparent) 7px 8px),var(--gold);border-top:2px solid var(--violet);scroll-margin-top:0}.sh .w{display:grid;gap:30px;align-items:center}
+.sh img{width:min(62vw,270px);height:auto;aspect-ratio:9/16;border:2px solid var(--violet);border-radius:22px;justify-self:center;display:block;background:var(--ivory);box-shadow:7px 6px 0 var(--flame)}
+.sh p{max-width:31em;margin:12px 0 18px}.apps{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:470px}.apps .b{padding-inline:12px}.sh .b.l{background:var(--ivory)}.sh .say{min-height:3em;margin:14px 0 0;font-style:italic}
 @media(min-width:860px){.sh{padding:80px 0 100px}.sh .w{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:60px}.sh img{width:290px}}
+/* a small window that follows the scroll; on a phone it is one round button */
+.pl{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;flex:none}.pl .pf{fill:var(--aqua);stroke:none}.pl .pd{fill:var(--flame);stroke:none}
+#fl,#dots{position:fixed;z-index:20;right:max(18px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom))}
+#dots{display:grid;gap:14px;pointer-events:none}
+#fl,.dot{opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .25s var(--out),transform .25s var(--out),visibility 0s .25s}
+#fl.on,.dot.on{pointer-events:auto;opacity:1;visibility:visible;transform:none;transition:opacity .25s var(--out),transform .25s var(--out)}
+/* a dot that isn't needed leaves no gap */
+.dot:not(.on){position:absolute;bottom:0;right:0}
+.dot{font:400 21px/1 var(--t);width:62px;height:62px;border-radius:50%;border:2px solid var(--violet);background:var(--ivory);color:var(--violet);box-shadow:4px 4px 0 var(--flame);display:grid;place-items:center;cursor:pointer;padding:0}
+#pound{background:var(--gold);box-shadow:4px 4px 0 var(--violet)}.dot .pl{width:32px;height:32px;transform:translate(-1px,1px)}#pound:active{box-shadow:0 0 0 var(--violet)}#dot:active{box-shadow:0 0 0 var(--flame)}
+#fl{display:none;width:330px;border:2px solid var(--violet);border-radius:22px;background:var(--ivory);box-shadow:6px 6px 0 var(--lilac);overflow:hidden}
+#fl .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 4px 2px 16px;border-bottom:2px solid var(--violet);background:repeating-linear-gradient(transparent 0 5px,var(--scan) 5px 6px),var(--aqua);font:400 19px/1.1 var(--t)}
+#fl .bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#fl .bar button{width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center;flex:none}#fl .bar button svg{width:18px;height:18px;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+#fl .in{display:grid;grid-template-columns:74px minmax(0,1fr);gap:16px;padding:14px 16px 16px;align-items:center}
+#fl .th{display:block;width:74px;overflow:visible}
+#fl .b{width:100%;min-height:48px;font-size:18px;padding:8px 12px;gap:9px}#fl .b+.b{margin-top:12px}#fl .b.l{background:var(--gold)}
+@media(min-width:1000px),(min-width:520px) and (hover:hover) and (pointer:fine){#fl{display:block}#fl.on~#dots,#fl.min{display:none}}
+@media print{#fl,#dots{display:none}}
 footer{background:var(--aqua);border-top:2px solid var(--violet);padding:44px 0 40px}
 footer h2{font-size:clamp(32px,4.4vw,50px)}footer .b{margin:16px 0 22px;box-shadow:5px 4px 0 var(--flame)}
 footer small{display:block;font-size:17px;max-width:44em}
@@ -135,7 +155,7 @@ footer small{display:block;font-size:17px;max-width:44em}
   <div class="fr"><h3>Money and studies</h3><p id="r2"></p></div>
   <div class="fr"><h3>Relationships</h3><p id="r3"></p></div>
 </div></section>
-<section class="lock"><div class="w">
+<section class="lock" id="full"><div class="w">
   <div><h2>Your year overall is still in the orb</h2>
     <p id="lk"></p>
     <ul><li><b>The year overall</b>what it asks of you, and when it turns</li><li><b>Health</b>what to watch, and what brings you luck</li><li><b>Money and studies</b>all twelve months</li><li><b>Relationships</b>every month scored out of five, plus friendship, love and difficult people</li></ul>
@@ -155,6 +175,11 @@ footer small{display:block;font-size:17px;max-width:44em}
     <p class="say" id="say" role="status"></p><button class="tx" id="save">Save the picture</button> <button class="tx" id="again">Try another birthday</button></div>
 </div></section>
 </div>
+<aside id="fl" aria-label="Your card">
+  <div class="bar"><span id="fln"></span><button id="flx" aria-label="Shrink to two small buttons"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 14h12"/></svg></button></div>
+  <div class="in"><svg class="th" id="flt" viewBox="-3 -3 212 332" aria-hidden="true"></svg><div><button class="b" data-go="share"><svg class="pl" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 14.5L29 3.5L22 28L14.5 19.5z" class="pf"/><path d="M29 3.5L14.5 19.5V28L18.4 23.9" class="pd"/><path d="M3 14.5L29 3.5L22 28L14.5 19.5zM14.5 19.5V28L18.4 23.9M29 3.5L14.5 19.5"/></svg>Send to a friend</button><button class="b l" data-go="full">Full reading, £1.99</button></div></div>
+</aside>
+<div id="dots"><button class="dot" id="pound" data-go="full" aria-label="Full reading, £1.99">£1.99</button><button class="dot" id="dot" data-go="share" aria-label="Send my card to a friend"><svg class="pl" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 14.5L29 3.5L22 28L14.5 19.5z" class="pf"/><path d="M29 3.5L14.5 19.5V28L18.4 23.9" class="pd"/><path d="M3 14.5L29 3.5L22 28L14.5 19.5zM14.5 19.5V28L18.4 23.9M29 3.5L14.5 19.5"/></svg></button></div>
 <footer><div class="w">
   <h2>Follow the lab that made the orb</h2>
   <a class="b" href="https://www.instagram.com/outskirtkidslab/" rel="noopener">@outskirtkidslab on Instagram</a>
@@ -413,9 +438,18 @@ function loop(n){raf=0;const c=n/1000;let t=-1;
   if(done){if(++hold%2){raf=requestAnimationFrame(loop);return}} /* the glass keeps breathing, at half pace */
   frame(t,c);show(t);if(on)raf=requestAnimationFrame(loop)}
 const wake=()=>{if(!raf&&!still)raf=requestAnimationFrame(loop)};
-function finish(){if(!done){done=true;$('hd').style.opacity=1;$('skip').hidden=true;$('nm').classList.add('on');$('out').hidden=false;if(pair)$('board').hidden=false;picture()}$('nm').style.cssText=`top:${Math.min(H-$('nm').offsetHeight-14,cy+R*1.47)}px;bottom:auto`;frame(10,still?3:last/1000);show(10)}
+function finish(){if(!done){done=true;$('hd').style.opacity=1;$('skip').hidden=true;$('nm').classList.add('on');$('out').hidden=false;float();if(pair)$('board').hidden=false;picture()}$('nm').style.cssText=`top:${Math.min(H-$('nm').offsetHeight-14,cy+R*1.47)}px;bottom:auto`;frame(10,still?3:last/1000);show(10)}
 new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on)wake()}).observe($('stage'));
 new ResizeObserver(()=>{fit();if(done)finish();else if(still)frame(-1,3)}).observe($('stage'));
+
+/* the window that follows the scroll */
+let small=false,fq=0;
+/* what sits at the middle of the screen decides which shortcuts are worth showing */
+const float=()=>{fq=0;const mid=innerHeight/2,at=i=>{const b=$(i).getBoundingClientRect();return b.height>0&&b.top<mid&&b.bottom>mid},on=done&&$('stage').getBoundingClientRect().bottom<mid,sh=on&&at('share'),fu=on&&at('full');
+  $('fl').classList.toggle('min',small);$('fl').classList.toggle('on',on&&!sh&&!fu&&!small);$('dot').classList.toggle('on',on&&!sh);$('pound').classList.toggle('on',on&&!fu)};
+const later=()=>{if(!fq)fq=requestAnimationFrame(float)};addEventListener('scroll',later,{passive:true});addEventListener('resize',later);
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-go]');if(!b)return;const t=$(b.dataset.go);t.scrollIntoView({behavior:still?'auto':'smooth',block:t.offsetHeight>innerHeight?'start':'center'});const h=t.querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true})});
+$('flx').onclick=()=>{small=true;float();$('dot').focus({preventScroll:true})};
 
 /* words */
 const YOU=['Wood: you grow by reaching for something','Fire: you warm up a room and you burn bright','Earth: people lean on you and you hold steady','Metal: you like things clear, sharp and well made','Water: you find a way round almost anything'];
@@ -425,7 +459,7 @@ function write(){const c=CARDS[me.card],r=me.reversed?c[5]:c[4],pos=me.reversed?
   $('buy').textContent=`Get my reading, £1.99`;$('eh').textContent=`You’re ${p2(me)}`;$('e1').textContent=`Your birthday gives you the element of ${YOU[me.me]}. You were born in a year of the ${me.animal}.`;
   $('e2').textContent=`2027 is the year of the Fire Goat. ${REL[me.theme]} That’s why the orb chose ${c[0]}, ${pos}.`+(me.reversed?' A reversed card isn’t bad news. It’s the same strength, working on the inside first.':'');
   $('r1').textContent=r[1];$('r2').textContent=r[2];$('r3').textContent=r[3];
-  $('lk').textContent=`You’ve seen three sides of ${c[0]}. The full reading is a ten-page PDF with the rest of your year.`;$('wh').textContent=`This is the reading for ${nameOf(me)} only.`;if(SHOP)$('buy').href=`${SHOP}?variant=${encodeURIComponent(shopName(me))}&wanted=true`;mobile();veil()}
+  $('lk').textContent=`You’ve seen three sides of ${c[0]}. The full reading is a ten-page PDF with the rest of your year.`;$('wh').textContent=`This is the reading for ${nameOf(me)} only.`;if(SHOP)$('buy').href=`${SHOP}?variant=${encodeURIComponent(shopName(me))}&wanted=true`;$('fln').textContent=nameOf(me);$('flt').innerHTML=`<rect x="6" y="6" width="198" height="318" rx="17" fill="#F07A45"/><g transform="rotate(${me.reversed?180:0} 100 160)">${ART[me.card]}</g>`;mobile();veil()}
 /* a hanging mobile: each disc is one element, its area is its share */
 function mobile(){const o=[[95,210],[195,300],[290,170],[385,285],[480,205]];
   $('mob').setAttribute('aria-label',EL.map((e,i)=>`${e} ${me.pct[i]} per cent`).join(', '));
@@ -470,7 +504,7 @@ async function enter(){ /* visitor's reading becomes a score on the host's list 
 function visit(p){host=p;const own=mine()?.slug===p.slug;reset();$('nmrow').hidden=own;$('who').required=!own;
   if(own){$('h1').textContent='What does 2027 hold for you?'}else{$('h1').textContent=`How well do you match ${p.name}?`;$('sub').textContent='Enter your name and birthday, then look into the orb.';$('priv').textContent=`We don’t save your date of birth. Your name, element and score go on ${p.name}’s public list until 1 January 2028. You can take yourself off at any time.`}
   board(p);fit();if(still)frame(-1,3)}
-function reset(){me=pair=null;t0=null;done=false;hold=0;$('ball').innerHTML='';$('ball').style.opacity=0;$('nm').classList.remove('on');$('nm').style.cssText='';$('out').hidden=$('board').hidden=$('pair').hidden=true;$('f').hidden=false;$('f').classList.remove('off');$('h1').textContent='What does 2027 hold for you?';$('sub').textContent='Enter your date of birth and look into the orb.';$('priv').textContent='We don’t save your date of birth.';$('nmrow').hidden=true;$('who').required=false;$('next').textContent='Read my 2027';$('next').href='#reading';$('hd').style.opacity=1;scrollTo({top:0,behavior:'auto'});fit();if(still)frame(-1,3);else wake()}
+function reset(){me=pair=null;t0=null;done=false;float();hold=0;$('ball').innerHTML='';$('ball').style.opacity=0;$('nm').classList.remove('on');$('nm').style.cssText='';$('out').hidden=$('board').hidden=$('pair').hidden=true;$('f').hidden=false;$('f').classList.remove('off');$('h1').textContent='What does 2027 hold for you?';$('sub').textContent='Enter your date of birth and look into the orb.';$('priv').textContent='We don’t save your date of birth.';$('nmrow').hidden=true;$('who').required=false;$('next').textContent='Read my 2027';$('next').href='#reading';$('hd').style.opacity=1;scrollTo({top:0,behavior:'auto'});fit();if(still)frame(-1,3);else wake()}
 const myLink=()=>mine()?`${HOME}#m=${mine().slug}`:null;
 function mineUI(){const o=mine();$('mf').hidden=!!o;$('mine').hidden=!o;if(o){$('mh').textContent=`${o.name}’s page is ready`;$('mu').textContent=myLink().replace('https://','')}
   $('sp').textContent=o?'The link opens your page, so your friend’s score goes straight on your list.':'The picture and a link to the orb go together.'}

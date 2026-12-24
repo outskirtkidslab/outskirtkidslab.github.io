@@ -163,7 +163,7 @@ footer small{display:block;font-size:17px;max-width:44em}
 <script>
 {
 /* Paste the Gumroad product link between the quotes */
-const SHOP='https://outskirtlab.gumroad.com/l/2027';
+const SHOP='';
 /* Address of the friends service. Empty means preview: pages live in this browser only. */
 const API=window.ORBAPI??(location.hostname==='outskirtkidslab.github.io'?'https://orb-friends.outskirtkidslab.workers.dev':'');
 const HOME='https://outskirtkidslab.github.io/2027-card/';
@@ -425,7 +425,7 @@ function write(){const c=CARDS[me.card],r=me.reversed?c[5]:c[4],pos=me.reversed?
   $('eh').textContent=`You’re ${p2(me)}`;$('e1').textContent=`Your birthday gives you the element of ${YOU[me.me]}. You were born in a year of the ${me.animal}.`;
   $('e2').textContent=`2027 is the year of the Fire Goat. ${REL[me.theme]} That’s why the orb chose ${c[0]}, ${pos}.`+(me.reversed?' A reversed card isn’t bad news. It’s the same strength, working on the inside first.':'');
   $('r1').textContent=r[1];$('r2').textContent=r[2];$('r3').textContent=r[3];
-  $('lk').textContent=`You’ve seen three sides of ${c[0]}. The full reading is a ten-page PDF with the rest of your year.`;$('wh').textContent=`You get the readings for all 22 cards, upright and reversed. Yours is the file called 2027-${slugOf(me)}.pdf.`;mobile();veil()}
+  $('lk').textContent=`You’ve seen three sides of ${c[0]}. The full reading is a ten-page PDF with the rest of your year.`;$('wh').textContent=`This is the reading for ${nameOf(me)} only.`;mobile();veil()}
 /* a hanging mobile: each disc is one element, its area is its share */
 function mobile(){const o=[[95,210],[195,300],[290,170],[385,285],[480,205]];
   $('mob').setAttribute('aria-label',EL.map((e,i)=>`${e} ${me.pct[i]} per cent`).join(', '));

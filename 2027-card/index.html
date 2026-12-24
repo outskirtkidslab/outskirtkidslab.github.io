@@ -9,6 +9,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="What does 2027 hold for you?">
 <meta property="og:description" content="Enter your date of birth and look into the orb. One card comes back.">
 <meta property="og:url" content="https://outskirtkidslab.github.io/2027-card/"><meta property="og:image" content="https://outskirtkidslab.github.io/2027-card/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://outskirtkidslab.github.io/2027-card/"><link rel="alternate" hreflang="en-GB" href="https://outskirtkidslab.github.io/2027-card/"><link rel="alternate" hreflang="zh-Hant-HK" href="https://outskirtkidslab.github.io/2027-card/zh-hant/"><link rel="alternate" hreflang="zh-Hans" href="https://outskirtkidslab.github.io/2027-card/zh-hans/"><link rel="alternate" hreflang="ko" href="https://outskirtkidslab.github.io/2027-card/ko/"><link rel="alternate" hreflang="x-default" href="https://outskirtkidslab.github.io/2027-card/">
 <meta name="theme-color" content="#FBF6E8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='17' cy='17' r='13' fill='%237FD3DE'/%3E%3Ccircle cx='15' cy='15' r='13' fill='none' stroke='%232B0F5E' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/title.woff2" as="font" type="font/woff2" crossorigin>
@@ -43,6 +44,8 @@ input::placeholder{color:var(--violet);opacity:.55}
 .hd{position:absolute;inset:clamp(16px,3svh,36px) 0 auto;text-align:center;padding-inline:20px;transition:opacity .3s}
 h1{font-size:clamp(38px,6vw,72px)}
 .hd p{margin-top:6px}
+.lg{display:flex;justify-content:center;gap:4px 6px;margin:0 0 4px;font-size:17px;line-height:1.2}.lg a{min-height:40px;padding:9px 8px;text-underline-offset:4px;white-space:nowrap}.lg a[aria-current]{text-decoration:none;font-weight:400;border:2px solid var(--violet);border-radius:20px;padding:6px 12px;min-height:0;align-self:center}
+@media(min-width:1500px){.lg{position:absolute;right:20px;top:0;margin:0}}
 #f{position:absolute;inset:auto 0 clamp(14px,2.6svh,32px);margin:auto;width:min(560px,calc(100% - 32px));padding:14px 18px 12px;border:2px solid var(--violet);border-radius:26px;background:repeating-linear-gradient(transparent 0 5px,color-mix(in srgb,var(--aqua) 20%,transparent) 5px 6px),color-mix(in srgb,var(--white) 82%,transparent);display:grid;grid-template-columns:.8fr 1.35fr 1fr;gap:10px;transition:opacity .25s ease-in,transform .25s ease-in}
 #f.off{opacity:0;transform:translateY(16px);pointer-events:none}
 #f .b,#f .full{grid-column:1/-1}#f .b{margin-top:2px}
@@ -122,6 +125,7 @@ footer{background:var(--aqua);border-top:2px solid var(--violet);padding:44px 0 
 footer h2{font-size:clamp(32px,4.4vw,50px)}footer .b{margin:16px 0 22px;box-shadow:5px 4px 0 var(--flame)}
 footer small{display:block;font-size:17px;max-width:44em}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -130,7 +134,7 @@ footer small{display:block;font-size:17px;max-width:44em}
   <div id="ball" role="img" aria-label="A 3D sphere of swirling colour"></div>
   <canvas id="gl" aria-hidden="true"></canvas>
   <canvas id="fx" aria-hidden="true"></canvas>
-  <div class="hd" id="hd"><h1 id="h1">What does 2027 hold for you?</h1><p id="sub">Enter your date of birth and look into the orb.</p></div>
+  <div class="hd" id="hd"><nav class="lg" aria-label="Language"><a lang="en-GB" hreflang="en-GB" href="index.html" aria-current="page">English</a><a lang="zh-Hant-HK" hreflang="zh-Hant-HK" href="zh-hant/index.html">繁體</a><a lang="zh-Hans" hreflang="zh-Hans" href="zh-hans/index.html">简体</a><a lang="ko" hreflang="ko" href="ko/index.html">한국어</a></nav><h1 id="h1">What does 2027 hold for you?</h1><p id="sub">Enter your date of birth and look into the orb.</p></div>
   <form id="f">
     <div class="full" id="nmrow" hidden><label for="who">Your name</label><input id="who" maxlength="20" autocomplete="given-name" placeholder="First name or nickname"></div>
     <div><label for="d">Day</label><select id="d"></select></div>
@@ -534,9 +538,11 @@ $('mf').onsubmit=async e=>{e.preventDefault();const n=$('own').value.trim();if(!
 const copy=async(s,o,ok)=>{try{await navigator.clipboard.writeText(s);o.textContent=ok}catch{o.textContent=s}};
 $('mc').onclick=()=>copy(myLink(),$('ms'),'Copied. Paste it to a friend.');
 $('mk2').onclick=()=>copy(`${HOME}#k=${mine().slug}.${mine().key}`,$('ms'),'Private link copied. Save it somewhere safe.');
-$('mx').onclick=async()=>{const b=$('mx');if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to delete it for good';setTimeout(()=>{b.dataset.sure='';b.textContent='Delete my page'},5000);return}try{const s=mine().slug;await store.end(s);box.set('mine',null);box.set('link',false);$('ck1').checked=true;b.dataset.sure='';b.textContent='Delete my page';$('board').hidden=true;mineUI();$('mfe').textContent='Your page and its scores are deleted.'}catch{$('ms').textContent='We couldn’t delete it. Check your connection and try again.'}};
+$('mx').onclick=async()=>{const b=$('mx');if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to delete it for good';setTimeout(()=>{b.dataset.sure='';b.textContent='Delete my page'},5000);return}try{const s=mine().slug;await store.end(s).catch(async e=>{if(await store.page(s))throw e});box.set('mine',null);box.set('link',false);$('ck1').checked=true;b.dataset.sure='';b.textContent='Delete my page';$('board').hidden=true;mineUI();$('mfe').textContent='Your page and its scores are deleted.'}catch{$('ms').textContent='We couldn’t delete it. Check your connection and try again.'}};
 $('ls').onclick=e=>{const to=e.target.dataset?.ls;if(!to||!shown)return;const u=`${HOME}#m=${shown.slug}`,t=mine()?.slug===shown.slug?'How well do we match in 2027?':`How well do you match ${shown.name} in 2027?`;
   if(to==='link')return copy(u,$('lt'),'Link copied.');open(to==='x'?'https://x.com/intent/post?text='+encodeURIComponent(t)+'&url='+encodeURIComponent(u):'https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank','noopener')};
+/* changing language keeps the list being looked at */
+document.querySelector('.lg').addEventListener('click',e=>{const a=e.target.closest('a'),l=shown||host;if(a)a.href=a.href.split('#')[0]+(l?'#m='+l.slug:'')});
 /* a list opened over another in the same tab */
 addEventListener('hashchange',()=>{const m=/(?:^#|&)m=([\w-]+)/.exec(location.hash)?.[1];if(m&&m!==shown?.slug&&m!==host?.slug)location.reload()});
 $('mo').onclick=async()=>{const p=await store.page(mine().slug).catch(()=>null);if(p){board(p);$('board').scrollIntoView({behavior:still?'auto':'smooth'})}else $('ms').textContent='We can’t reach your page. Check your connection and try again.'};
@@ -573,7 +579,7 @@ $('f').onsubmit=e=>{e.preventDefault();guest=$('who').value.trim();if(host&&!$('
   scrollTo({top:0,behavior:still?'auto':'smooth'});if(still)return finish();t0=-1;$('skip').hidden=false;$('skip').onclick=()=>{if(!done)finish()};$('skip').focus({preventScroll:true});wake()};
 $('again').onclick=()=>{host=null;history.replaceState(null,'',location.href.split('#')[0]);reset()};
 /* each card, upright or reversed, has its own link, already chosen at the checkout */
-const buyLink=p=>`${SHOP}?variant=${encodeURIComponent(shopName(p))}&wanted=true`,shopName=p=>CARDS[p.card][0]+(p.reversed?' reversed':'');
+const buyLink=p=>`${SHOP}?variant=${encodeURIComponent(shopName(p))}&wanted=true`,CARDEN=["The Fool", "The Magician", "The High Priestess", "The Empress", "The Emperor", "The Hierophant", "The Lovers", "The Chariot", "Strength", "The Hermit", "Wheel of Fortune", "Justice", "The Hanged Man", "Death", "Temperance", "The Devil", "The Tower", "The Star", "The Moon", "The Sun", "Judgement", "The World"],shopName=p=>CARDEN[p.card]+(p.reversed?' reversed':'');
 if(!/^https:\/\//.test(SHOP)){$('buy').hidden=true;$('soon').hidden=false}
 (async()=>{let h=location.hash.slice(1);const k=/^k=([a-z0-9-]+)\.([a-z0-9]+)$/.exec(h);if(k){history.replaceState(null,'',location.href.split('#')[0]);const p=await store.page(k[1]).catch(()=>null);if(p){box.set('mine',{slug:k[1],key:k[2],name:p.name});return visit(p)}h='m='+k[1]}const s=/(?:^|&)m=([\w-]+)/.exec(h)?.[1];if(s){let p=null,off=false;try{p=await store.page(s)}catch{off=true}if(p)return visit(p);$('sub').textContent=off?'We can’t load your friend’s page right now. Refresh to try again.':'We couldn’t find that friend’s page. You can still look into the orb.';return}
   const c0=h.split('&')[0],rv=c0.endsWith('-reversed'),c=CARDS.find(c=>c[1]===c0.replace(/-reversed$/,''));if(c)$('sub').textContent=`Your friend got ${c[0]}${rv?', reversed':''}. Enter your date of birth to find yours.`})();

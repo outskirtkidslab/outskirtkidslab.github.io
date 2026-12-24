@@ -1,3 +1,10 @@
+Fonts in this folder, all under the licence below. The Chinese and Korean files are subsets of the originals.
+hant-title: Cactus Classical Serif. Copyright 2024 The Cactus Classical Serif Project Authors (https://github.com/MoonlitOwen/CactusSerif)
+hans-title: ZCOOL XiaoWei. Copyright 2018 The ZCOOL XiaoWei Project Authors (https://www.github.com/googlefonts/xiaowei)
+hant-body, hans-body: Noto Serif TC and SC. Copyright 2014-2021 Adobe (http://www.adobe.com/)
+ko-title: Song Myung. Copyright 2018 The Song Myung Project Authors
+ko-body: Gowun Batang. Copyright 2021 The Gowun Batang Project Authors (https://github.com/yangheeryu/Gowun-Batang)
+title, body, body-italic:
 Google Inc.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

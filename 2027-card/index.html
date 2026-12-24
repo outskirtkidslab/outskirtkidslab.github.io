@@ -64,6 +64,10 @@ h1{font-size:clamp(38px,6vw,72px)}
 .ab .why{font-size:18px;line-height:1.35}
 .ab .rod{grid-column:1/-1;width:100%;height:38px;display:block;overflow:visible;margin-top:4px}
 .ab .tx{grid-column:1/-1;justify-self:start;font-size:17px;padding:0}
+.ab a.tx{color:inherit;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px}
+.ls{margin-top:30px;border:2px solid var(--violet);border-radius:26px;padding:24px 24px 26px;background:repeating-linear-gradient(transparent 0 7px,color-mix(in srgb,var(--white) 26%,transparent) 7px 8px),var(--gold)}
+.ls p{margin:6px 0 16px;max-width:34em}.ls .row{display:flex;flex-wrap:wrap;gap:12px}.ls .b{padding-inline:22px}.ls .b.l{background:var(--ivory)}.ls [role=status]{margin:12px 0 0;font-style:italic}.ls [role=status]:empty{display:none}
+.ck{display:flex;gap:12px;align-items:flex-start;font-size:18px;line-height:1.35;min-height:44px;cursor:pointer;padding:8px 0}.ck input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--violet);cursor:pointer}
 .none{border:2px dashed var(--violet);border-radius:26px;padding:28px 26px}
 .pair{display:grid;gap:22px;align-items:center;margin-bottom:44px}.pair svg{width:100%;max-width:560px;height:auto;overflow:visible;justify-self:center}
 .pair svg text{font-family:var(--b);fill:var(--violet)}.pair h2{margin-bottom:10px}.pair p+p{margin-top:8px}
@@ -143,6 +147,7 @@ footer small{display:block;font-size:17px;max-width:44em}
   <div class="pair" id="pair" hidden><svg id="venn" viewBox="0 0 560 330" role="img"></svg><div><h2 id="ph"></h2><p id="pw"></p><p id="pg"></p></div></div>
   <div class="top"><h2 id="bh"></h2><p id="bp"></p></div>
   <ol class="ab" id="list"></ol><p class="none" id="none" hidden></p>
+  <div class="ls" id="ls"><h2 id="lh"></h2><p id="lp"></p><div class="row"><button class="b" data-ls="whatsapp">WhatsApp</button><button class="b" data-ls="x">X</button><button class="b l" data-ls="link">Copy link</button></div><p id="lt" role="status"></p></div>
 </div></section>
 
 <div id="out" hidden>
@@ -165,8 +170,8 @@ footer small{display:block;font-size:17px;max-width:44em}
 </div></section>
 <section class="mk" id="make"><div class="w">
   <div><h2>Who’s your best match in 2027?</h2><p>Make a page and send the link to your friends. They enter their own birthdays, and everyone’s score goes on your list, highest first.</p></div>
-  <form id="mf"><div><label for="own">Your name</label><input id="own" maxlength="20" required autocomplete="given-name" placeholder="First name or nickname"></div><button class="b">Make my page</button><small id="mfe" role="status"></small><small class="dis">For fun only. To run your page we keep your name, element, card and your friends’ scores on Cloudflare, and anyone with the link can see them. A nickname is fine. We don’t save your date of birth. You can delete your page at any time, and we delete every page on 1 January 2028.</small><p id="demo" hidden><small>Preview: pages are kept in this browser only.</small> <button type="button" class="tx" id="sample">See a sample page</button></p></form>
-  <div class="mine" id="mine" hidden><h3 id="mh"></h3><p class="url" id="mu"></p><div class="row"><button class="b" id="mc">Copy my link</button><button class="b l" id="mo">Open my page</button></div><p id="ms" role="status"></p><div class="row"><button class="tx" id="mk2">Copy my private link</button><button class="tx" id="mx">Delete my page</button></div><small class="dis">Your private link lets you manage this page on another device. Keep it to yourself. For fun only, and every page is deleted on 1 January 2028.</small></div>
+  <form id="mf"><div><label for="own">Your name</label><input id="own" maxlength="20" required autocomplete="given-name" placeholder="First name or nickname"></div><label class="ck"><input type="checkbox" id="ck1" checked><span>On friends’ lists I join, show a link to my page beside my name. Anyone who sees those lists can open it. Untick to leave it off.</span></label><button class="b">Make my page</button><small id="mfe" role="status"></small><small class="dis">For fun only. To run your page we keep your name, element, card and your friends’ scores on Cloudflare, and anyone with the link can see them. A nickname is fine. We don’t save your date of birth. You can delete your page at any time, and we delete every page on 1 January 2028.</small><p id="demo" hidden><small>Preview: pages are kept in this browser only.</small> <button type="button" class="tx" id="sample">See a sample page</button></p></form>
+  <div class="mine" id="mine" hidden><h3 id="mh"></h3><p class="url" id="mu"></p><div class="row"><button class="b" id="mc">Copy my link</button><button class="b l" id="mo">Open my page</button></div><p id="ms" role="status"></p><label class="ck"><input type="checkbox" id="ck2"><span>On friends’ lists I join, show a link to my page beside my name. Anyone who sees those lists can open it. Untick to leave it off.</span></label><div class="row"><button class="tx" id="mk2">Copy my private link</button><button class="tx" id="mx">Delete my page</button></div><small class="dis">Your private link lets you manage this page on another device. Keep it to yourself. For fun only, and every page is deleted on 1 January 2028.</small></div>
 </div></section>
 <section class="sh" id="share"><div class="w">
   <img id="pic" alt="" width="1080" height="1920">
@@ -177,7 +182,7 @@ footer small{display:block;font-size:17px;max-width:44em}
 </div>
 <aside id="fl" aria-label="Your card">
   <div class="bar"><span id="fln"></span><button id="flx" aria-label="Shrink to two small buttons"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 14h12"/></svg></button></div>
-  <div class="in"><svg class="th" id="flt" viewBox="-3 -3 212 332" aria-hidden="true"></svg><div><button class="b" data-go="share"><svg class="pl" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 14.5L29 3.5L22 28L14.5 19.5z" class="pf"/><path d="M29 3.5L14.5 19.5V28L18.4 23.9" class="pd"/><path d="M3 14.5L29 3.5L22 28L14.5 19.5zM14.5 19.5V28L18.4 23.9M29 3.5L14.5 19.5"/></svg>Send to a friend</button><button class="b l" data-go="full">Full reading, £1.99</button></div></div>
+  <div class="in"><svg class="th" id="flt" viewBox="-3 -3 212 332" aria-hidden="true"></svg><div><button class="b" data-go="share"><svg class="pl" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 14.5L29 3.5L22 28L14.5 19.5z" class="pf"/><path d="M29 3.5L14.5 19.5V28L18.4 23.9" class="pd"/><path d="M3 14.5L29 3.5L22 28L14.5 19.5zM14.5 19.5V28L18.4 23.9M29 3.5L14.5 19.5"/></svg><span id="fls">Send to a friend</span></button><button class="b l" data-go="full">Full reading, £1.99</button></div></div>
 </aside>
 <div id="dots"><button class="dot" id="pound" data-go="full" aria-label="Full reading, £1.99">£1.99</button><button class="dot" id="dot" data-go="share" aria-label="Send my card to a friend"><svg class="pl" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 14.5L29 3.5L22 28L14.5 19.5z" class="pf"/><path d="M29 3.5L14.5 19.5V28L18.4 23.9" class="pd"/><path d="M3 14.5L29 3.5L22 28L14.5 19.5zM14.5 19.5V28L18.4 23.9M29 3.5L14.5 19.5"/></svg></button></div>
 <footer><div class="w">
@@ -443,12 +448,20 @@ new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on)wake()}).observe($('st
 new ResizeObserver(()=>{fit();if(done)finish();else if(still)frame(-1,3)}).observe($('stage'));
 
 /* the window that follows the scroll */
-let small=false,fq=0;
+let small=false,fq=0,shown=null,faced=null; /* shown: the list on the page. faced: whose card the window has */
 /* what sits at the middle of the screen decides which shortcuts are worth showing */
-const float=()=>{fq=0;const mid=innerHeight/2,at=i=>{const b=$(i).getBoundingClientRect();return b.height>0&&b.top<mid&&b.bottom>mid},on=done&&$('stage').getBoundingClientRect().bottom<mid,sh=on&&at('share'),fu=on&&at('full');
-  $('fl').classList.toggle('min',small);$('fl').classList.toggle('on',on&&!sh&&!fu&&!small);$('dot').classList.toggle('on',on&&!sh);$('pound').classList.toggle('on',on&&!fu)};
+const float=()=>{fq=0;const mid=innerHeight/2,at=i=>{const b=$(i).getBoundingClientRect();return b.height>0&&b.top<mid&&b.bottom>mid};
+  /* on a friends' list the shortcuts share that list; everywhere else they share the card */
+  const list=!!shown&&!$('board').hidden&&(!done||at('board')),on=(done||list)&&$('stage').getBoundingClientRect().bottom<mid,to=list?'ls':'share',sh=on&&at(to),fu=on&&at('full');
+  $('fl').classList.toggle('min',small);$('fl').classList.toggle('on',on&&!sh&&!fu&&!small);$('dot').classList.toggle('on',on&&!sh);$('pound').classList.toggle('on',on&&!fu);
+  $('fls').textContent=list?'Share this list':'Send to a friend';$('dot').setAttribute('aria-label',list?'Share this list':'Send my card to a friend');for(const b of document.querySelectorAll('[data-go]'))if(b.dataset.go!=='full')b.dataset.go=to;
+  const p=done?me:list?shown:null;if(p&&p!==faced){faced=p;$('fln').textContent=done?nameOf(p):`${p.name}’s list`;$('flt').innerHTML=`<rect x="6" y="6" width="198" height="318" rx="17" fill="#F07A45"/><g transform="rotate(${p.reversed?180:0} 100 160)">${ART[p.card]}</g>`}};
 const later=()=>{if(!fq)fq=requestAnimationFrame(float)};addEventListener('scroll',later,{passive:true});addEventListener('resize',later);
-document.addEventListener('click',e=>{const b=e.target.closest?.('[data-go]');if(!b)return;const t=$(b.dataset.go);t.scrollIntoView({behavior:still?'auto':'smooth',block:t.offsetHeight>innerHeight?'start':'center'});const h=t.querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true})});
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-go]');if(!b)return;
+  if(b.dataset.go==='full'&&!done){ /* on a list, before a reading: the owner's card is known, a visitor's isn't yet */
+    if(mine()?.slug===shown.slug&&SHOP){open(buyLink(shown),'_blank','noopener');return}
+    $('sub').textContent='Find your card first. Its full reading is waiting underneath.';scrollTo({top:0,behavior:still?'auto':'smooth'});($('nmrow').hidden?$('d'):$('who')).focus({preventScroll:true});return}
+  const t=$(b.dataset.go);t.scrollIntoView({behavior:still?'auto':'smooth',block:t.offsetHeight>innerHeight?'start':'center'});const h=t.querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true})});
 $('flx').onclick=()=>{small=true;float();$('dot').focus({preventScroll:true})};
 
 /* words */
@@ -459,7 +472,7 @@ function write(){const c=CARDS[me.card],r=me.reversed?c[5]:c[4],pos=me.reversed?
   $('buy').textContent=`Get my reading, £1.99`;$('eh').textContent=`You’re ${p2(me)}`;$('e1').textContent=`Your birthday gives you the element of ${YOU[me.me]}. You were born in a year of the ${me.animal}.`;
   $('e2').textContent=`2027 is the year of the Fire Goat. ${REL[me.theme]} That’s why the orb chose ${c[0]}, ${pos}.`+(me.reversed?' A reversed card isn’t bad news. It’s the same strength, working on the inside first.':'');
   $('r1').textContent=r[1];$('r2').textContent=r[2];$('r3').textContent=r[3];
-  $('lk').textContent=`You’ve seen three sides of ${c[0]}. The full reading is a ten-page PDF with the rest of your year.`;$('wh').textContent=`This is the reading for ${nameOf(me)} only.`;if(SHOP)$('buy').href=`${SHOP}?variant=${encodeURIComponent(shopName(me))}&wanted=true`;$('fln').textContent=nameOf(me);$('flt').innerHTML=`<rect x="6" y="6" width="198" height="318" rx="17" fill="#F07A45"/><g transform="rotate(${me.reversed?180:0} 100 160)">${ART[me.card]}</g>`;mobile();veil()}
+  $('lk').textContent=`You’ve seen three sides of ${c[0]}. The full reading is a ten-page PDF with the rest of your year.`;$('wh').textContent=`This is the reading for ${nameOf(me)} only.`;if(SHOP)$('buy').href=buyLink(me);mobile();veil()}
 /* a hanging mobile: each disc is one element, its area is its share */
 function mobile(){const o=[[95,210],[195,300],[290,170],[385,285],[480,205]];
   $('mob').setAttribute('aria-label',EL.map((e,i)=>`${e} ${me.pct[i]} per cent`).join(', '));
@@ -473,25 +486,32 @@ function veil(){let s='';for(let y=-150;y<=150;y+=15){const w=Math.sqrt(160*160-
 const pub=(p,name)=>({name,me:p.me,yang:p.yang,pct:p.pct,card:p.card,reversed:p.reversed});
 const mem={};const box={get(k){try{return JSON.parse(localStorage.getItem('orb27.'+k))??mem[k]}catch{return mem[k]}},set(k,v){mem[k]=v;try{localStorage.setItem('orb27.'+k,JSON.stringify(v))}catch{}}};
 const rid=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('');
-const sampleP=()=>{const g=(n,y,m,d)=>pub(readBirth(y,m,d),n),o=g('Mia',1996,5,18);return{slug:'sample',...o,friends:[g('Priya',1995,11,2),g('Tom',1993,2,20),g('Jess',1996,8,9),g('Callum',1991,6,27),g('Wing',1998,1,14),g('Oscar',1994,10,5)].map((f,i)=>({id:'s'+i,...f}))}};
+const sampleP=own=>{const g=(n,y,m,d)=>pub(readBirth(y,m,d),n),o=g('Mia',1996,5,18);const more=g('Priya',1995,11,2);if(own)return{slug:'sample-priya',...more,friends:[g('Mia',1996,5,18),g('Leah',1997,3,3),g('Dev',1994,12,9)].map((f,i)=>({id:'q'+i,...f,...(i?{}:{page:'sample'})}))};return{slug:'sample',...o,friends:[g('Priya',1995,11,2),g('Tom',1993,2,20),g('Jess',1996,8,9),g('Callum',1991,6,27),g('Wing',1998,1,14),g('Oscar',1994,10,5)].map((f,i)=>({id:'s'+i,...f,...(i?{}:{page:'sample-priya'})}))}};
 const local={
-  async page(s){return box.get('p.'+s)||(s==='sample'?sampleP():null)},
+  async page(s){return box.get('p.'+s)||(s==='sample'?sampleP():s==='sample-priya'?sampleP(true):null)},
   async make(who){const s=(who.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'page')+'-'+rid(6),p={slug:s,...who,friends:[]};box.set('p.'+s,p);return{slug:s,key:rid(20)}},
   async join(s,who){const p=await this.page(s),id=box.get('in.'+s)?.id||rid(8);box.set('in.'+s,{id});p.friends=[...p.friends.filter(f=>f.id!==id),{id,...who}];box.set('p.'+s,p);return p},
   async drop(s,id){const p=await this.page(s);p.friends=p.friends.filter(f=>f.id!==id);box.set('p.'+s,p);return p},
-  async end(s){box.set('p.'+s,null)}};
+  async end(s){box.set('p.'+s,null)},
+  async link(s,on){const p=await this.page(s),f=p?.friends.find(f=>f.id===box.get('in.'+s)?.id);if(f){if(on)f.page=mine().slug;else delete f.page;box.set('p.'+s,p)}return p}};
 const call=async(m,path,body)=>{const r=await fetch(API+path,{method:m,headers:body?{'content-type':'application/json'}:{},body:body&&JSON.stringify(body)});if(!r.ok)throw Object.assign(Error(r.status),{status:r.status});return r.json()};
-const remote={page:s=>call('GET','/p/'+s).catch(e=>{if(e.status===404)return null;throw e}),make:w=>call('POST','/p',w),join:(s,w)=>call('POST',`/p/${s}/friends`,{...w,...box.get('in.'+s)}).then(r=>{box.set('in.'+s,{id:r.id,token:r.token});return r.page}),drop:(s,id)=>call('DELETE',`/p/${s}/friends/${id}`,{key:mine()?.slug===s?mine().key:undefined,token:box.get('in.'+s)?.token}),end:s=>call('DELETE','/p/'+s,{key:mine().key})};
+const remote={page:s=>call('GET','/p/'+s).catch(e=>{if(e.status===404)return null;throw e}),make:w=>call('POST','/p',w),join:(s,w)=>call('POST',`/p/${s}/friends`,{...w,...box.get('in.'+s)}).then(r=>{box.set('in.'+s,{id:r.id,token:r.token});return r.page}),drop:(s,id)=>call('DELETE',`/p/${s}/friends/${id}`,{key:mine()?.slug===s?mine().key:undefined,token:box.get('in.'+s)?.token}),end:s=>call('DELETE','/p/'+s,{key:mine().key}),
+  link:(s,on)=>call('POST',`/p/${s}/friends/${box.get('in.'+s).id}`,{token:box.get('in.'+s).token,...(on?{page:mine().slug,key:mine().key}:{})})};
 const store=API?remote:local;
-const mine=()=>box.get('mine');
+const mine=()=>box.get('mine'),linked=()=>!!mine()&&!!box.get('link');
+/* lists this browser has joined */
+const joined=()=>{const k=new Set(Object.keys(mem));try{for(let i=0;i<localStorage.length;i++)k.add(localStorage.key(i).replace(/^orb27\./,''))}catch{}return[...k].filter(x=>x.startsWith('in.')&&box.get(x)?.id).map(x=>x.slice(3))};
+/* puts the link to my page beside my name on those lists, or takes it off. False if a list couldn't be changed */
+async function setLink(on){box.set('link',on);let ok=true;for(const s of joined()){if(s===mine()?.slug)continue;try{const p=await store.link(s,on);if(p&&shown?.slug===s&&!$('board').hidden)board(p,box.get('in.'+s)?.id)}catch(e){if(e.status!==403&&e.status!==404)ok=false}}return ok}
 let host=null,guest=''; /* the page being visited, and the visitor's name */
 const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
-function board(p,hi){const own=mine()?.slug===p.slug,rows=p.friends.map(f=>({f,m:match(p,f)})).sort((a,b)=>b.m.score-a.m.score||a.f.name.localeCompare(b.f.name));
+function board(p,hi){shown=p;const own=mine()?.slug===p.slug,rows=p.friends.map(f=>({f,m:match(p,f)})).sort((a,b)=>b.m.score-a.m.score||a.f.name.localeCompare(b.f.name));
   $('board').hidden=false;$('bh').textContent=own?'Your matches in 2027':`${p.name}’s matches in 2027`;$('bp').textContent=rows.length?`${p.name} is ${p2(p)} with ${CARDS[p.card][0]}${p.reversed?', reversed':''}. The further right the bead, the better the match.`:`${p.name} is ${p2(p)}.`;
+  $('lh').textContent=own?'Get more friends on your list':`Know someone who’d match ${p.name}?`;$('lp').textContent=own?'They enter their own birthday, and their score lands here.':'Send them this list. They enter their own birthday, and their score lands here.';$('lt').textContent='';later();
   $('none').hidden=!!rows.length;$('list').hidden=!rows.length;$('none').textContent=own?'Nobody’s here yet. Send your link to the friend you’d most like to test.':`Nobody’s here yet. Enter your birthday above and be ${p.name}’s first match.`;
   $('list').replaceChildren(...rows.map(({f,m})=>{const li=el('li'),a=el('div');a.append(el('b','',f.name),el('span','el2',p2(f)));const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','rod');s.setAttribute('aria-hidden','true');
     const on=f.id===hi;s.innerHTML=`<line x1="0" y1="19" x2="100%" y2="19" stroke="${V}" stroke-width="2.4" stroke-linecap="round"/><svg x="${m.score}%" y="0" width="1" height="38" overflow="visible"><g transform="translate(-19 0)"><circle cx="3" cy="21.5" r="17" fill="${COL[f.me]}"/><circle cx="0" cy="19" r="17" fill="${COL[f.me]}" stroke="${V}" stroke-width="2.4"/>${f.yang?`<circle cx="0" cy="19" r="6" fill="${IV}" stroke="${V}" stroke-width="2"/>`:`<path d="M-17 19H17" stroke="${V}" stroke-width="2"/>`}${on?`<circle cx="0" cy="19" r="22" fill="none" stroke="${V}" stroke-width="2" stroke-dasharray="3 5"/>`:''}</g></svg>`;
-    li.append(a,el('span','pc',m.score+'%'),el('span','why',m.why.replace(' Speak plainly.','')),s);const self=f.id===box.get('in.'+p.slug)?.id;if(own||self){const d=el('button','tx',own?'Remove '+f.name:'Take me off this list');d.onclick=async()=>{d.disabled=true;try{const q=await store.drop(p.slug,f.id);if(self)box.set('in.'+p.slug,null);board(q)}catch{d.disabled=false;d.textContent='That didn’t work. Try again'}};li.append(d)}return li}))}
+    li.append(a,el('span','pc',m.score+'%'),el('span','why',m.why.replace(' Speak plainly.','')),s);const self=f.id===box.get('in.'+p.slug)?.id;if(own||self){const d=el('button','tx',own?'Remove '+f.name:'Take me off this list');d.onclick=async()=>{d.disabled=true;try{const q=await store.drop(p.slug,f.id);if(self)box.set('in.'+p.slug,null);board(q)}catch{d.disabled=false;d.textContent='That didn’t work. Try again'}};li.append(d)}if(f.page&&f.page!==p.slug){const g=el('a','tx',`Open ${f.name}’s list`);g.href=(API?HOME:'')+'#m='+f.page;g.target='_blank';g.rel='noopener';if(!API)g.onclick=async e=>{e.preventDefault();const q=await store.page(f.page);if(q)visit(q)};li.append(g)}return li}))}
 /* two clear discs: the more they overlap, the better the match */
 function venn(a,b,m){const r=128,d=r*2*(1-.86*m.score/100)+18,l=280-d/2,q=280+d/2,h=Math.sqrt(Math.max(0,r*r-d*d/4)),tx=(p,x,s)=>`<text x="${x}" y="318" text-anchor="${s}" font-size="25">${p.name.replace(/[&<>"]/g,'')}, ${p2(p)}</text>`;
   $('venn').setAttribute('aria-label',`${a.name} and ${b.name}: ${m.score} per cent`);
@@ -499,21 +519,26 @@ function venn(a,b,m){const r=128,d=r*2*(1-.86*m.score/100)+18,l=280-d/2,q=280+d/
   $('ph').textContent=m.word;$('pw').textContent=m.why;$('pg').textContent=m.gift}
 async function enter(){ /* visitor's reading becomes a score on the host's list */
   const who=pub(me,guest),m=match(host,who);pair={m,who};$('cl').textContent=`You and ${host.name} are ${m.score>79&&m.score<90?"an":"a"} ${m.score}% match in 2027.`;$('next').textContent=`See you and ${host.name}`;$('next').href='#board';$('pair').hidden=false;venn(host,who,m);$('own').value=guest;
-  try{const p=await store.join(host.slug,who);host=p;board(p,box.get('in.'+p.slug)?.id)}catch(e){board({...host,friends:[...host.friends,{id:'me',...who}]},'me');$('bp').textContent=e.status===409?`${host.name}’s list is full, so only you can see this score.`:e.status===400?'That name won’t work on a public list. Try another birthday button below, with a different name.':`We couldn’t add you to ${host.name}’s list. Check your connection and try again.`}
+  try{let p=await store.join(host.slug,who);if(linked()&&mine().slug!==p.slug)p=await store.link(p.slug,true).catch(()=>p)||p;host=p;board(p,box.get('in.'+p.slug)?.id)}catch(e){board({...host,friends:[...host.friends,{id:'me',...who}]},'me');$('bp').textContent=e.status===409?`${host.name}’s list is full, so only you can see this score.`:e.status===400?'That name won’t work on a public list. Try another birthday button below, with a different name.':`We couldn’t add you to ${host.name}’s list. Check your connection and try again.`}
   if(!done)$('board').hidden=true}
 function visit(p){host=p;const own=mine()?.slug===p.slug;reset();$('nmrow').hidden=own;$('who').required=!own;
-  if(own){$('h1').textContent='What does 2027 hold for you?'}else{$('h1').textContent=`How well do you match ${p.name}?`;$('sub').textContent='Enter your name and birthday, then look into the orb.';$('priv').textContent=`We don’t save your date of birth. Your name, element and score go on ${p.name}’s public list until 1 January 2028. You can take yourself off at any time.`}
+  if(own){$('h1').textContent='What does 2027 hold for you?'}else{$('h1').textContent=`How well do you match ${p.name}?`;$('sub').textContent='Enter your name and birthday, then look into the orb.';$('priv').textContent=`We don’t save your date of birth. Your name, element and score go on ${p.name}’s public list until 1 January 2028${linked()?', with a link to your page':''}. You can take yourself off at any time.`}
   board(p);fit();if(still)frame(-1,3)}
-function reset(){me=pair=null;t0=null;done=false;float();hold=0;$('ball').innerHTML='';$('ball').style.opacity=0;$('nm').classList.remove('on');$('nm').style.cssText='';$('out').hidden=$('board').hidden=$('pair').hidden=true;$('f').hidden=false;$('f').classList.remove('off');$('h1').textContent='What does 2027 hold for you?';$('sub').textContent='Enter your date of birth and look into the orb.';$('priv').textContent='We don’t save your date of birth.';$('nmrow').hidden=true;$('who').required=false;$('next').textContent='Read my 2027';$('next').href='#reading';$('hd').style.opacity=1;scrollTo({top:0,behavior:'auto'});fit();if(still)frame(-1,3);else wake()}
+function reset(){me=pair=shown=faced=null;t0=null;done=false;float();hold=0;$('ball').innerHTML='';$('ball').style.opacity=0;$('nm').classList.remove('on');$('nm').style.cssText='';$('out').hidden=$('board').hidden=$('pair').hidden=true;$('f').hidden=false;$('f').classList.remove('off');$('h1').textContent='What does 2027 hold for you?';$('sub').textContent='Enter your date of birth and look into the orb.';$('priv').textContent='We don’t save your date of birth.';$('nmrow').hidden=true;$('who').required=false;$('next').textContent='Read my 2027';$('next').href='#reading';$('hd').style.opacity=1;scrollTo({top:0,behavior:'auto'});fit();if(still)frame(-1,3);else wake()}
 const myLink=()=>mine()?`${HOME}#m=${mine().slug}`:null;
-function mineUI(){const o=mine();$('mf').hidden=!!o;$('mine').hidden=!o;if(o){$('mh').textContent=`${o.name}’s page is ready`;$('mu').textContent=myLink().replace('https://','')}
+function mineUI(){const o=mine();$('mf').hidden=!!o;$('mine').hidden=!o;if(o){$('ck2').checked=linked();$('mh').textContent=`${o.name}’s page is ready`;$('mu').textContent=myLink().replace('https://','')}
   $('sp').textContent=o?'The link opens your page, so your friend’s score goes straight on your list.':'The picture and a link to the orb go together.'}
+$('ck2').onchange=async()=>{const c=$('ck2');c.disabled=true;const ok=await setLink(c.checked);c.disabled=false;$('ms').textContent=ok?(c.checked?'Your link shows on the lists you join.':'Your link is off every list.'):'We couldn’t change every list. Check your connection and try again.'};
 $('demo').hidden=!!API;$('sample').onclick=async()=>visit(await store.page('sample'));
-$('mf').onsubmit=async e=>{e.preventDefault();const n=$('own').value.trim();if(!n)return;const b=$('mf').querySelector('.b');b.disabled=true;try{const r=await store.make(pub(me,n));box.set('mine',{...r,name:n});mineUI()}catch(e){$('mfe').textContent=e.status===400?'Please try a different name.':e.status===429?'Too many tries. Wait a minute, then try again.':'We couldn’t make your page. Check your connection and try again.'}b.disabled=false};
+$('mf').onsubmit=async e=>{e.preventDefault();const n=$('own').value.trim();if(!n)return;const b=$('mf').querySelector('.b');b.disabled=true;try{const r=await store.make(pub(me,n));box.set('mine',{...r,name:n});const on=$('ck1').checked;box.set('link',on);mineUI();if(on&&!await setLink(true))$('ms').textContent='Your page is ready, but we couldn’t add its link to every list. Untick the box and tick it again to retry.'}catch(e){$('mfe').textContent=e.status===400?'Please try a different name.':e.status===429?'Too many tries. Wait a minute, then try again.':'We couldn’t make your page. Check your connection and try again.'}b.disabled=false};
 const copy=async(s,o,ok)=>{try{await navigator.clipboard.writeText(s);o.textContent=ok}catch{o.textContent=s}};
 $('mc').onclick=()=>copy(myLink(),$('ms'),'Copied. Paste it to a friend.');
 $('mk2').onclick=()=>copy(`${HOME}#k=${mine().slug}.${mine().key}`,$('ms'),'Private link copied. Save it somewhere safe.');
-$('mx').onclick=async()=>{const b=$('mx');if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to delete it for good';setTimeout(()=>{b.dataset.sure='';b.textContent='Delete my page'},5000);return}try{const s=mine().slug;await store.end(s);box.set('mine',null);b.dataset.sure='';b.textContent='Delete my page';$('board').hidden=true;mineUI();$('mfe').textContent='Your page and its scores are deleted.'}catch{$('ms').textContent='We couldn’t delete it. Check your connection and try again.'}};
+$('mx').onclick=async()=>{const b=$('mx');if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to delete it for good';setTimeout(()=>{b.dataset.sure='';b.textContent='Delete my page'},5000);return}try{const s=mine().slug;await store.end(s);box.set('mine',null);box.set('link',false);$('ck1').checked=true;b.dataset.sure='';b.textContent='Delete my page';$('board').hidden=true;mineUI();$('mfe').textContent='Your page and its scores are deleted.'}catch{$('ms').textContent='We couldn’t delete it. Check your connection and try again.'}};
+$('ls').onclick=e=>{const to=e.target.dataset?.ls;if(!to||!shown)return;const u=`${HOME}#m=${shown.slug}`,t=mine()?.slug===shown.slug?'How well do we match in 2027?':`How well do you match ${shown.name} in 2027?`;
+  if(to==='link')return copy(u,$('lt'),'Link copied.');open(to==='x'?'https://x.com/intent/post?text='+encodeURIComponent(t)+'&url='+encodeURIComponent(u):'https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank','noopener')};
+/* a list opened over another in the same tab */
+addEventListener('hashchange',()=>{const m=/(?:^#|&)m=([\w-]+)/.exec(location.hash)?.[1];if(m&&m!==shown?.slug&&m!==host?.slug)location.reload()});
 $('mo').onclick=async()=>{const p=await store.page(mine().slug).catch(()=>null);if(p){board(p);$('board').scrollIntoView({behavior:still?'auto':'smooth'})}else $('ms').textContent='We can’t reach your page. Check your connection and try again.'};
 
 /* ---------- sharing ---------- */
@@ -548,7 +573,7 @@ $('f').onsubmit=e=>{e.preventDefault();guest=$('who').value.trim();if(host&&!$('
   scrollTo({top:0,behavior:still?'auto':'smooth'});if(still)return finish();t0=-1;$('skip').hidden=false;$('skip').onclick=()=>{if(!done)finish()};$('skip').focus({preventScroll:true});wake()};
 $('again').onclick=()=>{host=null;history.replaceState(null,'',location.href.split('#')[0]);reset()};
 /* each card, upright or reversed, has its own link, already chosen at the checkout */
-const shopName=p=>CARDS[p.card][0]+(p.reversed?' reversed':'');
+const buyLink=p=>`${SHOP}?variant=${encodeURIComponent(shopName(p))}&wanted=true`,shopName=p=>CARDS[p.card][0]+(p.reversed?' reversed':'');
 if(!/^https:\/\//.test(SHOP)){$('buy').hidden=true;$('soon').hidden=false}
 (async()=>{let h=location.hash.slice(1);const k=/^k=([a-z0-9-]+)\.([a-z0-9]+)$/.exec(h);if(k){history.replaceState(null,'',location.href.split('#')[0]);const p=await store.page(k[1]).catch(()=>null);if(p){box.set('mine',{slug:k[1],key:k[2],name:p.name});return visit(p)}h='m='+k[1]}const s=/(?:^|&)m=([\w-]+)/.exec(h)?.[1];if(s){let p=null,off=false;try{p=await store.page(s)}catch{off=true}if(p)return visit(p);$('sub').textContent=off?'We can’t load your friend’s page right now. Refresh to try again.':'We couldn’t find that friend’s page. You can still look into the orb.';return}
   const c0=h.split('&')[0],rv=c0.endsWith('-reversed'),c=CARDS.find(c=>c[1]===c0.replace(/-reversed$/,''));if(c)$('sub').textContent=`Your friend got ${c[0]}${rv?', reversed':''}. Enter your date of birth to find yours.`})();

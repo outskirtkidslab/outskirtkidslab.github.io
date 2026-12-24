@@ -28,6 +28,20 @@ window.OKL = {
      --------------------------------------------------------------- */
   projects: [
     {
+      code: "OKL/EXP-004",
+      kind: { en: "App", zh: "應用" },
+      status: "LIVE",
+      date: "Dec 2026",
+      name: { en: "What does 2027 hold for you?", zh: "你的 2027 年塔羅牌" },
+      pitch: {
+        en: "Enter your date of birth and the orb draws the one tarot card for your 2027. Share a link and see how your friends match.",
+        zh: "輸入出生日期，水晶球為你抽出 2027 年的一張塔羅牌。分享連結，看看朋友與你的契合度。"
+      },
+      page: "/2027-card/",
+      mark: "27",
+      cover: "assets/img/projects/2027-card-card.jpg"
+    },
+    {
       code: "OKL/EXP-001",
       kind: { en: "YouTube", zh: "YouTube" },
       status: "LIVE",

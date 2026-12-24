@@ -506,3 +506,4 @@ body.theme-pink{--yellow:#ff9ec7}
 .sat--r .sat__tag{left:auto;right:-6px;transform:translate(0,6px) rotate(-3deg)}
 .sat--l .sat__tag{left:-6px;transform:translate(0,6px) rotate(-3deg)}
 .sat--r:hover .sat__tag,.sat--r:focus-visible .sat__tag,.sat--l:hover .sat__tag,.sat--l:focus-visible .sat__tag{transform:translate(0,0) rotate(-3deg)}
+.card--closed:hover{transform:none;box-shadow:none}

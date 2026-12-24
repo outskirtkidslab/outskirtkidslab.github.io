@@ -85,6 +85,16 @@ h1{font-size:clamp(38px,6vw,72px)}
 .fr h3{font-size:clamp(30px,3.6vw,42px);margin-bottom:8px}.fr p{font-size:clamp(21px,2vw,25px);line-height:1.42;max-width:27em}
 .fr:nth-child(1){--c:color-mix(in srgb,var(--aqua) 72%,transparent);margin-top:0}.fr:nth-child(2){--c:color-mix(in srgb,var(--gold) 69%,transparent);margin-left:14px}.fr:nth-child(3){--c:color-mix(in srgb,var(--lilac) 77%,transparent);margin-right:14px}
 @media(min-width:860px){.fr{width:66%;padding:36px 44px 42px;margin-top:-26px}.fr:nth-child(2){margin-left:34%;margin-right:0}.fr:nth-child(3){margin-left:12%}}
+.mo{padding:0 0 92px}.mo .w{display:grid;gap:34px}.mo h2{font-size:clamp(28px,3.2vw,38px);margin-bottom:12px}.mo p{max-width:33em}.mo p+p{margin-top:12px}
+@media(min-width:860px){.mo{padding:6px 0 116px}.mo .w{grid-template-columns:1fr 1fr;gap:64px}}
+/* the paid reading's own month sheet: January is real, the rest are covered. The covered beads are the same for everyone and carry no scores */
+.ms{justify-self:center;width:min(100%,450px);background:var(--ivory);color:var(--violet);border-radius:26px;padding:24px 22px 22px;box-shadow:9px 8px 0 var(--flame);position:relative}
+.lock .ms p{margin-top:6px;font-size:18px;line-height:1.4}.ms h3{font-size:30px}.ms ol{list-style:none;margin:14px 0 0;padding:0}
+.lock .ms li{display:grid;grid-template-columns:5.1em minmax(0,1fr) auto;gap:10px;align-items:center;min-height:32px;padding:5px 0;border-top:1px solid var(--hair);font-size:17px;line-height:1.25}
+.ms li b{font:400 18px/1.2 var(--t)!important;margin:0!important}.ms li.jan{padding:11px 0!important}
+.ms .bs{display:flex;gap:4px}.ms .bs i{width:15px;height:15px;border-radius:50%;border:1.6px solid var(--violet)}.ms .bs i.f{background:var(--flame)}
+.ms .cv{filter:blur(5px);user-select:none}.ms .cv.bs i{background:color-mix(in srgb,var(--flame) 55%,var(--ivory))}.ms .ln{height:9px;border-radius:5px;background:color-mix(in srgb,var(--violet) 46%,transparent)}
+.ms .go{position:absolute;left:0;right:0;top:62%;display:flex;justify-content:center;pointer-events:none}.ms .go .b{pointer-events:auto;background:var(--violet);color:var(--ivory);border-color:var(--violet);box-shadow:5px 4px 0 var(--aqua)}
 .lock{background:var(--violet);color:var(--ivory);padding:70px 0 80px;overflow:hidden}
 .lock .w{display:grid;gap:34px;align-items:center}
 .lock p{max-width:31em;margin-top:12px}.lock ul{margin:18px 0 28px;padding:0;list-style:none;max-width:31em}
@@ -126,7 +136,7 @@ footer small{display:block;font-size:17px;max-width:44em}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @font-face{font-family:OrbT;src:url(../fonts/ko-title.woff2) format("woff2");font-display:swap}@font-face{font-family:OrbB;src:url(../fonts/ko-body.woff2) format("woff2");font-display:swap}
 body{font-size:18px;line-height:1.72;word-break:keep-all;overflow-wrap:anywhere}h1,h2,h3{line-height:1.25}h1{font-size:clamp(28px,5.2vw,62px)!important}h2{font-size:clamp(28px,3.7vw,44px)}.name h2{font-size:clamp(32px,4.6vw,50px)}
-.name p,.sh .say,.ls [role=status],em{font-style:normal}.name p{font-size:20px}.full,small,.dis{line-height:1.6}form#f{grid-template-columns:1.3fr 1fr 1fr}#fl .b{font-size:17px}.b{font-size:19px}.ab .why,.ck{line-height:1.55}
+.name p,.sh .say,.ls [role=status],em{font-style:normal}.name p{font-size:20px}.full,small,.dis{line-height:1.6}form#f{grid-template-columns:1.3fr 1fr 1fr}#fl .b{font-size:17px}.lock .ms li{grid-template-columns:2.9em minmax(0,1fr) auto}.b{font-size:19px}.ab .why,.ck{line-height:1.55}
 </style>
 </head>
 <body>
@@ -165,13 +175,17 @@ body{font-size:18px;line-height:1.72;word-break:keep-all;overflow-wrap:anywhere}
   <div class="fr"><h3>재물과 학업</h3><p id="r2"></p></div>
   <div class="fr"><h3>관계</h3><p id="r3"></p></div>
 </div></section>
+<section class="mo"><div class="w">
+  <div><h2>당신의 오행이 만나는 2027년</h2><p id="m1"></p></div>
+  <div><h2>넉넉한 것과 부족한 것</h2><p id="m2"></p><p id="m3"></p></div>
+</div></section>
 <section class="lock" id="full"><div class="w">
   <div><h2>한 해의 총운은 아직 수정구 안에 있어요</h2>
     <p id="lk"></p>
     <ul><li><b>한 해 총운</b>올해가 바라는 것과 흐름이 바뀌는 때</li><li><b>건강</b>조심할 점과 행운을 부르는 것</li><li><b>재물과 학업</b>열두 달 모두</li><li><b>관계</b>매달 5점 만점 점수, 그리고 우정, 사랑, 어려운 사람</li></ul>
     <a class="b" id="buy" rel="noopener">전체 해설 열기, £1.99</a><p class="wh" id="wh"></p><p id="soon" hidden><em>전체 해설이 곧 열려요, £1.99.</em></p>
   </div>
-  <svg viewBox="0 0 400 400" id="veil" aria-hidden="true"></svg>
+  <div class="ms"><h3>월별 관계 운</h3><p>5점 만점이에요. 1월은 그냥 드리고, 나머지 열한 달은 PDF에 있어요.</p><ol id="ml"></ol><div class="go" id="mg"><a class="b" id="buy2" rel="noopener">열두 달 모두 보기, £1.99</a></div></div>
 </div></section>
 <section class="mk" id="make"><div class="w">
   <div><h2>2027년, 나와 궁합이 가장 좋은 사람은?</h2><p>내 궁합 순위를 만들고 친구에게 링크를 보내세요. 친구가 자기 생일을 입력하면 점수가 높은 순으로 올라와요.</p></div>
@@ -410,15 +424,18 @@ function write(){const c=CARDS[me.card],r=me.reversed?c[5]:c[4],pos=me.reversed?
   $('buy').textContent=`영어 PDF 해설 받기, £1.99`;$('eh').textContent=`당신은 ${p2(me)} 기운`;$('e1').textContent=`생일로 본 당신의 오행은 ${YOU[me.me]}. ${me.animal}띠 해에 태어났어요.`;
   $('e2').textContent=`2027년은 정미년, 붉은 양의 해예요. ${REL[me.theme]} 그래서 수정구가 ‘${c[0]}’ 카드 ${pos}을 골랐어요.`+(me.reversed?' 역방향은 나쁜 소식이 아니에요. 같은 힘이 안에서 먼저 움직이는 거예요.':'');
   $('r1').textContent=r[1];$('r2').textContent=r[2];$('r3').textContent=r[3];
-  $('lk').textContent=`‘${c[0]}’ 카드의 세 가지 면을 보셨어요. 전체 해설은 나머지 한 해를 담은 10쪽짜리 영어 PDF예요.`;$('wh').textContent=`‘${nameOf(me)}’ 카드 해설만 들어 있고, 영어로 되어 있어요.`;if(SHOP)$('buy').href=buyLink(me);mobile();veil()}
+  $('lk').textContent=`‘${c[0]}’ 카드의 세 가지 면을 보셨어요. 전체 해설은 나머지 한 해를 담은 10쪽짜리 영어 PDF예요.`;$('wh').textContent=`‘${nameOf(me)}’ 카드 해설만 들어 있고, 영어로 되어 있어요.`;if(SHOP)$('buy').href=buyLink(me);mobile();more()}
 /* a hanging mobile: each disc is one element, its area is its share */
 function mobile(){const o=[[95,210],[195,300],[290,170],[385,285],[480,205]];
   $('mob').setAttribute('aria-label',EL.map((e,i)=>`${e} ${me.pct[i]}%`).join(', '));
   $('mob').innerHTML=`<g fill="none" stroke="${V}" stroke-width="2.4" stroke-linecap="round"><path d="M290 0V52M150 84Q290 34 430 74M95 146Q150 128 195 140M385 132Q430 118 480 128M150 84V132M430 74V122M95 146V${o[0][1]}M195 140V${o[1][1]}M290 52V${o[2][1]}M385 132V${o[3][1]}M480 128V${o[4][1]}"/></g>`+o.map(([a,b],i)=>{const r=13+58*Math.sqrt(me.pct[i]/100);return`<circle cx="${a+6}" cy="${b+5}" r="${r}" fill="${COL[i]}"/><circle cx="${a}" cy="${b}" r="${r}" fill="none" stroke="${V}" stroke-width="2.4"/><text x="${a}" y="${b+r+28}" text-anchor="middle" font-size="23">${EL[i]} ${me.pct[i]}%</text>`}).join('')}
 /* an orb with the shutters down */
-function veil(){let s='';for(let y=-150;y<=150;y+=15){const w=Math.sqrt(160*160-y*y);s+=`<path d="M${200-w} ${200+y}H${200+w}"/>`}
-  $('veil').innerHTML=`<circle cx="209" cy="207" r="160" fill="#F07A45"/><circle cx="200" cy="200" r="160" fill="#C7B4F0"/><g stroke="${V}" stroke-width="7">${s}</g><circle cx="200" cy="200" r="160" fill="none" stroke="${IV}" stroke-width="4"/><path d="M160 196h80v58h-80zM174 196v-20a26 26 0 0 1 52 0v20" fill="${IV}" stroke="${V}" stroke-width="5" stroke-linejoin="round"/><path d="M181 193v-17a19 19 0 0 1 38 0v17z" fill="#C7B4F0"/><circle cx="200" cy="221" r="7" fill="${V}"/><path d="M200 222v16" stroke="${V}" stroke-width="5"/>`}
-
+const MORE=["당신은 무리 속의 큰 나무이고, 나무는 제대로 쓰일 때 불이 돼요. 2027년 상반기에는 다들 당신의 작업을 보고 싶어 하니, 완벽하다고 느끼기 전에 보여 주세요. 하반기는 더 안정적이고 실속이 있어요. 4주에 한 주는 조금 비워 두세요. 스스로 느끼는 것보다 더 많이 쓰고 있으니까요.", "당신은 기댈 곳을 찾아 높이 오르는 덩굴이에요. 2027년의 따뜻한 상반기에는 당신의 생각을 묻는 사람들이 찾아와요. 그대로 말해 주세요. 여름부터는 땅이 단단해지고, 봄에 해 둔 작은 준비가 당신을 받쳐 주기 시작해요.", "당신은 태양이고, 2027년은 당신보다 부드러운 촛불의 해예요. 더 세게 빛나지 않아도 다들 당신을 봐요. 상반기에는 무대를 나누면 더 즐거워요. 하반기에는 마무리하세요. 새로 시작한 세 가지보다 끝낸 하나가 더 기뻐요.", "당신은 촛불이고, 2027년도 같은 빛으로 이루어져 있어요. 말이 통하는 사람이 많고, 같은 것을 원하는 사람도 몇 있어요. 연초에는 넉넉하게, 나중에는 까다롭게 고르세요. 가을이면 누구와 있을 때 따뜻한지 알게 돼요.", "당신은 산이고, 2027년은 당신 발치에 불을 지펴 줘요. 상반기에는 조언이나 좋은 소개의 모습으로 도움이 와요. 써야 도움이 돼요. 하반기는 단단하지만 조금 느려요. 한 번에 하나씩 옮기면 막히지 않아요.", "당신은 정원의 흙이라 따뜻한 해가 잘 맞아요. 2027년 상반기는 책, 스승, 좋은 사람, 제대로 된 휴식으로 당신을 채워 줘요. 하반기에는 심은 것들이 올라와요. 남들도 자기 계획을 당신에게 심으려 하니, 어떤 것에 자리를 내줄지 일찍 정하세요.", "당신은 다듬지 않은 원석이고, 불은 그것을 도구로 만들어요. 2027년 상반기는 평소보다 많은 것을 요구하지만, 지나고 나면 더 날카로워져 있어요. 하반기에는 더 단단한 땅이 받쳐 줘요. 어려운 일을 맡고, 끝나면 하루 쉬세요.", "당신은 완성된 보석이라, 2027년의 열기는 한 걸음 떨어져 즐기는 게 좋아요. 상반기에는 약속을 신중히 고르고 다정하게 거절하세요. 하반기는 더 부드럽고 당신을 돌봐 줘요. 그때는 섬세한 작업이 눈에 띄어 목소리를 높일 필요가 없어요.", "당신은 강이고, 2027년에는 강가에 볼거리가 많아요. 상반기에는 다 담을 수 없을 만큼 기회가 오니 두 개만 고르세요. 하반기는 둑을 세워 줘요. 둑이 있는 강이 더 멀리 흘러요. 거창한 계획보다 단순한 일과가 더 도움이 돼요.", "당신은 비와 안개예요. 조용하지만 어디에나 스며들어요. 2027년 상반기에는 가까운 곳에서 작은 기회가 나타나요. 적어 두고 하나를 따라가 보세요. 하반기에는 더 분명한 답을 바라는 사람이 많아요. 짧고 또렷한 대답이 한 달 치 설명을 아껴 줘요.", "목 기운이 가장 많아 아이디어와 계획이 쉽게 떠올라요. 올해의 차이는 마무리에서 생겨요.", "화 기운이 이미 넉넉한데 2027년이 더 보태 줘요. 금세 달아오르니 식힐 시간도 넣어 두세요.", "토 기운이 많아 믿음직하고, 가끔은 고집스러워요. 계획에 없던 변화 하나에 “좋아요”라고 해 보세요.", "금 기운이 강점이에요. 기준이 있고, 정돈되고, 보는 눈이 있어요. 몇 가지는 적당히 두면 중요한 일에 쓸 시간이 생겨요.", "수 기운이 가장 많아 멀리 생각하고 깊이 느껴요. 머릿속에서 다섯 바퀴 돌기 전에 누군가에게 이야기하세요.", "가장 부족한 건 목 기운이에요. 아침 시간, 식물, 숲길 산책, 막 배우기 시작한 것에서 빌려 오세요.", "가장 부족한 건 화 기운인데, 올해가 직접 채워 줘요. 밝은 방, 활기찬 친구, 소리 내어 건네는 다정한 말이 도움이 돼요.", "가장 부족한 건 토 기운이에요. 규칙적인 일과, 정돈된 한구석, 약속을 지키는 사람이 평소보다 더 귀해요.", "가장 부족한 건 금 기운이에요. 분명한 기한, 적어 둔 목록, 단호한 거절 한 번이 중심을 잡아 줘요.", "가장 부족한 건 수 기운이에요. 잠, 조용한 저녁, 목적 없는 수다를 위한 자리를 비워 두세요.", "조용한 시작이에요. 보고 싶은 사람에게 메시지를 보내세요. / 3", "새 소식은 당분간 혼자만 알고 있으세요. / 3", "올해 사람들에게 바라는 것을 말해 보세요. / 3", "집에 있고 싶은 달이에요. 그래도 괜찮아요. / 3", "한두 사람과 가까이 지내세요. / 3", "함께 있을 사람이 필요하다고 인정해요. / 3", "아늑한 저녁, 손님은 적게. / 4", "필요할 때만 연락하는 사람이 누군지 보세요. / 2", "소중한 사람들과 날짜를 잡으세요. / 3", "내 앞에서 긴장하는 사람이 보여요. / 2", "어른을 한 분 찾아뵈세요. / 4", "정중하게 다른 의견을 말해요. / 2", "초대는 둘, 저녁은 하나. / 3", "남의 계획을 따라가고 있어요. 알아차리세요. / 3", "어디로 가는지 사람들에게 알리세요. / 3", "계획이 무산돼요. 함께 집에서 쉬세요. / 3", "누군가를 진정시켜 줘요. / 4", "사람보다 휴식이 더 필요해요. / 3", "혼자 있어도 즐거워요. / 3", "첫 메시지가 가장 어려워요. / 3", "누군가의 변경이 내 계획도 바꿔요. / 3", "또 같은 다툼이에요. 시작점을 찾아보세요. / 2", "늦었더라도 고맙다고 말하세요. / 3", "나에게 너무 엄격해요. 조금 풀어 주세요. / 2", "말하기보다 듣고 싶어요. / 3", "다시 사람을 만날 준비가 됐어요. / 4", "한 사람과의 연락이 서서히 멀어져요. / 3", "별일 없어요. 좋은 일이에요. / 3", "두 무리가 만났는데 무사해요. / 4", "그동안 두 배로 주고 있었어요. / 2", "강한 끌림이에요. 그 불꽃을 즐기세요. / 4", "한 사람에게는 답장을 멈춰요. / 3", "하지 못한 말이 있어요. 일찍 말하세요. / 2", "커지기 전에 먼저 이야기를 꺼내요. / 4", "다정한 말 한마디가 찾아와요. / 4", "조용한 달이에요. 한 사람만 들이세요. / 2", "말할 수 있는 것보다 더 많이 느껴요. / 3", "더는 짐작하지 않아요. / 3", "친구들이 당신을 반가워해요. / 4", "평소보다 조용해요. 괜찮아요. / 3", "옛 인연이 소식을 보내요. / 4", "비난을 예상했지만 오지 않아요. / 3", "아껴 주는 사람이 많다는 걸 알게 돼요. / 4", "끝내지 못한 대화가 있어요. 마무리하세요. / 3"];
+/* two paragraphs from the person's own element balance, then the month sheet */
+function more(){const p=me.pct,hi=p.indexOf(Math.max(...p)),lo=p.indexOf(Math.min(...p));$('m1').textContent=MORE[me.me*2+(me.yang?0:1)];$('m2').textContent=MORE[10+hi];$('m3').textContent=MORE[15+lo];
+  const[t,n]=MORE[20+me.card*2+(me.reversed?1:0)].split(' / ');
+  $('ml').innerHTML=MO.map((m,i)=>i?`<li aria-hidden="true"><b>${m}</b><span class="cv ln" style="width:${[70,88,62,80,74,90,66,84,58,78,86][i-1]}%"></span><span class="cv bs">${'<i></i>'.repeat(5)}</span></li>`:`<li class="jan"><b>${m}</b><span>${t}</span><span class="bs" role="img" aria-label="${n}/5">${[1,2,3,4,5].map(k=>`<i${k<=+n?' class="f"':''}></i>`).join('')}</span></li>`).join('');
+  if(SHOP)$('buy2').href=buyLink(me);else $('mg').hidden=true}
 /* ---------- friends ---------- */
 /* What a page keeps: a name, the element result and scores. Never a date of birth, and nothing sent anywhere in preview. */
 const pub=(p,name)=>({name,me:p.me,yang:p.yang,pct:p.pct,card:p.card,reversed:p.reversed});

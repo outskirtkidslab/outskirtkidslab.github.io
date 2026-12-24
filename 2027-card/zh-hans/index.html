@@ -85,6 +85,16 @@ h1{font-size:clamp(38px,6vw,72px)}
 .fr h3{font-size:clamp(30px,3.6vw,42px);margin-bottom:8px}.fr p{font-size:clamp(21px,2vw,25px);line-height:1.42;max-width:27em}
 .fr:nth-child(1){--c:color-mix(in srgb,var(--aqua) 72%,transparent);margin-top:0}.fr:nth-child(2){--c:color-mix(in srgb,var(--gold) 69%,transparent);margin-left:14px}.fr:nth-child(3){--c:color-mix(in srgb,var(--lilac) 77%,transparent);margin-right:14px}
 @media(min-width:860px){.fr{width:66%;padding:36px 44px 42px;margin-top:-26px}.fr:nth-child(2){margin-left:34%;margin-right:0}.fr:nth-child(3){margin-left:12%}}
+.mo{padding:0 0 92px}.mo .w{display:grid;gap:34px}.mo h2{font-size:clamp(28px,3.2vw,38px);margin-bottom:12px}.mo p{max-width:33em}.mo p+p{margin-top:12px}
+@media(min-width:860px){.mo{padding:6px 0 116px}.mo .w{grid-template-columns:1fr 1fr;gap:64px}}
+/* the paid reading's own month sheet: January is real, the rest are covered. The covered beads are the same for everyone and carry no scores */
+.ms{justify-self:center;width:min(100%,450px);background:var(--ivory);color:var(--violet);border-radius:26px;padding:24px 22px 22px;box-shadow:9px 8px 0 var(--flame);position:relative}
+.lock .ms p{margin-top:6px;font-size:18px;line-height:1.4}.ms h3{font-size:30px}.ms ol{list-style:none;margin:14px 0 0;padding:0}
+.lock .ms li{display:grid;grid-template-columns:5.1em minmax(0,1fr) auto;gap:10px;align-items:center;min-height:32px;padding:5px 0;border-top:1px solid var(--hair);font-size:17px;line-height:1.25}
+.ms li b{font:400 18px/1.2 var(--t)!important;margin:0!important}.ms li.jan{padding:11px 0!important}
+.ms .bs{display:flex;gap:4px}.ms .bs i{width:15px;height:15px;border-radius:50%;border:1.6px solid var(--violet)}.ms .bs i.f{background:var(--flame)}
+.ms .cv{filter:blur(5px);user-select:none}.ms .cv.bs i{background:color-mix(in srgb,var(--flame) 55%,var(--ivory))}.ms .ln{height:9px;border-radius:5px;background:color-mix(in srgb,var(--violet) 46%,transparent)}
+.ms .go{position:absolute;left:0;right:0;top:62%;display:flex;justify-content:center;pointer-events:none}.ms .go .b{pointer-events:auto;background:var(--violet);color:var(--ivory);border-color:var(--violet);box-shadow:5px 4px 0 var(--aqua)}
 .lock{background:var(--violet);color:var(--ivory);padding:70px 0 80px;overflow:hidden}
 .lock .w{display:grid;gap:34px;align-items:center}
 .lock p{max-width:31em;margin-top:12px}.lock ul{margin:18px 0 28px;padding:0;list-style:none;max-width:31em}
@@ -126,7 +136,7 @@ footer small{display:block;font-size:17px;max-width:44em}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @font-face{font-family:OrbT;src:url(../fonts/hans-title.woff2) format("woff2");font-display:swap}@font-face{font-family:OrbB;src:url(../fonts/hans-body.woff2) format("woff2");font-display:swap}
 body{font-size:18px;line-height:1.72;line-break:strict}h1,h2,h3{line-height:1.25}h1{font-size:clamp(28px,5.2vw,62px)!important}h2{font-size:clamp(28px,3.7vw,44px)}.name h2{font-size:clamp(32px,4.6vw,50px)}
-.name p,.sh .say,.ls [role=status],em{font-style:normal}.name p{font-size:20px}.full,small,.dis{line-height:1.6}form#f{grid-template-columns:1.3fr 1fr 1fr}#fl .b{font-size:17px}.b{font-size:19px}.ab .why,.ck{line-height:1.55}
+.name p,.sh .say,.ls [role=status],em{font-style:normal}.name p{font-size:20px}.full,small,.dis{line-height:1.6}form#f{grid-template-columns:1.3fr 1fr 1fr}#fl .b{font-size:17px}.lock .ms li{grid-template-columns:2.9em minmax(0,1fr) auto}.b{font-size:19px}.ab .why,.ck{line-height:1.55}
 </style>
 </head>
 <body>
@@ -165,13 +175,17 @@ body{font-size:18px;line-height:1.72;line-break:strict}h1,h2,h3{line-height:1.25
   <div class="fr"><h3>财运与学业</h3><p id="r2"></p></div>
   <div class="fr"><h3>人际与感情</h3><p id="r3"></p></div>
 </div></section>
+<section class="mo"><div class="w">
+  <div><h2>你的五行遇上 2027</h2><p id="m1"></p></div>
+  <div><h2>你有的，和你缺的</h2><p id="m2"></p><p id="m3"></p></div>
+</div></section>
 <section class="lock" id="full"><div class="w">
   <div><h2>你的全年总运仍在水晶球里</h2>
     <p id="lk"></p>
     <ul><li><b>全年总运</b>这一年对你的要求，以及何时迎来转机</li><li><b>健康</b>要留意什么，什么为你带来好运</li><li><b>财运与学业</b>十二个月逐月解读</li><li><b>人际与感情</b>每月按五分制打分，还会谈友情、爱情和难相处的人</li></ul>
     <a class="b" id="buy" rel="noopener">打开完整解读，£1.99</a><p class="wh" id="wh"></p><p id="soon" hidden><em>完整解读即将开放，£1.99.</em></p>
   </div>
-  <svg viewBox="0 0 400 400" id="veil" aria-hidden="true"></svg>
+  <div class="ms"><h3>每月人际与感情</h3><p>以五分评分。一月送给你，其余十一个月在 PDF 里。</p><ol id="ml"></ol><div class="go" id="mg"><a class="b" id="buy2" rel="noopener">看齐十二个月，£1.99</a></div></div>
 </div></section>
 <section class="mk" id="make"><div class="w">
   <div><h2>2027 年谁和你最合拍？</h2><p>建立你的合拍榜，把链接发给朋友。他们各自输入生日，每个人的合拍指数就会由高至低排在你的榜上。</p></div>
@@ -410,15 +424,18 @@ function write(){const c=CARDS[me.card],r=me.reversed?c[5]:c[4],pos=me.reversed?
   $('buy').textContent=`取得我的英文解读 PDF，£1.99`;$('eh').textContent=`你属${p2(me)}`;$('e1').textContent=`你的生日五行属${YOU[me.me]}。你生于${me.animal}年。`;
   $('e2').textContent=`2027 年是丁未火羊年。${REL[me.theme]}所以水晶球为你选了“${c[0]}”${pos}。`+(me.reversed?'逆位不是坏消息，而是同一份力量，先在内里发挥。':'');
   $('r1').textContent=r[1];$('r2').textContent=r[2];$('r3').textContent=r[3];
-  $('lk').textContent=`你已看到“${c[0]}”的三个侧面。完整解读是一份十页的英文 PDF，讲述你这一年的其余部分。`;$('wh').textContent=`这份解读只属于“${nameOf(me)}”，内容为英文。`;if(SHOP)$('buy').href=buyLink(me);mobile();veil()}
+  $('lk').textContent=`你已看到“${c[0]}”的三个侧面。完整解读是一份十页的英文 PDF，讲述你这一年的其余部分。`;$('wh').textContent=`这份解读只属于“${nameOf(me)}”，内容为英文。`;if(SHOP)$('buy').href=buyLink(me);mobile();more()}
 /* a hanging mobile: each disc is one element, its area is its share */
 function mobile(){const o=[[95,210],[195,300],[290,170],[385,285],[480,205]];
   $('mob').setAttribute('aria-label',EL.map((e,i)=>`${e} ${me.pct[i]}%`).join(', '));
   $('mob').innerHTML=`<g fill="none" stroke="${V}" stroke-width="2.4" stroke-linecap="round"><path d="M290 0V52M150 84Q290 34 430 74M95 146Q150 128 195 140M385 132Q430 118 480 128M150 84V132M430 74V122M95 146V${o[0][1]}M195 140V${o[1][1]}M290 52V${o[2][1]}M385 132V${o[3][1]}M480 128V${o[4][1]}"/></g>`+o.map(([a,b],i)=>{const r=13+58*Math.sqrt(me.pct[i]/100);return`<circle cx="${a+6}" cy="${b+5}" r="${r}" fill="${COL[i]}"/><circle cx="${a}" cy="${b}" r="${r}" fill="none" stroke="${V}" stroke-width="2.4"/><text x="${a}" y="${b+r+28}" text-anchor="middle" font-size="23">${EL[i]} ${me.pct[i]}%</text>`}).join('')}
 /* an orb with the shutters down */
-function veil(){let s='';for(let y=-150;y<=150;y+=15){const w=Math.sqrt(160*160-y*y);s+=`<path d="M${200-w} ${200+y}H${200+w}"/>`}
-  $('veil').innerHTML=`<circle cx="209" cy="207" r="160" fill="#F07A45"/><circle cx="200" cy="200" r="160" fill="#C7B4F0"/><g stroke="${V}" stroke-width="7">${s}</g><circle cx="200" cy="200" r="160" fill="none" stroke="${IV}" stroke-width="4"/><path d="M160 196h80v58h-80zM174 196v-20a26 26 0 0 1 52 0v20" fill="${IV}" stroke="${V}" stroke-width="5" stroke-linejoin="round"/><path d="M181 193v-17a19 19 0 0 1 38 0v17z" fill="#C7B4F0"/><circle cx="200" cy="221" r="7" fill="${V}"/><path d="M200 222v16" stroke="${V}" stroke-width="5"/>`}
-
+const MORE=["你是人群中的大树，而木用在对的地方，就化成火。2027 年上半年，大家想看你的作品，未觉得完美也拿出来吧。下半年较稳定，回报多是实际的东西。每四星期留一星期空一点，因为你付出的比你察觉的多。", "你是攀藤植物，懂得找到依靠，便能到达高处。2027 年温暖的上半年，会有人来问你的看法，直接告诉他们。由夏天起，脚下的地变得坚实，你在春天作的小安排，开始承托得住你。", "你是太阳，而 2027 年是一支蜡烛的年份，比你柔和。你不必更用力发光，别人也看得见。上半年与人分享舞台，你会更享受。下半年把事情做完：完成一件，比开始三件更让你满足。", "你是烛火，2027 年和你是同一种光。很多人好像都懂你的语言，也有几个人想要的和你一样。年初可以大方，之后要懂得挑选。到秋天，你便知道和谁一起才真正温暖。", "你是大山，2027 年在你脚下生起一堆火。上半年有人来帮忙，多半是一个建议或一次有用的介绍，用上了才算数。下半年踏实，但稍慢。一次移动一件事，便不会卡住。", "你是花园的泥土，温暖的一年很适合你。2027 年上半年滋养你：书本、老师、好同伴，还有真正的休息。下半年，种下的东西陆续发芽。别人也想把计划种在你身上，早点决定你有位置留给哪些。", "你是未炼的矿石，而火能把矿石变成工具。2027 年上半年对你的要求比平时高，走出来时，你会更锋利。下半年有更稳的地面支持你。接下困难的任务，之后记得放一天假。", "你是琢磨好的珠宝，2027 年的热度，保持一点距离欣赏最好。上半年小心选择承诺，温和地说不。下半年较柔和，也会照顾你。那时细致的工夫会被看见，你不必提高声线。", "你是大河，2027 年两岸有很多东西可看。上半年的机会多得拿不完，选两个就好。下半年给你河岸，有岸的河才流得远。简单的日常规律，比宏大的计划更能帮你。", "你是雨和雾，安静，却无处不到。2027 年上半年，小机会在你身边出现。记下来，跟进其中一个。下半年，别人希望你说得更明确。一句简短清楚的回答，可以省下一个月的解释。", "你的木最旺，点子和计划来得容易。今年的分别，在于能不能做到最后。", "你的火本来就旺，2027 年再添一把。你很快便热起来，记得预留冷静的时间。", "你的土最旺，所以可靠，偶尔也固执。今年答应一个计划以外的改变吧。", "金是你的强项：有标准、有条理、有眼光。有些事做到够好就可以，你便有时间留给重要的事。", "你的水最多，想得远，感受也深。心事在脑里转第五圈之前，先找个人说说。", "你最缺木。从早晨、植物、林间散步和刚开始学的东西里，借一点回来。", "你最缺火，而这一年本身就会补给你。明亮的房间、热闹的朋友，还有把好话说出口，都有帮助。", "你最缺土。规律的日常、一个整齐的角落，以及说到做到的人，今年特别珍贵。", "你最缺金。一个清楚的期限、一张写下来的清单和一次坚定的拒绝，能让你稳下来。", "你最缺水。留时间给睡眠、安静的晚上，以及没有目的的闲聊。", "安静的开始。发个信息给你想念的人。 / 3", "消息先留给自己，暂时别说。 / 3", "今年想从别人身上得到什么，说出来。 / 3", "你宁愿留在家。这没有问题。 / 3", "和一两个人保持亲近。 / 3", "你承认自己想有人陪。 / 3", "温馨的晚上，访客不多。 / 4", "留意谁只在需要你时才找你。 / 2", "和重要的人约好日子。 / 3", "你留意到谁在你身边会紧张。 / 2", "探望一位长辈。 / 4", "你礼貌地表示不同意。 / 2", "两个邀请，同一个晚上。 / 3", "你顺着别人的计划走。留意这一点。 / 3", "告诉大家你要往哪里去。 / 3", "计划落空了。一起留在家吧。 / 3", "你令一个人平静下来。 / 4", "比起同伴，你更需要休息。 / 3", "你和自己相处得很好。 / 3", "第一个信息最难发。 / 3", "别人的计划改变了你的。 / 3", "又是同一场争执。看清它怎样开始。 / 2", "说声多谢，迟了也不要紧。 / 3", "你对自己太严格。放松一点。 / 2", "你宁愿听，多于说。 / 3", "你准备好再见人了。 / 4", "你让一段联络慢慢淡去。 / 3", "没有大事发生。很好。 / 3", "两群朋友见面，相安无事。 / 4", "你一直付出双倍。 / 2", "强烈的吸引。享受那点火花。 / 4", "你不再回复某一个人。 / 3", "有话未说。早点说出来。 / 2", "你在事情变大之前提出来。 / 4", "一句好话找到了你。 / 4", "安静的日子。让一个人走近。 / 2", "你感受到的，比说得出的多。 / 3", "你不再猜度。 / 3", "朋友很高兴见到你。 / 4", "你比平时安静。没关系。 / 3", "旧相识写信息给你。 / 4", "你预备被批评，结果没有。 / 3", "你发现原来有这么多人关心你。 / 4", "一场未说完的话。把它说完。 / 3"];
+/* two paragraphs from the person's own element balance, then the month sheet */
+function more(){const p=me.pct,hi=p.indexOf(Math.max(...p)),lo=p.indexOf(Math.min(...p));$('m1').textContent=MORE[me.me*2+(me.yang?0:1)];$('m2').textContent=MORE[10+hi];$('m3').textContent=MORE[15+lo];
+  const[t,n]=MORE[20+me.card*2+(me.reversed?1:0)].split(' / ');
+  $('ml').innerHTML=MO.map((m,i)=>i?`<li aria-hidden="true"><b>${m}</b><span class="cv ln" style="width:${[70,88,62,80,74,90,66,84,58,78,86][i-1]}%"></span><span class="cv bs">${'<i></i>'.repeat(5)}</span></li>`:`<li class="jan"><b>${m}</b><span>${t}</span><span class="bs" role="img" aria-label="${n}/5">${[1,2,3,4,5].map(k=>`<i${k<=+n?' class="f"':''}></i>`).join('')}</span></li>`).join('');
+  if(SHOP)$('buy2').href=buyLink(me);else $('mg').hidden=true}
 /* ---------- friends ---------- */
 /* What a page keeps: a name, the element result and scores. Never a date of birth, and nothing sent anywhere in preview. */
 const pub=(p,name)=>({name,me:p.me,yang:p.yang,pct:p.pct,card:p.card,reversed:p.reversed});

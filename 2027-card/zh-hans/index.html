@@ -100,6 +100,7 @@ h1{font-size:clamp(38px,6vw,72px)}
 .lock p{max-width:31em;margin-top:12px}.lock ul{margin:18px 0 28px;padding:0;list-style:none;max-width:31em}
 .lock li{padding:9px 0;border-top:1px solid var(--hair-i)}.lock li b{font:400 23px/1.2 var(--t);margin-right:8px}
 .lock .b{background:var(--ivory);color:var(--violet);border-color:var(--ivory);box-shadow:5px 4px 0 var(--flame)}
+.lock .deal{margin-top:16px;font-size:19px}.lock .deal+.wh{margin-top:6px}#fd{display:block;margin-top:9px;text-align:center;font-size:16px;line-height:1.3}#fd[hidden]{display:none}
 .lock .wh{font-size:18px;margin-top:18px}.lock svg{width:min(100%,400px);justify-self:center;overflow:visible}
 @media(min-width:860px){.lock{padding:100px 0 110px}.lock .w{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:60px}}
 .mk{padding:68px 0 20px}.mk .w{display:grid;gap:26px}.mk p{max-width:32em;margin-top:12px}
@@ -183,9 +184,9 @@ body{font-size:18px;line-height:1.72;line-break:strict}h1,h2,h3{line-height:1.25
   <div><h2>你的全年总运仍在水晶球里</h2>
     <p id="lk"></p>
     <ul><li><b>全年总运</b>这一年对你的要求，以及何时迎来转机</li><li><b>健康</b>要留意什么，什么为你带来好运</li><li><b>财运与学业</b>十二个月逐月解读</li><li><b>人际与感情</b>每月按五分制打分，还会谈友情、爱情和难相处的人</li></ul>
-    <a class="b" id="buy" rel="noopener">打开完整解读，£1.99</a><p class="wh" id="wh"></p><p id="soon" hidden><em>完整解读即将开放，£1.99.</em></p>
+    <a class="b" id="buy" rel="noopener">打开完整解读，£3.99</a><p class="deal" id="deal" hidden>首发价，至伦敦时间 2027 年 1 月 3 日结束。1 月 4 日起为 £3.99。</p><p class="wh" id="wh"></p><p id="soon" hidden><em>完整解读即将开放，£3.99.</em></p>
   </div>
-  <div class="ms"><h3>每月人际与感情</h3><p>以五分评分。一月送给你，其余十一个月在 PDF 里。</p><ol id="ml"></ol><div class="go" id="mg"><a class="b" id="buy2" rel="noopener">看齐十二个月，£1.99</a></div></div>
+  <div class="ms"><h3>每月人际与感情</h3><p>以五分评分。一月送给你，其余十一个月在 PDF 里。</p><ol id="ml"></ol><div class="go" id="mg"><a class="b" id="buy2" rel="noopener">看齐十二个月，£3.99</a></div></div>
 </div></section>
 <section class="mk" id="make"><div class="w">
   <div><h2>2027 年谁和你最合拍？</h2><p>建立你的合拍榜，把链接发给朋友。他们各自输入生日，每个人的合拍指数就会由高至低排在你的榜上。</p></div>
@@ -201,9 +202,9 @@ body{font-size:18px;line-height:1.72;line-break:strict}h1,h2,h3{line-height:1.25
 </div>
 <aside id="fl" aria-label="你的牌">
   <div class="bar"><span id="fln"></span><button id="flx" aria-label="缩小成两个圆形按钮"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 14h12"/></svg></button></div>
-  <div class="in"><svg class="th" id="flt" viewBox="-3 -3 212 332" aria-hidden="true"></svg><div><button class="b" data-go="share"><svg class="pl" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 14.5L29 3.5L22 28L14.5 19.5z" class="pf"/><path d="M29 3.5L14.5 19.5V28L18.4 23.9" class="pd"/><path d="M3 14.5L29 3.5L22 28L14.5 19.5zM14.5 19.5V28L18.4 23.9M29 3.5L14.5 19.5"/></svg><span id="fls">发给朋友</span></button><button class="b l" data-go="full">完整解读，£1.99</button></div></div>
+  <div class="in"><svg class="th" id="flt" viewBox="-3 -3 212 332" aria-hidden="true"></svg><div><button class="b" data-go="share"><svg class="pl" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 14.5L29 3.5L22 28L14.5 19.5z" class="pf"/><path d="M29 3.5L14.5 19.5V28L18.4 23.9" class="pd"/><path d="M3 14.5L29 3.5L22 28L14.5 19.5zM14.5 19.5V28L18.4 23.9M29 3.5L14.5 19.5"/></svg><span id="fls">发给朋友</span></button><button class="b l" data-go="full">完整解读，£3.99</button><small id="fd" hidden>1 月 4 日起 £3.99</small></div></div>
 </aside>
-<div id="dots"><button class="dot" id="pound" data-go="full" aria-label="完整解读，£1.99">£1.99</button><button class="dot" id="dot" data-go="share" aria-label="把我的牌发给朋友"><svg class="pl" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 14.5L29 3.5L22 28L14.5 19.5z" class="pf"/><path d="M29 3.5L14.5 19.5V28L18.4 23.9" class="pd"/><path d="M3 14.5L29 3.5L22 28L14.5 19.5zM14.5 19.5V28L18.4 23.9M29 3.5L14.5 19.5"/></svg></button></div>
+<div id="dots"><button class="dot" id="pound" data-go="full" aria-label="完整解读，£3.99">£3.99</button><button class="dot" id="dot" data-go="share" aria-label="把我的牌发给朋友"><svg class="pl" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 14.5L29 3.5L22 28L14.5 19.5z" class="pf"/><path d="M29 3.5L14.5 19.5V28L18.4 23.9" class="pd"/><path d="M3 14.5L29 3.5L22 28L14.5 19.5zM14.5 19.5V28L18.4 23.9M29 3.5L14.5 19.5"/></svg></button></div>
 <footer><div class="w">
   <h2>关注制作水晶球的实验室</h2>
   <a class="b" href="https://www.instagram.com/outskirtkidslab/" rel="noopener">Instagram @outskirtkidslab</a>
@@ -421,7 +422,7 @@ const YOU=['木：有目标，你就会一直生长','火：你温暖四周，�
 const REL=['2027 年和你五行相同，会有同伴、有冲劲，也有几个对手。','2027 年引出你的创造力，是让人看见你的一年。','2027 年机会伸手可及，是赚取和选择的一年。','2027 年对你要求更多，也会给你相应的底气。','2027 年滋养你，是学习、得到支持和休息的一年。'];
 function write(){const c=CARDS[me.card],r=me.reversed?c[5]:c[4],pos=me.reversed?'逆位':'正位';
   $('cn').textContent=nameOf(me);$('cl').textContent=r[0];$('h1').textContent='你的 2027 年牌';$('sub').textContent='最贴近你来年的一张。';
-  $('buy').textContent=`取得我的英文解读 PDF，£1.99`;$('eh').textContent=`你属${p2(me)}`;$('e1').textContent=`你的生日五行属${YOU[me.me]}。你生于${me.animal}年。`;
+  price();$('buy').textContent=`取得我的英文解读 PDF，£${cost()}`;$('eh').textContent=`你属${p2(me)}`;$('e1').textContent=`你的生日五行属${YOU[me.me]}。你生于${me.animal}年。`;
   $('e2').textContent=`2027 年是丁未火羊年。${REL[me.theme]}所以水晶球为你选了“${c[0]}”${pos}。`+(me.reversed?'逆位不是坏消息，而是同一份力量，先在内里发挥。':'');
   $('r1').textContent=r[1];$('r2').textContent=r[2];$('r3').textContent=r[3];
   $('lk').textContent=`你已看到“${c[0]}”的三个侧面。完整解读是一份十页的英文 PDF，讲述你这一年的其余部分。`;$('wh').textContent=`这份解读只属于“${nameOf(me)}”，内容为英文。`;if(SHOP)$('buy').href=buyLink(me);mobile();more()}
@@ -430,6 +431,9 @@ function mobile(){const o=[[95,210],[195,300],[290,170],[385,285],[480,205]];
   $('mob').setAttribute('aria-label',EL.map((e,i)=>`${e} ${me.pct[i]}%`).join(', '));
   $('mob').innerHTML=`<g fill="none" stroke="${V}" stroke-width="2.4" stroke-linecap="round"><path d="M290 0V52M150 84Q290 34 430 74M95 146Q150 128 195 140M385 132Q430 118 480 128M150 84V132M430 74V122M95 146V${o[0][1]}M195 140V${o[1][1]}M290 52V${o[2][1]}M385 132V${o[3][1]}M480 128V${o[4][1]}"/></g>`+o.map(([a,b],i)=>{const r=13+58*Math.sqrt(me.pct[i]/100);return`<circle cx="${a+6}" cy="${b+5}" r="${r}" fill="${COL[i]}"/><circle cx="${a}" cy="${b}" r="${r}" fill="none" stroke="${V}" stroke-width="2.4"/><text x="${a}" y="${b+r+28}" text-anchor="middle" font-size="23">${EL[i]} ${me.pct[i]}%</text>`}).join('')}
 /* an orb with the shutters down */
+/* launch price, then the full price from 4 January 2027 (London keeps UTC in winter) */
+const LOW='1.99',FULL='3.99',RISE=Date.UTC(2027,0,4),cost=()=>Date.now()<RISE?LOW:FULL;
+function price(){const c=cost(),on=c===LOW;for(const e of document.querySelectorAll('#buy,#buy2,#soon em,#pound,#fl [data-go=full]'))e.textContent=e.textContent.replace(/£\d\.\d\d/,'£'+c);$('pound').setAttribute('aria-label',$('pound').getAttribute('aria-label').replace(/£\d\.\d\d/,'£'+c));$('deal').hidden=!on||!SHOP;$('fd').hidden=!on||!SHOP}
 const MORE=["你是人群中的大树，而木用在对的地方，就化成火。2027 年上半年，大家想看你的作品，未觉得完美也拿出来吧。下半年较稳定，回报多是实际的东西。每四星期留一星期空一点，因为你付出的比你察觉的多。", "你是攀藤植物，懂得找到依靠，便能到达高处。2027 年温暖的上半年，会有人来问你的看法，直接告诉他们。由夏天起，脚下的地变得坚实，你在春天作的小安排，开始承托得住你。", "你是太阳，而 2027 年是一支蜡烛的年份，比你柔和。你不必更用力发光，别人也看得见。上半年与人分享舞台，你会更享受。下半年把事情做完：完成一件，比开始三件更让你满足。", "你是烛火，2027 年和你是同一种光。很多人好像都懂你的语言，也有几个人想要的和你一样。年初可以大方，之后要懂得挑选。到秋天，你便知道和谁一起才真正温暖。", "你是大山，2027 年在你脚下生起一堆火。上半年有人来帮忙，多半是一个建议或一次有用的介绍，用上了才算数。下半年踏实，但稍慢。一次移动一件事，便不会卡住。", "你是花园的泥土，温暖的一年很适合你。2027 年上半年滋养你：书本、老师、好同伴，还有真正的休息。下半年，种下的东西陆续发芽。别人也想把计划种在你身上，早点决定你有位置留给哪些。", "你是未炼的矿石，而火能把矿石变成工具。2027 年上半年对你的要求比平时高，走出来时，你会更锋利。下半年有更稳的地面支持你。接下困难的任务，之后记得放一天假。", "你是琢磨好的珠宝，2027 年的热度，保持一点距离欣赏最好。上半年小心选择承诺，温和地说不。下半年较柔和，也会照顾你。那时细致的工夫会被看见，你不必提高声线。", "你是大河，2027 年两岸有很多东西可看。上半年的机会多得拿不完，选两个就好。下半年给你河岸，有岸的河才流得远。简单的日常规律，比宏大的计划更能帮你。", "你是雨和雾，安静，却无处不到。2027 年上半年，小机会在你身边出现。记下来，跟进其中一个。下半年，别人希望你说得更明确。一句简短清楚的回答，可以省下一个月的解释。", "你的木最旺，点子和计划来得容易。今年的分别，在于能不能做到最后。", "你的火本来就旺，2027 年再添一把。你很快便热起来，记得预留冷静的时间。", "你的土最旺，所以可靠，偶尔也固执。今年答应一个计划以外的改变吧。", "金是你的强项：有标准、有条理、有眼光。有些事做到够好就可以，你便有时间留给重要的事。", "你的水最多，想得远，感受也深。心事在脑里转第五圈之前，先找个人说说。", "你最缺木。从早晨、植物、林间散步和刚开始学的东西里，借一点回来。", "你最缺火，而这一年本身就会补给你。明亮的房间、热闹的朋友，还有把好话说出口，都有帮助。", "你最缺土。规律的日常、一个整齐的角落，以及说到做到的人，今年特别珍贵。", "你最缺金。一个清楚的期限、一张写下来的清单和一次坚定的拒绝，能让你稳下来。", "你最缺水。留时间给睡眠、安静的晚上，以及没有目的的闲聊。", "安静的开始。发个信息给你想念的人。 / 3", "消息先留给自己，暂时别说。 / 3", "今年想从别人身上得到什么，说出来。 / 3", "你宁愿留在家。这没有问题。 / 3", "和一两个人保持亲近。 / 3", "你承认自己想有人陪。 / 3", "温馨的晚上，访客不多。 / 4", "留意谁只在需要你时才找你。 / 2", "和重要的人约好日子。 / 3", "你留意到谁在你身边会紧张。 / 2", "探望一位长辈。 / 4", "你礼貌地表示不同意。 / 2", "两个邀请，同一个晚上。 / 3", "你顺着别人的计划走。留意这一点。 / 3", "告诉大家你要往哪里去。 / 3", "计划落空了。一起留在家吧。 / 3", "你令一个人平静下来。 / 4", "比起同伴，你更需要休息。 / 3", "你和自己相处得很好。 / 3", "第一个信息最难发。 / 3", "别人的计划改变了你的。 / 3", "又是同一场争执。看清它怎样开始。 / 2", "说声多谢，迟了也不要紧。 / 3", "你对自己太严格。放松一点。 / 2", "你宁愿听，多于说。 / 3", "你准备好再见人了。 / 4", "你让一段联络慢慢淡去。 / 3", "没有大事发生。很好。 / 3", "两群朋友见面，相安无事。 / 4", "你一直付出双倍。 / 2", "强烈的吸引。享受那点火花。 / 4", "你不再回复某一个人。 / 3", "有话未说。早点说出来。 / 2", "你在事情变大之前提出来。 / 4", "一句好话找到了你。 / 4", "安静的日子。让一个人走近。 / 2", "你感受到的，比说得出的多。 / 3", "你不再猜度。 / 3", "朋友很高兴见到你。 / 4", "你比平时安静。没关系。 / 3", "旧相识写信息给你。 / 4", "你预备被批评，结果没有。 / 3", "你发现原来有这么多人关心你。 / 4", "一场未说完的话。把它说完。 / 3"];
 /* two paragraphs from the person's own element balance, then the month sheet */
 function more(){const p=me.pct,hi=p.indexOf(Math.max(...p)),lo=p.indexOf(Math.min(...p));$('m1').textContent=MORE[me.me*2+(me.yang?0:1)];$('m2').textContent=MORE[10+hi];$('m3').textContent=MORE[15+lo];
@@ -484,7 +488,7 @@ const myLink=()=>mine()?`${HOME}#m=${mine().slug}`:null;
 function mineUI(){const o=mine();$('mf').hidden=!!o;$('mine').hidden=!o;if(o){$('ck2').checked=linked();$('mh').textContent=`${o.name} 的合拍榜已建立`;$('mu').textContent=myLink().replace('https://','')}
   $('sp').textContent=o?'链接会打开你的合拍榜，朋友的指数会直接上榜。想发到微信，请按“复制链接”。':'图片会和水晶球的链接一起发出。想发到微信，请按“复制链接”。'}
 $('ck2').onchange=async()=>{const c=$('ck2');c.disabled=true;const ok=await setLink(c.checked);c.disabled=false;$('ms').textContent=ok?(c.checked?'你加入的榜上会显示你的链接。':'你的链接已从所有榜上移除。'):'没能更改所有榜。请检查网络连接，再试一次。'};
-$('demo').hidden=!!API;$('sample').onclick=async()=>visit(await store.page('sample'));
+$('demo').hidden=!!API;price();$('sample').onclick=async()=>visit(await store.page('sample'));
 $('mf').onsubmit=async e=>{e.preventDefault();const n=$('own').value.trim();if(!n)return;const b=$('mf').querySelector('.b');b.disabled=true;try{const r=await store.make(pub(me,n));box.set('mine',{...r,name:n});const on=$('ck1').checked;box.set('link',on);mineUI();if(on&&!await setLink(true))$('ms').textContent='你的榜已建立，但没能把链接加到每一个榜。取消勾选再勾选一次便可重试。'}catch(e){$('mfe').textContent=e.status===400?'请换一个名字。':e.status===429?'尝试次数太多。请等一分钟再试。':'没能建立你的榜。请检查网络连接，再试一次。'}b.disabled=false};
 const copy=async(s,o,ok)=>{try{await navigator.clipboard.writeText(s);o.textContent=ok}catch{o.textContent=s}};
 $('mc').onclick=()=>copy(myLink(),$('ms'),'Copied. Paste it to a friend.');
